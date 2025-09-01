@@ -156,34 +156,6 @@ The region features:
 
 Spatial boundaries were established using the Global Administrative Unit Layers (GAUL) dataset, providing standardized administrative boundaries for consistent geographic analysis.
 
-```{r}
-#| warning: false
-#| message: false
-#| echo: false
-#| eval: true
-#| comment: NA
-
-aoi_country    = geodata::gadm(country="LBR", level=0, path="./assets/AOI") |> sf::st_as_sf()
-aoi_states     = geodata::gadm(country="LBR", level=1, path="./assets/AOI") |> sf::st_as_sf() |> dplyr::filter(NAME_1 == "Rivercess")
-aoi_states_all = geodata::gadm(country="LBR", level=1, path="./assets/AOI") |> sf::st_as_sf() 
-sf::st_write(aoi_country, "./assets/AOI/aoi_country.shp", delete_layer=T, delete_dsn=T)
-sf::st_write(aoi_states, "./assets/AOI/aoi_states.shp", delete_layer=T, delete_dsn=T)
-crs_master = sf::st_crs(aoi_country)
-  
-# Visualize
-tmap::tmap_mode("view")
-tmap::tm_shape(aoi_country) + tmap::tm_borders(col="purple", lwd=2) +
-  tmap::tm_shape(aoi_states) + tmap::tm_borders(col="red", lwd=2) +
-  tmap::tm_scalebar(position=c("RIGHT", "BOTTOM"), text.size = .5) +
-  tmap::tm_title("AOI Jurisdictional Boundaries", size=.8) + 
-  #tmap::tm_compass(color.dark="gray60",text.color="gray60",position=c("RIGHT","top"))+
-  #tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
-  #tmap::tm_layout(legend.position=c("left", "top"), legend.bg.color = "white") +
-  #tmap::tm_basemap("Esri.WorldImagery") 
-  #tmap::tm_basemap("OpenStreetMap") 
-  tmap::tm_basemap("OpenTopoMap") 
-```
-
 ```{python}
 #| warning: false
 #| message: false
@@ -211,20 +183,53 @@ Map.addLayer(aoi_state.style(**red), {}, "Barima Waini (region N°1)")
 Map
 ```
 
+```{r}
+#| error: false
+#| warning: false
+#| message: false
+#| echo: false
+#| eval: true
+#| comment: NA
+
+#aoi_country    = geodata::gadm(country="LBR", level=0, path="./assets/AOI") |> sf::st_as_sf()
+#aoi_states     = geodata::gadm(country="LBR", level=1, path="./assets/AOI") |> sf::st_as_sf() |> dplyr::filter(NAME_1 == "Rivercess")
+#aoi_states_all = geodata::gadm(country="LBR", level=1, path="./assets/AOI") |> sf::st_as_sf() 
+#sf::st_write(aoi_country, "./assets/AOI/aoi_country.shp", delete_layer=T, delete_dsn=T)
+#sf::st_write(aoi_states, "./assets/AOI/aoi_states.shp", delete_layer=T, delete_dsn=T)
+#sf::st_write(aoi_states_all, "./assets/AOI/aoi_states_all.shp", delete_layer=T, delete_dsn=T)
+aoi_country    = sf::st_read("./assets/AOI/aoi_country.shp")
+aoi_states     = sf::st_read("./assets/AOI/aoi_states.shp")
+aoi_states_all = sf::st_read("./assets/AOI/aoi_states_all.shp")
+crs_master = sf::st_crs(aoi_country)
+
+# Visualize
+tmap::tmap_mode("view")
+tmap::tm_shape(aoi_country) + tmap::tm_borders(col="purple", lwd=2) +
+  tmap::tm_shape(aoi_states) + tmap::tm_borders(col="red", lwd=2) +
+  tmap::tm_scalebar(position=c("RIGHT", "BOTTOM"), text.size = .5) +
+  tmap::tm_title("AOI Jurisdictional Boundaries", size=.8) + 
+  #tmap::tm_compass(color.dark="gray60",text.color="gray60",position=c("RIGHT","top"))+
+  #tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
+  #tmap::tm_layout(legend.position=c("left", "top"), legend.bg.color = "white") +
+  #tmap::tm_basemap("Esri.WorldImagery") 
+  #tmap::tm_basemap("OpenStreetMap") 
+  tmap::tm_basemap("OpenTopoMap") 
+```
+
 *Figure 1: Interactive map showing area of interest polygons*
 
 ## 2. Method
 
 #### Training Samples
 
-Training samples were developed from the global land cover time series dataset (GLanCE) [@stanimirova2023]. This approach addresses class migration and temporal consistency requirements for baseline period analysis. Although not mandatory [@verraVM0048ReducingEmissions2023a; @verraVMD0055EstimationEmission2024; @verraVT0007UnplannedDeforestation2021], we recommend incorporating processing steps or training sample sources that include feature class migration checks. The following showcases improvements in accuracy metrics due to this remote sensing best practice.
+Training samples were developed from the global land cover time series dataset (GLanCE) [@stanimirova2023]. This approach addresses class migration and temporal consistency requirements for baseline period analysis. Although not mandatory [@verra2023; @verra2024; @verraVT0007UnplannedDeforestation2021], we recommend incorporating processing steps or training sample sources that include feature class migration checks. The following showcases improvements in accuracy metrics due to this remote sensing best practice.
 
 Level-1 classes in the GLanCE datasets were documented below to match class labels cited in the countries reference level report titled “Liberia’s Forest Reference Emission Level Submission to the UNFCCC [@governmentofliberia2019a].
 
 *Table 1 Class conversions applied to GLanCE training samples*
 
 |  |  |  |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | **GLanCE classes** | **Converted classes** | **GLanCE definitions** |
 | Barren (4) | Bareground (0) | Areas of soils, sand, or rocks where \<10% is vegetated |
 | Herbaceous (7) | Regrowth (1) | Areas of \<30% tree, \>10% vegetation, but \<10% shrub |
@@ -1214,7 +1219,7 @@ The baseline emissions calculation for Rivercress County follows the Verra VM004
 *Table 3: Carbon Stock Parameters for Rivercress County (tCO2 ha-1)*
 
 | Carbon Pool | Community Forest | Post-Deforestation | ∆ C Community Forest |
-|----|----|----|----|
+|------------------|------------------|------------------|------------------|
 | Above-ground Biomass (CAB_Tree) | 452.74 | 95.25 | 357.49 |
 | Below-ground Biomass (CBB_Tree) | 108.64 | 25.73 | 82.91 |
 | Soil Organic Carbon (CSOC) | 167.33 | 130.55 | 36.78 |
@@ -1225,7 +1230,7 @@ Post-deforestation soil organic carbon stocks were calculated using IPCC 2006 Gu
 *Table 4: IPCC Soil Organic Carbon Factors*
 
 | Parameter | Value | Definition | Source |
-|----|----|----|----|
+|------------------|------------------|------------------|------------------|
 | F(Lu) | 0.83 | Stock change factor for land-use (forest to agriculture) | IPCC Chapter 5, Table 5.5 |
 | F(MG) | 1.00 | Management regime factor (full tillage) | IPCC Chapter 5, Table 5.5 |
 | F(I) | 0.94 | Input factor (low residue return) | IPCC Chapter 5, Table 5.5 |
@@ -1238,7 +1243,7 @@ Baseline Emissions = Annual Deforestation Area × Carbon Stock Loss per Hectare\
 *Table 5: Baseline Emissions for Rivercress County*
 
 | Component | Annual Area (ha) | Emission Factor (tCO2/ha) | Annual Emissions (tCO2) |
-|----|----|----|----|
+|------------------|------------------|------------------|------------------|
 | Above-ground Biomass Loss | 4,654 | 357.49 | 1,663,679 |
 | Below-ground Biomass Loss | 4,654 | 82.91 | 385,874 |
 | Soil Organic Carbon Loss | 4,654 | 36.78 | 171,210 |
