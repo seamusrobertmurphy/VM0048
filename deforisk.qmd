@@ -1,5 +1,5 @@
 ---
-title: "VM0048: Jurisdictional Deforestation Risk Allocation"
+title: "VM0048: Deforestation Risk Allocation"
 date: 2025-01-04
 author: 
   - name: Seamus Murphy

@@ -6,8 +6,11 @@ format:
   html:
     toc: true
     toc-location: right
-    highlight-style: pygments
-    page-layout: article
+    toc-title: "**Contents**"
+    toc-depth: 5
+    toc-expand: 4
+    theme: [minimal, styles.scss]
+highlight-style: github
 
 editor_options: 
   markdown: 

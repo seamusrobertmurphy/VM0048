@@ -19,6 +19,8 @@ website:
         href: deforisk.qmd
       - text: "Leakage"
         href: leakage.qmd
+      - text: "Uncertainty"
+        href: uncertainty.qmd
     tools:
       - icon: github
         menu:
@@ -44,6 +46,8 @@ website:
         href: deforisk.qmd
       - text: "Leakage"
         href: leakage.qmd
+      - text: "Uncertainty"
+        href: uncertainty.qmd
       - section: "About"
         contents:
           - text: "Resume"

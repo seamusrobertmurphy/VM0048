@@ -5,9 +5,9 @@
 // https://github.com/twbs/bootstrap/blob/main/scss/_variables.scss
 
 /* Colors */
-$body-bg: #FFFFFF;
-$body-color: rgb(55, 58, 60);
-$link-color: rgb(39, 128, 227);
+$body-bg: white;
+$body-color: black;
+$link-color: #75AADB;
 
 /* Fonts */
 $font-family-sans-serif: "Source Sans Pro", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -15,10 +15,20 @@ $font-size-root: 17px;
 $toc-font-size: 12px;
 
 /* Code Chunk */
-//$code-block-border-left: #2d1283;
-//$code-block-bg: #160941;
+$code-block-bg-alpha: -.8;
+$code-block-bg: #f0f0f0;
+$code-block-border-left: #bcb8b6;
 
 /*-- scss:rules --*/
+h1, h2, h3, h4, h5, h6 {
+  font-weight: bold;
+  margin-top: 40px;
+}
+
+/* One size for every table */
+main table.table {
+  font-size: 0.875em;
+}
 
 /* Verra logo above the table of contents, as in VM0010.
    Source: https://verra.org/wp-content/uploads/2024/11/VCS-overview-300x254-1.webp */
