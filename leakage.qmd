@@ -91,7 +91,7 @@ The project's expansion necessitated identifying potential zones where deforesta
 
 -   Imported the Liberia national boundary and county shapefiles.[^2]
 
-    Filtered counties to select the Grand Cape Mount and Gharpolu jurisdictions, relevant for the REDD+ project area.
+    Filtered counties to select the Grand Cape Mount and Gbarpolu jurisdictions, relevant for the REDD+ project area.
 
 #### Data processing:
 
@@ -171,7 +171,7 @@ Implemented per the VM0048 and VMD0055 methodologies, the leakage belt is de
 #### Leakage belt radius:
 
 -   We created an initial 5.5km buffer around the project's area of interest (AOI), before a second buffer of the first was extended an additional 4.5 km outward. This two-step buffer operation was originally employed to smoothen buffer geometry that was produced by pockets of non-project area and complicated by complex perimeters of project sites.
--   All output geometries were checked and repaired systematically using the folloiwng three geometry corrections:
+-   All output geometries were checked and repaired systematically using the following three geometry corrections:
     -   `st_cast()`, `st_zm()`, `st_make_valid()` <!--# Note to self, need to summarize explicitly the geometry effects of each function and the limitations of systematically applying  to all shapefiles, for example zoom in and review the final leakage belt shapefile below that includes so many triangles. Alternatively, we may recommend use of ST_MakeValid(), ensuring OGC Simple Feature compliance -->
 
 ```{r, message=F, warning=F, error=F, comment=NA, eval=F, echo=F}
@@ -193,7 +193,7 @@ tmap::tm_shape(leakage_belt_whole) +
 3.  Leakage Belt Finalization:
 
     -   Calculated intersection of leakage buffer with the national boundary to define eligible leakage areas.
-    -   Computed final area (ha) for monitoring maximum and mininum thresholds.
+    -   Computed final area (ha) for monitoring maximum and minimum thresholds.
 
 ```{r, message=F, warning=F, error=F, comment=NA, eval=F, echo=T}
 leakage_belt         = sf::st_difference(leakage_belt_whole, st_union(st_combine(aoi_union)))
@@ -208,7 +208,7 @@ tmap::tm_shape(leakage_belt) +
   tmap::tm_basemap("Esri.WorldImagery")
 
 # save locally
-#sf::wt_write(leakage_belt, "OneDrive.../20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/LEAKAGE/Archive/LeakageBelt_10k-Radius_UnFiltered.zip") 
+#sf::st_write(leakage_belt, "OneDrive.../20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/LEAKAGE/Archive/LeakageBelt_10k-Radius_UnFiltered.zip") 
 #sf::st_write(leakage_belt_whole, "OneDrive.../20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/LEAKAGE/Archive/LeakageBelt_10k-Radius_UnFiltered-Whole.shp")
 ```
 
@@ -257,7 +257,7 @@ roads_one_simplified = roads_one |> sf::st_make_valid() |> sf::st_cast("MULTILIN
 roads_two_simplified = roads_two |> sf::st_make_valid() |> sf::st_cast("MULTILINESTRING") |> 
   rmapshaper::ms_simplify(keep=0.5)
 
-# bigger file needs more simplificaiotn
+# bigger file needs more simplification
 roads_one_simplified_harsh = rmapshaper::ms_simplify(
   roads_one_simplified, keep=0.01) 
 
@@ -317,7 +317,7 @@ roads_one_simplified = roads_one |> sf::st_make_valid() |> sf::st_cast("MULTILIN
 roads_two_simplified = roads_two |> sf::st_make_valid() |> sf::st_cast("MULTILINESTRING") |> 
   rmapshaper::ms_simplify(keep=0.5)# |> sf::st_transform(3857)
 
-# bigger file needs more simplificaiotn
+# bigger file needs more simplification
 roads_one_simplified_harsh = rmapshaper::ms_simplify(
   roads_one_simplified, keep=0.01) 
 
@@ -335,7 +335,7 @@ tmap::tm_shape(roads_mask) + tmap::tm_borders(lwd=0) +
 
 #### Habitat Masks
 
-Habitat masks were derived using wetlands and protected area datasets confirmed through discussions with the client. Both VM0048 and VMD0055 guidelines explicitly stipulate the exclusion of certain land categories from leakage belts to ensure accurate and conservative leakage monitoring. As highlighted during design meetings in March, Verra has provided additional guidance to project developers wishing to confirm the legal definitions of these area designations. While high variance and inconsistency is typical of spatial datasets representing wetlands, conservation habitats, artisanal farming and rural road networks in forested landscapes, Verra has also acknowledged that such mapping criteria particularly related to proected areas is likely to require considerable discussions and negotiations with local stakeholders, national government, and with Verra's VM0048 committee.
+Habitat masks were derived using wetlands and protected area datasets confirmed through discussions with the client. Both VM0048 and VMD0055 guidelines explicitly stipulate the exclusion of certain land categories from leakage belts to ensure accurate and conservative leakage monitoring. As highlighted during design meetings in March, Verra has provided additional guidance to project developers wishing to confirm the legal definitions of these area designations. While high variance and inconsistency is typical of spatial datasets representing wetlands, conservation habitats, artisanal farming and rural road networks in forested landscapes, Verra has also acknowledged that such mapping criteria particularly related to protected areas is likely to require considerable discussions and negotiations with local stakeholders, national government, and with Verra's VM0048 committee.
 
 *Implementation steps:*
 
@@ -472,7 +472,7 @@ tmap::tm_shape(leakage_belt) + tmap::tm_polygons(col="yellow",fill="yellow",fill
 ```
 
 ```{r, echo=F, eval=F}
-#slope polyon is too large so reverted to raster mask for mapping
+#slope polygon is too large so reverted to raster mask for mapping
 #slope_mask = sf::st_read("/Users/seamus/Library/CloudStorage/OneDrive-WinrockInternationalInstituteforAgriculturalDevelopment/20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/MASK/Archive/LeakageMask_Slope10%-Invalid_051625/slope_poly_simplified.shp") |> sf::st_make_valid() |> sf::st_cast("POLYGON") |> rmapshaper::ms_simplify(keep=0.1)
 
 slope_mask = terra::rast("/Users/seamus/Library/CloudStorage/OneDrive-WinrockInternationalInstituteforAgriculturalDevelopment/20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/MASK/LeakageMask_Slope10%-Raster_051625.tif")
@@ -505,12 +505,12 @@ slope_leakage           = sf::st_difference(leakage_belt, slope_mask)
 wetlands_leakage        = sf::st_difference(leakage_belt, wetlands_mask)
 protected_areas_leakage = sf::st_difference(leakage_belt, protected_areas)
 
-# It may make better sense to derive and apply these seperately for faster processing
+# It may make better sense to derive and apply these separately for faster processing
 leakage_area_a     = sf::st_union(roads_leakage, slope_leakage)
 leakage_area_b     = sf::st_union(leakage_area_a, wetlands_leakage)
 leakage_area_valid = sf::st_union(leakage_area_b, protected_areas_leakage)
 
-# save ouput before it crashes
+# save output before it crashes
 sf::st_write(leakage_area_valid, "/Users/seamus/Library/CloudStorage/OneDrive-WinrockInternationalInstituteforAgriculturalDevelopment/20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/LEAKAGE/Archive/LeakageBelt_10km_051625/LeakageBelt_10k-Radius_Filtered-WDPA_GLWD_SLOPE-10PC_ROADS-10KM.shp", delete_dsn=T)
 
 # Visualise
@@ -562,7 +562,7 @@ tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
   tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1, col="red") + 
   tmap::tm_text(text="Name", size=0.5, col="beige") +
   tmap::tm_shape(pop) + tm_symbols(size=0.4, col = "pink", id="name", popup.vars = TRUE) +
-  tmap::tm_add_legend(type="symbols", col="pink", size=1, labels="Settlments") +
+  tmap::tm_add_legend(type="symbols", col="pink", size=1, labels="Settlements") +
     tmap::tm_basemap("Esri.WorldImagery")
 
 ```
@@ -586,9 +586,9 @@ tmap::tm_shape(roads_mask) + tmap::tm_borders(lwd=0) +
   tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top"))
 
 # slope filter is large file with dense linework that 
-# needs seperate mapping to visualize and slower rendering
+# needs separate mapping to visualize and slower rendering
 tmap::tm_shape(slope_mask) + tmap::tm_borders(col="purple") +
-  tmap::tm_shape(leakage_belt)) + tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.3)+ 
+  tmap::tm_shape(leakage_belt) + tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.3)+ 
   tmap::tm_shape(aoi) + tmap::tm_borders(lwd=0.2, col="white") + 
   tmap::tm_text(text="Name", size=0.4, col="white") +
   tmap::tm_scale_bar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 

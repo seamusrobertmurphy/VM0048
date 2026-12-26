@@ -1,14 +1,14 @@
 [
   {
-    "listing": "/teaching/index.html",
-    "items": []
-  },
-  {
     "listing": "/index.html",
     "items": [
       "/baseline.html",
       "/deforisk.html",
       "/leakage.html"
     ]
+  },
+  {
+    "listing": "/teaching/index.html",
+    "items": []
   }
 ]

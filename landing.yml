@@ -10,7 +10,7 @@
   path: ./deforisk.qmd
   image: assets/outputs/deforisk-icon.png
   description: >
-    A workflow for deriving jurisidictional allocated deforestation risk mapping compliant with Verra’s VMD0055 (V1.1) module.
+    A workflow for deriving jurisdictional allocated deforestation risk mapping compliant with Verra’s VMD0055 (V1.1) module.
   categories: [Risk]
   date: 2025-01-04
   
@@ -18,7 +18,6 @@
   path: ./leakage.qmd
   image: assets/outputs/leakage-icon.png
   description: >
-    A locator map showing the geographic position of a field site within its 
-    local and national context, helping users quickly identify its broader location.
+    Geospatial methodology to delineate a VMD0055-compliant leakage belt, including procedural guidelines for meeting the VM0048 standard, an overview of data sources and their qualifying criteria, and methodological recommendations for data processing tasks and reporting accuracy metrics.
   categories: [Leakage]
   date: 2025-01-08

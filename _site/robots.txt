@@ -1,1 +1,1 @@
-Sitemap: https://seamusrobertmurphy.quarto.pub/vm0048/sitemap.xml
+Sitemap: https://seamusrobertmurphy.github.io/VM0048/sitemap.xml

@@ -1,12 +1,12 @@
 ---
-title: "VM0048: Jurisidictional Deforestation Risk Allocation"
+title: "VM0048: Jurisdictional Deforestation Risk Allocation"
 date: 2025-01-04
 author: 
   - name: Seamus Murphy
     orcid: 0000-0002-1792-0351 
     email: seamusrobertmurphy@gmail.com
 abstract: > 
-  A workflow for deriving jurisidictional risk-allocated deforestation mapping compliant with Verra's [VMD0055 (V1.1)](https://verra.org/wp-content/uploads/2024/10/VMD0055-Estimation-of-Emission-Reductions-from-Avoiding-Unplanned-Deforestation-v1.1-CLEAN-2024.10.21.24.pdf) module and the [VM0048 (V1.0)](https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf) consolidated methodology. This includes baseline estimates of forest change and jurisdictional allocated deforestation.
+  A workflow for deriving jurisdictional risk-allocated deforestation mapping compliant with Verra's [VMD0055 (V1.1)](https://verra.org/wp-content/uploads/2024/10/VMD0055-Estimation-of-Emission-Reductions-from-Avoiding-Unplanned-Deforestation-v1.1-CLEAN-2024.10.21.24.pdf) module and the [VM0048 (V1.0)](https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf) consolidated methodology. This includes baseline estimates of forest change and jurisdictional allocated deforestation.
 keywords:
   - REDD+
   - VCS
@@ -100,7 +100,7 @@ div.column {
 
 This assessment develops a spatially explicit deforestation risk map and allocation framework for Bong County, Liberia, following Verra's VM0048 methodology requirements. The analysis integrates the baseline emissions estimates developed in the previous workflow with spatial risk modeling to allocate jurisdictional deforestation across the landscape based on empirically-derived risk factors.
 
-This analysis maintains consistency with the baseline emissions assessment by focusing exclusively on Bong County (8,772 km²), located in west-central Liberia. The county encompasses diverse forest-agricultural landscapes within the Upper Guinea Forest biodiversity hotspot, representing typical West African deforestation pressures including:
+This analysis focuses exclusively on Bong County (8,772 km²), located in west-central Liberia. The county encompasses diverse forest-agricultural landscapes within the Upper Guinea Forest biodiversity hotspot, representing typical West African deforestation pressures including:
 
 -   Agricultural expansion (primarily rice and cassava)
 -   Small-scale logging and charcoal production
@@ -134,6 +134,14 @@ crs_master = sf::st_crs(aoi_country)
 area_km2 = as.numeric(sf::st_area(aoi_states)) / 1e6
 cat("Study Area: Bong County, Liberia\n")
 cat("Study Area:", round(area_km2, 0), "km²\n")
+```
+
+```{r}
+#| warning: false
+#| message: false
+#| echo: true
+#| eval: false
+#| comment: NA
 
 # Visualize AOI
 tmap::tmap_mode("view")
@@ -142,6 +150,12 @@ tmap::tm_shape(aoi_country) + tmap::tm_borders(col="purple", lwd=2) +
   tmap::tm_scalebar(position=c("RIGHT", "BOTTOM"), text.size = .5) +
   tmap::tm_title("AOI Jurisdictional Boundaries", size=.8) + 
   tmap::tm_basemap("OpenTopoMap") 
+```
+
+```{r}
+#| echo: false
+
+knitr::include_graphics("./assets/MAPS/deforisk-aoi-map.png")
 ```
 
 #### Area check
@@ -156,7 +170,7 @@ In Liberia, the official definition of forest land is provided by the Forestry D
 #| warning: false
 #| message: false
 #| echo: true
-#| eval: true
+#| eval: false
 #| comment: NA
 
 forest_2024=terra::rast("./assets/LULC/outputs/forest_2024.tif")
@@ -166,6 +180,12 @@ forest_2024_poly |> sf::st_drop_geometry() |> janitor::adorn_totals()
 slivers = forest_2024_poly |> dplyr::filter(as.numeric(area_ha) < 1)  
 slivers 
 # no artefacts found??
+```
+
+```{r}
+#| echo: false
+
+knitr::kable(read.csv("./assets/tables/forest-area-check.csv", check.names = FALSE, colClasses = "character"))
 ```
 
 ------------------------------------------------------------------------
@@ -288,7 +308,7 @@ writeRaster(slope_norm, "./assets/RISK/slope_norm.tif", overwrite=T)
 #| echo: false
 #| comment: NA
 
-deforestation_yr_zone <- stars::read_stars("./assers/LULC/outputs/annual_loss_2014_2024_zonal.tif")
+deforestation_yr_zone <- stars::read_stars("./assets/LULC/outputs/annual_loss_2014_2024_zonal.tif")
 distance_to_edge   <- stars::read_stars("./assets/RISK/distance_to_edge_inverted.tif")
 distance_to_places <- stars::read_stars("./assets/RISK/distance_to_places_inverted.tif")
 distance_to_roads  <- stars::read_stars("./assets/RISK/distance_to_roads_inverted.tif")
@@ -365,6 +385,11 @@ knitr::include_graphics(c("./assets/MAPS/annual_zonal_deforestation.png",
                           "./assets/MAPS/distance_to_road.png",
                           "./assets/MAPS/distance_to_water.png",
                           "./assets/MAPS/slope_normalized.png"))
+```
+
+```{r}
+#| echo: false
+#| eval: false
 
 deforestation_yr_zone <- terra::rast("./assets/LULC/outputs/annual_loss_2014_2024_zonal.tif")
 distance_to_edge   <- terra::rast("./assets/RISK/distance_to_edge_inverted.tif")
@@ -379,7 +404,7 @@ slope              <- terra::rast("./assets/RISK/slope_norm.tif")
 
 Two methods were explored for weighting variables and creating a generalized deforestation risk index. We could consider developing a spatial risk model using the `spatstat` package or logistic regression, as has been cited in recent Verra guides. In addition, some of the heavy lifting with input formatting and data wrangling has already been completed.
 
-However, spatial modelling has tended to produce challenges when fitting such large country-wide covariates. Moreover, these kinds of spatialy driven models tend to require longer training procedures due to their intercept-based spatial kernels and slower resampling patterns.
+However, spatial modelling has tended to produce challenges when fitting such large country-wide covariates. Moreover, these kinds of spatially driven models tend to require longer training procedures due to their intercept-based spatial kernels and slower resampling patterns.
 
 Alternatively, we have drafted a tentative risk indexing approach based on a weighted sum of subjectively scored covariate effects. While each variable would still need a carefully reasoned score, this option offers a more streamlined method that is easier to adjust. We applied this risk index to inform a risk weighted allocation of the 10-year deforestation rate, first by multiplying the fraction of pixel risk by zonal forest loss, and second by factoring out annual zonal loss by multiplying by pixel risk values, as shown below
 
@@ -448,13 +473,22 @@ terra::plot(allocated_loss, main="Allocated deforestation map")
 #| warning: false
 #| message: false
 #| echo: false
-#| eval: true
+#| eval: false
 #| comment: NA
 
 risk_index_norm <- terra::rast("./assets/RISK/deforestation_risk.tif")
 allocated_loss <- terra::rast("./assets/RISK/allocated_deforestation.tif")
 terra::plot(risk_index_norm, main="Deforestation risk map")
 terra::plot(allocated_loss, main="Allocated deforestation map")
+```
+
+```{r}
+#| layout-ncol: 3
+#| echo: false
+
+knitr::include_graphics(c(
+  "./assets/MAPS/deforestation-risk.png",
+  "./assets/MAPS/allocated-deforestation.png"))
 ```
 
 ###### Runtime log
