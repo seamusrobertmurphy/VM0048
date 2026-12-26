@@ -6,8 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="author" content="Seamus Murphy">
+<meta name="dcterms.date" content="2026-12-26">
+<meta name="keywords" content="Uncertainty, Buffer pool, Carbon verification">
 
-<title>Uncertainty – VM0048</title>
+<title>VM0048: Uncertainty and Buffer – VM0048</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -55,7 +58,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -102,12 +125,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
-<meta property="og:title" content="Uncertainty – VM0048">
-<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0048/assets/outputs/04-population-map.png">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="VM0048: Uncertainty and Buffer – VM0048">
+<meta property="og:description" content="A worked example of the uncertainty deductions, buffer contribution and credit calculation in Verra’s VMD0055 (V1.2) module. The example runs on dummy data.">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0048/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0048">
-<meta property="og:image:height" content="6576">
-<meta property="og:image:width" content="2682">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light">
@@ -254,10 +305,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#aois-projection" id="toc-aois-projection" class="nav-link active" data-scroll-target="#aois-projection">1. AOIs &amp; projection</a></li>
-  <li><a href="#download-population-data" id="toc-download-population-data" class="nav-link" data-scroll-target="#download-population-data">2. Download population data</a></li>
-  <li><a href="#customize-layout" id="toc-customize-layout" class="nav-link" data-scroll-target="#customize-layout">3. Customize layout</a></li>
-  <li><a href="#save-output" id="toc-save-output" class="nav-link" data-scroll-target="#save-output">4. Save output</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#stock-uncertainty" id="toc-stock-uncertainty" class="nav-link" data-scroll-target="#stock-uncertainty">2. Stock Uncertainty</a></li>
+  <li><a href="#area-uncertainty" id="toc-area-uncertainty" class="nav-link" data-scroll-target="#area-uncertainty">3. Area Uncertainty</a></li>
+  <li><a href="#risk-rating" id="toc-risk-rating" class="nav-link" data-scroll-target="#risk-rating">4. Risk Rating</a></li>
+  <li><a href="#buffer-contribution" id="toc-buffer-contribution" class="nav-link" data-scroll-target="#buffer-contribution">5. Buffer Contribution</a></li>
+  <li><a href="#final-credits" id="toc-final-credits" class="nav-link" data-scroll-target="#final-credits">6. Final Credits</a>
+  <ul>
+  <li><a href="#runtime-info" id="toc-runtime-info" class="nav-link" data-scroll-target="#runtime-info">Runtime Info</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -266,150 +322,542 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Uncertainty</h1>
+<h1 class="title">VM0048: Uncertainty and Buffer</h1>
 </div>
 
 
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Seamus Murphy <a href="mailto:seamusrobertmurphy@gmail.com" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> <a href="https://orcid.org/0000-0002-1792-0351" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+          </div>
+  </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 26, 2026</p>
+    </div>
+  </div>
   
     
   </div>
   
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>A worked example of the uncertainty deductions, buffer contribution and credit calculation in Verra’s <a href="https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/">VMD0055 (V1.2)</a> module. The example runs on dummy data.</p>
+  </div>
+</div>
 
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Uncertainty, Buffer pool, Carbon verification</p>
+  </div>
+</div>
 
 </header>
 
 
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>VMD0055 makes two separate deductions before credits are issued <span class="citation" data-cites="verra2026">(<a href="#ref-verra2026" role="doc-biblioref">Verra 2026</a>)</span>. The uncertainty deduction adjusts carbon stocks and deforested areas that were measured imprecisely. The buffer contribution withholds credits against the risk that stored carbon is later lost.</p>
+<p>This chapter works through both deductions in five steps. It estimates the uncertainty of the carbon stocks, then the uncertainty of the deforested area. It then sets the risk rating, calculates the buffer contribution and ends with the credits issued.</p>
+<p>The example covers a dummy project with two forest strata and three years of monitoring. The mean stocks of the community forest come from Table 3 of the <a href="./baseline.html">Baseline</a> chapter. Every other input is a dummy value, including all standard errors, so no result describes a real project.</p>
+<p>Uncertainty is the half-width of the two-sided 90 per cent confidence interval, given as a percentage of the estimate. VMD0055 allows a t value of 1.6449 for that interval when areas are estimated. It allows 0.4307 for the one-sided 66.67 per cent interval used in the deductions. The example used both values throughout.</p>
 <div class="cell">
-<style type="text/css">
-div.column {
-    display: inline-block;
-    vertical-align: top;
-    width: 50%;
-}
-</style>
-</div>
-<ul>
-<li>Declare aoi, extent &amp; projection</li>
-<li>Download &amp; tidy population dataset</li>
-<li>Customize layers &amp; plot map</li>
-<li>Save output &amp; format resolution</li>
-</ul>
-<section id="aois-projection" class="level2">
-<h2 class="anchored" data-anchor-id="aois-projection">1. AOIs &amp; projection</h2>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>crs_master <span class="ot">&lt;-</span> <span class="fu">st_crs</span>(<span class="st">"epsg:4326"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>aoi_site   <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">read_sf</span>(<span class="st">"./assets/inputs/chilwa_watershed_4326.shp"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_cast</span>() <span class="sc">|&gt;</span> <span class="fu">st_transform</span>(crs_master)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>aoi_country <span class="ot">&lt;-</span> giscoR<span class="sc">::</span><span class="fu">gisco_get_countries</span>(<span class="at">country =</span> <span class="st">"Malawi"</span>, <span class="at">resolution =</span> <span class="st">"3"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_cast</span>() <span class="sc">|&gt;</span> <span class="fu">st_transform</span>(crs_master)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>aoi_region <span class="ot">&lt;-</span> giscoR<span class="sc">::</span><span class="fu">gisco_get_countries</span>(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">country =</span> <span class="fu">c</span>(<span class="st">"Malawi"</span>, <span class="st">"Zambia"</span>, <span class="st">"Tanzania"</span>, <span class="st">"Mozambique"</span>), <span class="at">resolution =</span> <span class="st">"3"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_cast</span>() <span class="sc">|&gt;</span> <span class="fu">st_transform</span>(crs_master)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Interactive map mode: "view"</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_region) <span class="sc">+</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"green"</span>) <span class="sc">+</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_country) <span class="sc">+</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>t_90 <span class="ot">=</span> <span class="fl">1.6449</span>   <span class="co"># two-sided 90 percent confidence interval</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>t_67 <span class="ot">=</span> <span class="fl">0.4307</span>   <span class="co"># one-sided 66.67 percent confidence interval</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Equations 10, 11 and 48: no adjustment up to 10 percent uncertainty</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>adjustment <span class="ot">=</span> <span class="cf">function</span>(u_pct) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(u_pct <span class="sc">&lt;</span> <span class="dv">100</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(u_pct <span class="sc">&lt;=</span> <span class="dv">10</span>, <span class="dv">0</span>, u_pct <span class="sc">*</span> t_67 <span class="sc">/</span> (<span class="dv">100</span> <span class="sc">*</span> t_90))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
-<section id="download-population-data" class="level2">
-<h2 class="anchored" data-anchor-id="download-population-data">2. Download population data</h2>
+<section id="stock-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="stock-uncertainty">2. Stock Uncertainty</h2>
+<p>Each carbon pool needs a mean and a standard error for every stratum, before and after deforestation. The standard errors must cover plot sampling and parameters such as the carbon fraction and root-to-shoot ratio. VMD0055 leaves out the error of allometric equations and does not require measurement error.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># best 1x1km raster format (person/km^2)</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#url &lt;- "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_1000/V1-0/GHS_POP_E2025_GLOBE_R2023A_54009_1000_V1_0.zip"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># file_name = "GHS_POP_E2025_GLOBE_R2023A_54009_1000_V1_0.tif"</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># download.file(url = url, path = getwd(), destfile = file_name)</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"~/repos/datasets/population/GHS_POP_E2025_GLOBE_R2023A_54009_1000_V1_0.tif"</span>)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(pop, <span class="st">"EPSG:4326"</span>) <span class="co"># reproject to fix NAs</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(pop, aoi_country, <span class="at">snap =</span> <span class="st">"in"</span>, <span class="at">mask =</span> T)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pop)[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">"density_km"</span> <span class="co"># number of persons per sq kilometer</span></span>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dummy data, except the community forest means (Baseline chapter, Table 3)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>stocks <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">stratum =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Community forest"</span>, <span class="st">"Degraded forest"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">pool    =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Aboveground"</span>, <span class="st">"Belowground"</span>, <span class="st">"Soil"</span>), <span class="dv">2</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">pre     =</span> <span class="fu">c</span>(<span class="fl">452.74</span>, <span class="fl">108.64</span>, <span class="fl">167.33</span>, <span class="fl">260.00</span>, <span class="fl">62.00</span>, <span class="fl">150.00</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">se_pre  =</span> <span class="fu">c</span>( <span class="fl">40.00</span>,  <span class="fl">14.00</span>,  <span class="fl">15.00</span>,  <span class="fl">28.00</span>,  <span class="fl">9.00</span>,  <span class="fl">14.00</span>),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">post    =</span> <span class="fu">c</span>( <span class="fl">95.25</span>,  <span class="fl">25.73</span>, <span class="fl">130.55</span>,  <span class="fl">95.25</span>, <span class="fl">25.73</span>, <span class="fl">117.03</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">se_post =</span> <span class="fu">c</span>( <span class="fl">12.00</span>,   <span class="fl">5.00</span>,  <span class="fl">13.00</span>,  <span class="fl">12.00</span>,  <span class="fl">5.00</span>,  <span class="fl">12.00</span>))</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_country) <span class="sc">+</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(pop) <span class="sc">+</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_raster</span>(</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">style           =</span> <span class="st">"fixed"</span>,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha           =</span> <span class="dv">1</span>,</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette         =</span> <span class="st">"OrRd"</span>,</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">title           =</span> <span class="st">"People/Km^2"</span>,</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks          =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.01</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">50000</span>)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Baseline deforestation allocated to each stratum (ha per year), dummy data</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>ad_bsl <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Community forest"</span> <span class="ot">=</span> <span class="dv">300</span>, <span class="st">"Degraded forest"</span> <span class="ot">=</span> <span class="dv">200</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The emission from each pool is the stock before deforestation minus the stock after it. Equation 4 combines the two half-widths as the root of their summed squares.</p>
+<p><span class="math display">\[U(\Delta C_{p,i}) = \sqrt{U(C_{p,i})^2 + U(C_{p,post,i})^2} \tag{4}\]</span></p>
+<p>where <span class="math inline">\(U\)</span> is the half-width of the 90 per cent confidence interval, <span class="math inline">\(p\)</span> is the carbon pool and <span class="math inline">\(i\)</span> is the forest stratum.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>stocks<span class="sc">$</span>dC   <span class="ot">=</span> stocks<span class="sc">$</span>pre <span class="sc">-</span> stocks<span class="sc">$</span>post</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>stocks<span class="sc">$</span>u_dC <span class="ot">=</span> <span class="fu">sqrt</span>((t_90 <span class="sc">*</span> stocks<span class="sc">$</span>se_pre)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (t_90 <span class="sc">*</span> stocks<span class="sc">$</span>se_post)<span class="sc">^</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><em>Table 1: Carbon stocks and half-widths of the 90% confidence interval (tCO2e ha-1), dummy data</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stratum</th>
+<th style="text-align: left;">Pool</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+<th style="text-align: right;">Emission</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">Aboveground</td>
+<td style="text-align: right;">452.74 ± 65.80</td>
+<td style="text-align: right;">95.25 ± 19.74</td>
+<td style="text-align: right;">357.49 ± 68.69</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">Belowground</td>
+<td style="text-align: right;">108.64 ± 23.03</td>
+<td style="text-align: right;">25.73 ± 8.22</td>
+<td style="text-align: right;">82.91 ± 24.45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">Soil</td>
+<td style="text-align: right;">167.33 ± 24.67</td>
+<td style="text-align: right;">130.55 ± 21.38</td>
+<td style="text-align: right;">36.78 ± 32.65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Aboveground</td>
+<td style="text-align: right;">260.00 ± 46.06</td>
+<td style="text-align: right;">95.25 ± 19.74</td>
+<td style="text-align: right;">164.75 ± 50.11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Belowground</td>
+<td style="text-align: right;">62.00 ± 14.80</td>
+<td style="text-align: right;">25.73 ± 8.22</td>
+<td style="text-align: right;">36.27 ± 16.94</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Soil</td>
+<td style="text-align: right;">150.00 ± 23.03</td>
+<td style="text-align: right;">117.03 ± 19.74</td>
+<td style="text-align: right;">32.97 ± 30.33</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Equations 5 and 7 average each pool over the strata, weighted by the baseline deforestation in each. The areas are treated as exact. Equations 6, 8 and 9 then add the pools together and express the combined half-width as a percentage.</p>
+<p><span class="math display">\[W\Delta C_p = \frac{\sum_i AD_{BSL,i} \times \Delta C_{p,i}}{\sum_i AD_{BSL,i}} \tag{5}\]</span></p>
+<p><span class="math display">\[U(W\Delta C_p) = \frac{\sqrt{\sum_i \left(AD_{BSL,i} \times U(\Delta C_{p,i})\right)^2}}{\sum_i AD_{BSL,i}} \tag{7}\]</span></p>
+<p><span class="math display">\[U_\%(W\Delta C) = 100 \times \frac{\sqrt{\sum_p U(W\Delta C_p)^2}}{\sum_p W\Delta C_p} \tag{8, 9}\]</span></p>
+<p>where <span class="math inline">\(AD_{BSL,i}\)</span> is the baseline deforestation in stratum <span class="math inline">\(i\)</span> (ha per year). Equation 11 sets the discount when uncertainty exceeds 10 per cent. At or below 10 per cent, the discount is zero.</p>
+<p><span class="math display">\[DF_{W\Delta C} = \frac{U_\%(W\Delta C) \times t_{66.67\%}}{100 \times t_{10\%}} \tag{11}\]</span></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ad       <span class="ot">=</span> ad_bsl[stocks<span class="sc">$</span>stratum]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>w_dC     <span class="ot">=</span> <span class="fu">tapply</span>(ad <span class="sc">*</span> stocks<span class="sc">$</span>dC, stocks<span class="sc">$</span>pool, sum) <span class="sc">/</span> <span class="fu">sum</span>(ad_bsl)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>u_w_dC   <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">tapply</span>((ad <span class="sc">*</span> stocks<span class="sc">$</span>u_dC)<span class="sc">^</span><span class="dv">2</span>, stocks<span class="sc">$</span>pool, sum)) <span class="sc">/</span> <span class="fu">sum</span>(ad_bsl)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>wdc      <span class="ot">=</span> <span class="fu">sum</span>(w_dC)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>u_wdc    <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(u_w_dC<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>u_pct_dC <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> u_wdc <span class="sc">/</span> wdc</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>df_dC    <span class="ot">=</span> <span class="fu">adjustment</span>(u_pct_dC)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The weighted emission was 379.90 ± 53.78 tCO2e per hectare, an uncertainty of 14.16 per cent. That exceeded 10 per cent, so every pool was discounted by 3.71 per cent. The discounted emissions apply to both baseline and project deforestation inside the project area. Emissions in the leakage belt are not discounted.</p>
+<p><em>Table 2: Discount at different levels of uncertainty</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Uncertainty (%)</th>
+<th style="text-align: right;">Discount (%)</th>
+<th style="text-align: right;">Left from 100,000 tCO2e</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">100,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">100,000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3.14</td>
+<td style="text-align: right;">96,858</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3.93</td>
+<td style="text-align: right;">96,072</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5.24</td>
+<td style="text-align: right;">94,763</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">7.86</td>
+<td style="text-align: right;">92,145</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
-<section id="customize-layout" class="level2">
-<h2 class="anchored" data-anchor-id="customize-layout">3. Customize layout</h2>
+<section id="area-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="area-uncertainty">3. Area Uncertainty</h2>
+<p>Deforestation during the monitoring period is estimated from sample points interpreted on high-resolution imagery. VMD0055 requires the project area, the leakage belt and each forest stratum to be sampled as separate strata. It also advises at least three strata that differ in their likelihood of deforestation. A map accuracy table, such as the one in the Baseline chapter, does not replace this sample.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># static mapping mode</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>) </span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_country) <span class="sc">+</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(pop) <span class="sc">+</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_raster</span>(</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">style           =</span> <span class="st">"fixed"</span>,</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha           =</span> <span class="dv">1</span>,</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette         =</span> <span class="st">"OrRd"</span>,</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title           =</span> <span class="st">"People/Km^2"</span>,</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks          =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.01</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">50000</span>)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_region) <span class="sc">+</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd =</span> <span class="fl">0.5</span>, <span class="at">col =</span> <span class="st">"black"</span>) <span class="sc">+</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_site) <span class="sc">+</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">fill_alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_graticules</span>(</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">lines           =</span> T, </span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels.rot      =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">90</span>), </span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">lwd             =</span> <span class="fl">0.2</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">breaks          =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>),</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">position        =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>),</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">text.size       =</span> <span class="fl">0.5</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">type            =</span> <span class="st">"4star"</span>,</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">size            =</span> <span class="dv">1</span>,</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">color.dark      =</span> <span class="st">"gray60"</span>,</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">text.color      =</span> <span class="st">"gray60"</span>,</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">position        =</span> <span class="fu">c</span>(<span class="st">"LEFT"</span>, <span class="st">"top"</span>)</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_credits</span>(</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">text            =</span> <span class="st">"EPSG:4326"</span>, </span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">color           =</span> <span class="st">"gray60"</span>,</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">size            =</span> <span class="fl">0.5</span>,</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">position        =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"BOTTOM"</span>)</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_layout</span>(</span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">main.title      =</span> <span class="st">"Population Density"</span>,</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">title.size      =</span> <span class="dv">1</span>,</span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">title.position  =</span> <span class="fu">c</span>(<span class="st">"right"</span>, <span class="st">"top"</span>),</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.outside  =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"bottom"</span>),</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.text.size=</span> <span class="fl">0.5</span>,</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.title.size =</span> <span class="fl">0.5</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    ) <span class="ot">-&gt;</span> map_population</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>map_population</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dummy data: sample points, and those that changed from forest to non-forest.</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># The dummy leakage belt holds degraded forest only.</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>samples <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">zone   =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Project area"</span>, <span class="st">"Project area"</span>, <span class="st">"Leakage belt"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">forest =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Community forest"</span>, <span class="st">"Degraded forest"</span>, <span class="st">"Degraded forest"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">risk   =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"High"</span>, <span class="st">"Medium"</span>, <span class="st">"Low"</span>), <span class="dv">3</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">area   =</span> <span class="fu">c</span>(<span class="dv">3000</span>, <span class="dv">4000</span>, <span class="dv">6000</span>, <span class="dv">2000</span>, <span class="dv">3000</span>, <span class="dv">4000</span>, <span class="dv">7000</span>, <span class="dv">11000</span>, <span class="dv">20000</span>),   <span class="co"># ha</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">300</span>, <span class="dv">200</span>, <span class="dv">180</span>, <span class="dv">200</span>, <span class="dv">150</span>, <span class="dv">120</span>, <span class="dv">700</span>, <span class="dv">550</span>, <span class="dv">600</span>),</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">lost   =</span> <span class="fu">c</span>(<span class="dv">14</span>, <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">48</span>, <span class="dv">17</span>, <span class="dv">3</span>))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>years <span class="ot">=</span> <span class="dv">3</span>   <span class="co"># length of the monitoring period</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="assets/outputs/04-population-map.png" class="img-fluid figure-img"></p>
-<figcaption>Figure 1: Population Map</figcaption>
-</figure>
+<p><em>Table 3: Sample points by sampling stratum, dummy data</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 20%">
+<col style="width: 22%">
+<col style="width: 11%">
+<col style="width: 8%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Zone</th>
+<th style="text-align: left;">Forest stratum</th>
+<th style="text-align: left;">Deforestation risk</th>
+<th style="text-align: right;">Area (ha)</th>
+<th style="text-align: right;">Points</th>
+<th style="text-align: right;">Deforested points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Project area</td>
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: right;">3,000</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Project area</td>
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: right;">4,000</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Project area</td>
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: right;">6,000</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Project area</td>
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: right;">2,000</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Project area</td>
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: right;">3,000</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Project area</td>
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: right;">4,000</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leakage belt</td>
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: right;">7,000</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leakage belt</td>
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: right;">11,000</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leakage belt</td>
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: right;">20,000</td>
+<td style="text-align: right;">600</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
 </div>
+</div>
+<p>Equations 42 to 44 turn the counts into areas. Equations 45 to 47 give the uncertainty of all deforestation in the sampling frame, which covers the project area and the leakage belt.</p>
+<p><span class="math display">\[S(Prop_{UDef}) = \sqrt{\sum_{ss} \frac{ws_{ss}^2 \times \frac{Count_{UDef,ss}}{Count_{ss}} \times \left(1 - \frac{Count_{UDef,ss}}{Count_{ss}}\right)}{Count_{ss} - 1}} \tag{45}\]</span></p>
+<p><span class="math display">\[U_\%(A_{UDef}) = 100 \times t_{10\%} \times \frac{S(Prop_{UDef}) \times A_{PSF}}{A_{UDef}} \tag{46, 47}\]</span></p>
+<p>where <span class="math inline">\(ws_{ss}\)</span> is the share of the sampling frame in sampling stratum <span class="math inline">\(ss\)</span>, <span class="math inline">\(Count\)</span> is the number of sample points and <span class="math inline">\(A_{PSF}\)</span> is the area of the sampling frame (ha).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>a_psf  <span class="ot">=</span> <span class="fu">sum</span>(samples<span class="sc">$</span>area)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ws     <span class="ot">=</span> samples<span class="sc">$</span>area <span class="sc">/</span> a_psf</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>prop   <span class="ot">=</span> samples<span class="sc">$</span>lost <span class="sc">/</span> samples<span class="sc">$</span>points</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>a_lost <span class="ot">=</span> a_psf <span class="sc">*</span> ws <span class="sc">*</span> prop              <span class="co"># deforested area in each stratum (ha)</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>in_pa  <span class="ot">=</span> samples<span class="sc">$</span>zone <span class="sc">==</span> <span class="st">"Project area"</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>a_pa   <span class="ot">=</span> <span class="fu">tapply</span>(a_lost[in_pa], samples<span class="sc">$</span>forest[in_pa], sum)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>a_lb   <span class="ot">=</span> <span class="fu">sum</span>(a_lost[<span class="sc">!</span>in_pa])</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>s_prop <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(ws<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> prop <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> prop) <span class="sc">/</span> (samples<span class="sc">$</span>points <span class="sc">-</span> <span class="dv">1</span>)))</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>u_pct_area <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> t_90 <span class="sc">*</span> s_prop <span class="sc">*</span> a_psf <span class="sc">/</span> (<span class="fu">sum</span>(a_pa) <span class="sc">+</span> a_lb)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Equation 48 uses the same formula as the stock discount, with one difference. The measured area is scaled up, because more project deforestation means fewer credits. Equations 49 and 51 apply the factor and divide by the years monitored.</p>
+<p><span class="math display">\[AD_{MP,i} = \frac{A_{PA,UDef,i} \times (1 + IF_{UDef})}{MPL} \tag{49, 51}\]</span></p>
+<p>where <span class="math inline">\(IF_{UDef}\)</span> is the inflation factor and <span class="math inline">\(MPL\)</span> is the length of the monitoring period (years).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>if_area <span class="ot">=</span> <span class="fu">adjustment</span>(u_pct_area)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ad_mp   <span class="ot">=</span> a_pa <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> if_area) <span class="sc">/</span> years</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>The sample gave 380 ha of deforestation in the project area over three years. Uncertainty for the whole sampling frame was 17.65 per cent, so the area was raised by 4.62 per cent. The result was 132.5 ha per year, against 500 ha per year in the baseline.</p>
+<p>The baseline rate carries its own deduction, made when the jurisdictional data are prepared. Uncertainty between 10 and 20 per cent scales the historical area down, and data above 20 per cent are not admissible.</p>
 </section>
-<section id="save-output" class="level2">
-<h2 class="anchored" data-anchor-id="save-output">4. Save output</h2>
+<section id="risk-rating" class="level2">
+<h2 class="anchored" data-anchor-id="risk-rating">4. Risk Rating</h2>
+<p>The buffer percentage comes from the AFOLU Non-Permanence Risk Tool, which projects complete online in the Verra Project Hub. Version 5.0 of its procedure sets the rules <span class="citation" data-cites="verra2025risk">(<a href="#ref-verra2025risk" role="doc-biblioref">Verra 2025</a>)</span>. The tool scores internal, external and natural risks, adds the three scores and rounds the total up to a whole number. A total below 12 is raised to 12. A project fails if its total exceeds 60, or if a category exceeds its own limit.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_save</span>(map_population, <span class="st">"assets/outputs/04-population-map.png"</span>, <span class="at">asp =</span> <span class="dv">0</span>, <span class="at">dpi =</span> <span class="dv">600</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">category =</span> <span class="fu">c</span>(<span class="st">"Internal"</span>, <span class="st">"External"</span>, <span class="st">"Natural"</span>),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">rating   =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">2</span>, <span class="fl">3.75</span>),   <span class="co"># dummy data</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">limit    =</span> <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">20</span>, <span class="dv">35</span>))</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>buffer_rating <span class="ot">=</span> <span class="cf">function</span>(rating, limit) {</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  total <span class="ot">=</span> <span class="fu">ceiling</span>(<span class="fu">sum</span>(rating))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">any</span>(rating <span class="sc">&gt;</span> limit) <span class="sc">||</span> total <span class="sc">&gt;</span> <span class="dv">60</span>) <span class="fu">stop</span>(<span class="st">"Project fails the risk analysis"</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(total, <span class="dv">12</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>buffer_pct <span class="ot">=</span> <span class="fu">buffer_rating</span>(risk<span class="sc">$</span>rating, risk<span class="sc">$</span>limit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p><em>Table 4: Non-permanence risk ratings, dummy data</em></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Risk category</th>
+<th style="text-align: right;">Rating</th>
+<th style="text-align: right;">Highest allowed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Internal</td>
+<td style="text-align: right;">8.00</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">External</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Natural</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Overall, rounded up</strong></td>
+<td style="text-align: right;">14.00</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The ratings summed to 13.75, which rounded up to a buffer of 14 per cent.</p>
+</section>
+<section id="buffer-contribution" class="level2">
+<h2 class="anchored" data-anchor-id="buffer-contribution">5. Buffer Contribution</h2>
+<p>The buffer is a share of the carbon benefit inside the project area, which is baseline emissions minus project emissions. Other greenhouse gas emissions, such as methane from fire, are removed first. VMD0055 states that “Leakage emissions do not factor into the buffer calculations.”</p>
+<p><span class="math display">\[Buffer_{Total,t} = \left((\Delta C_{BSL,t} - GHG_{BSL,t}) - (\Delta C_{MP,t} - GHG_{MP,t})\right) \times \frac{Buffer_\%}{100} \tag{87}\]</span></p>
+<p>where <span class="math inline">\(\Delta C_{BSL,t}\)</span> and <span class="math inline">\(\Delta C_{MP,t}\)</span> are the baseline and project emissions in year <span class="math inline">\(t\)</span>, and <span class="math inline">\(GHG\)</span> is the part that comes from other greenhouse gas sources (tCO2e). Version 1.2 calculates each year separately, where version 1.1 used running totals.</p>
+<p>Equations 18 and 53 set the timing of those emissions. Aboveground carbon is emitted in the year of clearing. Belowground carbon is emitted over 10 years and soil carbon over 20 years. The example left out tree harvesting, wood products, dead wood, litter, fire and fertiliser emissions, so both <span class="math inline">\(GHG\)</span> terms are zero.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Equations 12 to 14: discounted emission per hectare, by pool and stratum</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>dCc <span class="ot">=</span> <span class="fu">tapply</span>(stocks<span class="sc">$</span>dC <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> df_dC), <span class="fu">list</span>(stocks<span class="sc">$</span>stratum, stocks<span class="sc">$</span>pool), sum)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Equations 18 and 53: annual emissions under constant yearly deforestation.</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Valid for the first 10 years, before the belowground emissions run out.</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>annual <span class="ot">=</span> <span class="cf">function</span>(ad, t) {</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(t <span class="sc">&lt;=</span> <span class="dv">10</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(ad <span class="sc">*</span> (dCc[<span class="fu">names</span>(ad), <span class="st">"Aboveground"</span>] <span class="sc">+</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>            t <span class="sc">*</span> dCc[<span class="fu">names</span>(ad), <span class="st">"Belowground"</span>] <span class="sc">/</span> <span class="dv">10</span> <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>            t <span class="sc">*</span> dCc[<span class="fu">names</span>(ad), <span class="st">"Soil"</span>] <span class="sc">/</span> <span class="dv">20</span>))</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>year <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span>years</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>bsl  <span class="ot">=</span> <span class="fu">sapply</span>(year, <span class="cf">function</span>(t) <span class="fu">annual</span>(ad_bsl, t))</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>mp   <span class="ot">=</span> <span class="fu">sapply</span>(year, <span class="cf">function</span>(t) <span class="fu">annual</span>(ad_mp, t))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>buffer <span class="ot">=</span> (bsl <span class="sc">-</span> mp) <span class="sc">*</span> buffer_pct <span class="sc">/</span> <span class="dv">100</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><em>Table 5: Yearly emissions and buffer contribution (tCO2e), dummy data</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Baseline</th>
+<th style="text-align: right;">Project</th>
+<th style="text-align: right;">Benefit</th>
+<th style="text-align: right;">Buffer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">138,942</td>
+<td style="text-align: right;">36,294</td>
+<td style="text-align: right;">102,648</td>
+<td style="text-align: right;">14,371</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">142,885</td>
+<td style="text-align: right;">37,326</td>
+<td style="text-align: right;">105,558</td>
+<td style="text-align: right;">14,778</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">146,827</td>
+<td style="text-align: right;">38,358</td>
+<td style="text-align: right;">108,469</td>
+<td style="text-align: right;">15,186</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Over three years, the benefit was 316,675 tCO2e and the buffer held 44,335 tCO2e of it.</p>
+</section>
+<section id="final-credits" class="level2">
+<h2 class="anchored" data-anchor-id="final-credits">6. Final Credits</h2>
+<p>Leakage is subtracted at this last stage. Equation 86 gives the net emission reductions, and equation 88 gives the credits for each year after the buffer is withheld. Credits are rounded down to whole units. Net reductions are set to zero in any year when leakage exceeds the carbon benefit.</p>
+<p><span class="math display">\[NER_t = \Delta C_{BSL,t} - \Delta C_{MP,t} - \Delta C_{LK,t} \tag{86}\]</span></p>
+<p><span class="math display">\[VCU_t = NER_t - Buffer_{Total,t} \tag{88}\]</span></p>
+<p>where <span class="math inline">\(NER_t\)</span> is the net emission reduction and <span class="math inline">\(\Delta C_{LK,t}\)</span> is the leakage in year <span class="math inline">\(t\)</span> (tCO2e). Verified Carbon Units, <span class="math inline">\(VCU_t\)</span>, are the credits issued for the year.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>leakage <span class="ot">=</span> <span class="fu">rep</span>(<span class="dv">5000</span>, years)   <span class="co"># dummy data (tCO2e per year)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ner     <span class="ot">=</span> bsl <span class="sc">-</span> mp <span class="sc">-</span> leakage</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ner     <span class="ot">=</span> <span class="fu">ifelse</span>(bsl <span class="sc">-</span> mp <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> ner <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="dv">0</span>, ner)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>vcu     <span class="ot">=</span> <span class="fu">floor</span>(ner <span class="sc">-</span> buffer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><em>Table 6: Credits issued in each year (tCO2e), dummy data</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Year</th>
+<th style="text-align: right;">Benefit</th>
+<th style="text-align: right;">Leakage</th>
+<th style="text-align: right;">Buffer</th>
+<th style="text-align: right;">Credits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">102,648</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">14,371</td>
+<td style="text-align: right;">83,277</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">105,558</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">14,778</td>
+<td style="text-align: right;">85,780</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">108,469</td>
+<td style="text-align: right;">5,000</td>
+<td style="text-align: right;">15,186</td>
+<td style="text-align: right;">88,283</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;">316,675</td>
+<td style="text-align: right;">15,000</td>
+<td style="text-align: right;">44,335</td>
+<td style="text-align: right;">257,340</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The project earned 257,340 credits over three years. With uncertainty at or below 10 per cent for both stocks and area, it would have earned 272,241. The two uncertainty adjustments therefore cost 14,901 credits, or 5.5 per cent.</p>
+<p>The formulas follow VMD0055 V1.2 and version 5.0 of the risk tool procedure. Projects should check them against the versions in force at the time of verification.</p>
+<section id="runtime-info" class="level4">
+<h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>─ Session info ───────────────────────────────────────────────────────────────
  setting  value
@@ -426,276 +874,56 @@ div.column {
  quarto   1.7.33 @ /usr/local/bin/quarto
 
 ─ Packages ───────────────────────────────────────────────────────────────────
- package            * version    date (UTC) lib source
- abind              * 1.4-8      2024-09-12 [1] CRAN (R 4.4.1)
- ape                  5.8-1      2024-12-16 [1] CRAN (R 4.4.1)
- assertthat           0.2.1      2019-03-21 [1] CRAN (R 4.4.1)
- backports            1.5.0      2024-05-23 [1] CRAN (R 4.4.1)
- base64enc            0.1-6      2026-02-02 [1] CRAN (R 4.4.3)
- bit                  4.6.0      2025-03-06 [1] CRAN (R 4.4.1)
- bit64                4.6.0-1    2025-01-16 [1] CRAN (R 4.4.1)
- bitops               1.0-9      2024-10-03 [1] CRAN (R 4.4.1)
- boot                 1.3-32     2025-08-29 [1] CRAN (R 4.4.1)
- brio                 1.1.5      2024-04-24 [1] CRAN (R 4.4.1)
- broom                1.0.12     2026-01-27 [1] CRAN (R 4.4.3)
- bslib              * 0.10.0     2026-01-26 [1] CRAN (R 4.4.3)
- cachem               1.1.0      2024-05-16 [1] CRAN (R 4.4.1)
- callr                3.7.6      2024-03-25 [1] CRAN (R 4.4.0)
- car                  3.1-5      2026-02-03 [1] CRAN (R 4.4.3)
- carData              3.0-6      2026-01-30 [1] CRAN (R 4.4.3)
- caret              * 7.0-1      2024-12-10 [1] CRAN (R 4.4.1)
- class                7.3-23     2025-01-01 [1] CRAN (R 4.4.1)
- classInt             0.4-11     2025-01-08 [1] CRAN (R 4.4.1)
- cli                * 3.6.5      2025-04-23 [1] CRAN (R 4.4.1)
- clue                 0.3-67     2026-02-18 [1] CRAN (R 4.4.3)
- cluster              2.1.8.2    2026-02-05 [1] CRAN (R 4.4.3)
- coda                 0.19-4.1   2024-01-31 [1] CRAN (R 4.4.1)
- codetools            0.2-20     2024-03-31 [2] CRAN (R 4.4.1)
- colorspace           2.1-2      2025-09-22 [1] CRAN (R 4.4.1)
- cols4all           * 0.10       2025-10-27 [1] CRAN (R 4.4.1)
- contfrac             1.1-12     2018-05-17 [1] CRAN (R 4.4.1)
- coro                 1.1.0      2024-11-05 [1] CRAN (R 4.4.1)
- corpcor              1.6.10     2021-09-16 [1] CRAN (R 4.4.1)
- covr               * 3.6.5      2025-11-09 [1] CRAN (R 4.4.1)
- cowplot            * 1.2.0      2025-07-07 [1] CRAN (R 4.4.1)
- crayon               1.5.3      2024-06-20 [1] CRAN (R 4.4.1)
- crosstalk            1.2.2      2025-08-26 [1] CRAN (R 4.4.1)
- cubature             2.1.4-1    2025-11-22 [1] CRAN (R 4.4.3)
- data.table           1.18.2.1   2026-01-27 [1] CRAN (R 4.4.3)
- DBI                  1.3.0      2026-02-25 [1] CRAN (R 4.4.3)
- deldir               2.0-4      2024-02-28 [1] CRAN (R 4.4.1)
- dendextend         * 1.19.1     2025-07-15 [1] CRAN (R 4.4.1)
- deSolve              1.42       2026-03-20 [1] CRAN (R 4.4.3)
- devtools             2.5.0      2026-03-14 [1] CRAN (R 4.4.3)
- DiagrammeR         * 1.0.11     2024-02-02 [1] CRAN (R 4.4.0)
- digest             * 0.6.39     2025-11-19 [1] CRAN (R 4.4.3)
- doParallel           1.0.17     2022-02-07 [1] CRAN (R 4.4.0)
- downlit            * 0.4.5      2025-11-14 [1] CRAN (R 4.4.3)
- dplyr              * 1.2.0      2026-02-03 [1] CRAN (R 4.4.3)
- dtw                * 1.23-1     2022-09-19 [1] CRAN (R 4.4.1)
- dtwclust           * 6.0.0      2024-07-23 [1] CRAN (R 4.4.1)
- e1071              * 1.7-17     2025-12-18 [1] CRAN (R 4.4.3)
- easypackages         0.1.0      2016-12-05 [1] CRAN (R 4.4.0)
- elevatr            * 0.99.1     2025-09-10 [1] CRAN (R 4.4.1)
- ellipsis             0.3.2      2021-04-29 [1] CRAN (R 4.4.1)
- elliptic             1.5-1      2025-11-10 [1] CRAN (R 4.4.1)
- evaluate             1.0.5      2025-08-27 [1] CRAN (R 4.4.1)
- exactextractr      * 0.10.1     2025-12-01 [1] CRAN (R 4.4.3)
- extrafont            0.20       2025-09-24 [1] CRAN (R 4.4.1)
- extrafontdb          1.1        2025-09-28 [1] CRAN (R 4.4.1)
- farver               2.1.2      2024-05-13 [1] CRAN (R 4.4.1)
- fastmap              1.2.0      2024-05-15 [1] CRAN (R 4.4.1)
- flexclust            1.5.0      2025-02-28 [1] CRAN (R 4.4.1)
- FNN                * 1.1.4.1    2024-09-22 [1] CRAN (R 4.4.1)
- forcats            * 1.0.1      2025-09-25 [1] CRAN (R 4.4.1)
- foreach              1.5.2      2022-02-02 [1] CRAN (R 4.4.0)
- Formula              1.2-5      2023-02-24 [1] CRAN (R 4.4.1)
- fs                   1.6.7      2026-03-06 [1] CRAN (R 4.4.3)
- future             * 1.70.0     2026-03-14 [1] CRAN (R 4.4.3)
- future.apply         1.20.2     2026-02-20 [1] CRAN (R 4.4.3)
- FuzzyNumbers         0.4-7      2021-11-15 [1] CRAN (R 4.4.1)
- FuzzyNumbers.Ext.2   3.2        2017-09-05 [1] CRAN (R 4.4.0)
- gdalcubes          * 0.7.3      2026-01-18 [1] CRAN (R 4.4.3)
- gdalUtilities      * 1.2.5      2023-08-10 [1] CRAN (R 4.4.0)
- generics             0.1.4      2025-05-09 [1] CRAN (R 4.4.1)
- geojsonsf          * 2.0.5      2025-11-26 [1] CRAN (R 4.4.3)
- geos               * 0.2.5      2025-12-19 [1] CRAN (R 4.4.3)
- ggmap              * 4.0.2      2025-09-11 [1] CRAN (R 4.4.1)
- ggplot2            * 4.0.2      2026-02-03 [1] CRAN (R 4.4.3)
- ggplotify          * 0.1.3      2025-09-20 [1] CRAN (R 4.4.1)
- ggpubr             * 0.6.3      2026-02-24 [1] CRAN (R 4.4.3)
- ggrepel            * 0.9.8      2026-03-17 [1] CRAN (R 4.4.3)
- ggsignif             0.6.4      2022-10-13 [1] CRAN (R 4.4.0)
- ggspatial          * 1.1.10     2025-08-24 [1] CRAN (R 4.4.1)
- ggstats            * 0.13.0     2026-03-06 [1] CRAN (R 4.4.3)
- giscoR             * 1.0.1      2026-01-23 [1] CRAN (R 4.4.3)
- globals              0.19.1     2026-03-13 [1] CRAN (R 4.4.3)
- glue                 1.8.0      2024-09-30 [1] CRAN (R 4.4.1)
- gmm                  1.9-1      2025-08-26 [1] CRAN (R 4.4.1)
- gower                1.0.2      2024-12-17 [1] CRAN (R 4.4.1)
- gridExtra            2.3        2017-09-09 [1] CRAN (R 4.4.1)
- gridGraphics         0.5-1      2020-12-13 [1] CRAN (R 4.4.1)
- gtable               0.3.6      2024-10-25 [1] CRAN (R 4.4.1)
- hardhat              1.4.2      2025-08-20 [1] CRAN (R 4.4.1)
- hdf5r              * 1.3.12     2025-01-20 [1] CRAN (R 4.4.1)
- hexbin               1.28.5     2024-11-13 [1] CRAN (R 4.4.1)
- hms                  1.1.4      2025-10-17 [1] CRAN (R 4.4.1)
- htmltools          * 0.5.9      2025-12-04 [1] CRAN (R 4.4.3)
- htmlwidgets          1.6.4      2023-12-06 [1] CRAN (R 4.4.0)
- httpuv               1.6.17     2026-03-18 [1] CRAN (R 4.4.3)
- httr               * 1.4.8      2026-02-13 [1] CRAN (R 4.4.3)
- httr2              * 1.2.2      2025-12-08 [1] CRAN (R 4.4.3)
- hypergeo             1.2-14     2025-03-24 [1] CRAN (R 4.4.1)
- interp               1.1-6      2024-01-26 [1] CRAN (R 4.4.1)
- ipred                0.9-15     2024-07-18 [1] CRAN (R 4.4.0)
- iterators            1.0.14     2022-02-05 [1] CRAN (R 4.4.1)
- jpeg                 0.1-11     2025-03-21 [1] CRAN (R 4.4.1)
- jquerylib            0.1.4      2021-04-26 [1] CRAN (R 4.4.0)
- jsonlite           * 2.0.0      2025-03-27 [1] CRAN (R 4.4.1)
- KernSmooth           2.23-26    2025-01-01 [1] CRAN (R 4.4.1)
- knitr                1.51       2025-12-20 [1] CRAN (R 4.4.3)
- kohonen            * 3.0.13     2026-01-22 [1] CRAN (R 4.4.3)
- later                1.4.8      2026-03-05 [1] CRAN (R 4.4.3)
- lattice            * 0.22-9     2026-02-09 [1] CRAN (R 4.4.3)
- latticeExtra         0.6-31     2025-09-10 [1] CRAN (R 4.4.1)
- lava                 1.8.2      2025-10-30 [1] CRAN (R 4.4.1)
- lazyeval             0.2.2      2019-03-15 [1] CRAN (R 4.4.1)
- leafem             * 0.2.5      2025-08-28 [1] CRAN (R 4.4.1)
- leafgl             * 0.2.2      2024-11-13 [1] CRAN (R 4.4.1)
- leaflegend           1.2.1      2024-05-09 [1] CRAN (R 4.4.0)
- leaflet            * 2.2.3      2025-09-04 [1] CRAN (R 4.4.1)
- leaflet.providers    3.0.0      2026-03-18 [1] CRAN (R 4.4.3)
- leafsync             0.1.0      2019-03-05 [1] CRAN (R 4.4.0)
- libgeos            * 3.11.1-3   2025-03-19 [1] CRAN (R 4.4.1)
- lifecycle            1.0.5      2026-01-08 [1] CRAN (R 4.4.3)
- listenv              0.10.1     2026-03-10 [1] CRAN (R 4.4.3)
- logger               0.4.1      2025-09-11 [1] CRAN (R 4.4.1)
- lubridate          * 1.9.5      2026-02-04 [1] CRAN (R 4.4.3)
- luz                * 0.5.1      2025-10-30 [1] CRAN (R 4.4.1)
- lwgeom             * 0.2-15     2026-01-12 [1] CRAN (R 4.4.3)
- magrittr             2.0.4      2025-09-12 [1] CRAN (R 4.4.1)
- mapedit            * 0.8.0      2026-02-15 [1] CRAN (R 4.4.3)
- maptiles           * 0.11.0     2025-12-12 [1] CRAN (R 4.4.3)
- mapview            * 2.11.4     2025-09-08 [1] CRAN (R 4.4.1)
- MASS                 7.3-65     2025-02-28 [1] CRAN (R 4.4.1)
- Matrix               1.7-5      2026-03-21 [1] CRAN (R 4.4.3)
- matrixcalc           1.0-6      2022-09-14 [1] CRAN (R 4.4.1)
- MCMCglmm             2.36       2024-05-06 [1] CRAN (R 4.4.0)
- memoise              2.0.1      2021-11-26 [1] CRAN (R 4.4.0)
- mgcv               * 1.9-4      2025-11-07 [1] CRAN (R 4.4.1)
- microbenchmark       1.5.0      2024-09-04 [1] CRAN (R 4.4.1)
- mime                 0.13       2025-03-17 [1] CRAN (R 4.4.1)
- ModelMetrics         1.2.2.2    2020-03-17 [1] CRAN (R 4.4.1)
- modeltools           0.2-24     2025-05-02 [1] CRAN (R 4.4.1)
- MomTrunc             6.1        2024-10-28 [1] CRAN (R 4.4.1)
- mvtnorm              1.3-6      2026-03-15 [1] CRAN (R 4.4.3)
- ncdf4              * 1.24       2025-03-25 [1] CRAN (R 4.4.1)
- nlme               * 3.1-168    2025-03-31 [1] CRAN (R 4.4.1)
- nnet               * 7.3-20     2025-01-01 [1] CRAN (R 4.4.1)
- openxlsx           * 4.2.8.1    2025-10-31 [1] CRAN (R 4.4.1)
- otel                 0.2.0      2025-08-29 [1] CRAN (R 4.4.1)
- parallelly           1.46.1     2026-01-08 [1] CRAN (R 4.4.3)
- pillar               1.11.1     2025-09-17 [1] CRAN (R 4.4.1)
- pkgbuild             1.4.8      2025-05-26 [1] CRAN (R 4.4.1)
- pkgconfig            2.0.3      2019-09-22 [1] CRAN (R 4.4.1)
- pkgload              1.5.0      2026-02-03 [1] CRAN (R 4.4.3)
- plotly             * 4.12.0     2026-01-24 [1] CRAN (R 4.4.3)
- plyr                 1.8.9      2023-10-02 [1] CRAN (R 4.4.1)
- png                  0.1-9      2026-03-15 [1] CRAN (R 4.4.3)
- prettyunits          1.2.0      2023-09-24 [1] CRAN (R 4.4.1)
- pROC                 1.19.0.1   2025-07-31 [1] CRAN (R 4.4.1)
- processx             3.8.6      2025-02-21 [1] CRAN (R 4.4.1)
- prodlim              2026.03.11 2026-03-11 [1] CRAN (R 4.4.3)
- progress             1.2.3      2023-12-06 [1] CRAN (R 4.4.0)
- progressr            0.18.0     2025-11-06 [1] CRAN (R 4.4.1)
- promises             1.5.0      2025-11-01 [1] CRAN (R 4.4.1)
- proxy              * 0.4-29     2025-12-29 [1] CRAN (R 4.4.3)
- ps                   1.9.1      2025-04-12 [1] CRAN (R 4.4.1)
- purrr              * 1.2.1      2026-01-09 [1] CRAN (R 4.4.3)
- R6                   2.6.1      2025-02-15 [1] CRAN (R 4.4.1)
- randomForest       * 4.7-1.2    2024-09-22 [1] CRAN (R 4.4.1)
- rappdirs             0.3.4      2026-01-17 [1] CRAN (R 4.4.3)
- raster             * 3.6-32     2025-03-28 [1] CRAN (R 4.4.1)
- rasterVis          * 0.51.7     2025-09-01 [1] CRAN (R 4.4.1)
- rayshader          * 0.37.3     2024-02-21 [1] CRAN (R 4.4.0)
- rbibutils            2.4.1      2026-01-21 [1] CRAN (R 4.4.3)
- RColorBrewer       * 1.1-3      2022-04-03 [1] CRAN (R 4.4.1)
- Rcpp               * 1.1.1      2026-01-10 [1] CRAN (R 4.4.3)
- RcppArmadillo      * 15.2.4-1   2026-03-17 [1] CRAN (R 4.4.3)
- RcppCensSpatial    * 0.3.0      2022-06-27 [1] CRAN (R 4.4.0)
- RcppEigen          * 0.3.4.0.2  2024-08-24 [1] CRAN (R 4.4.1)
- RcppParallel       * 5.1.11-2   2026-03-05 [1] CRAN (R 4.4.3)
- RCurl                1.98-1.18  2026-03-21 [1] CRAN (R 4.4.3)
- Rdpack               2.6.6      2026-02-08 [1] CRAN (R 4.4.3)
- reactable          * 0.4.5      2025-12-01 [1] CRAN (R 4.4.3)
- readr              * 2.2.0      2026-02-19 [1] CRAN (R 4.4.3)
- recipes              1.3.1      2025-05-21 [1] CRAN (R 4.4.1)
- relliptical          1.3.0      2024-02-07 [1] CRAN (R 4.4.0)
- reshape2             1.4.5      2025-11-12 [1] CRAN (R 4.4.1)
- rex                  1.2.1      2021-11-26 [1] CRAN (R 4.4.1)
- rgl                * 1.3.36     2026-03-06 [1] CRAN (R 4.4.3)
- rlang                1.1.7      2026-01-09 [1] CRAN (R 4.4.3)
- rmarkdown            2.30       2025-09-28 [1] CRAN (R 4.4.1)
- rpart                4.1.24     2025-01-07 [1] CRAN (R 4.4.1)
- rsconnect          * 1.7.0      2025-12-06 [1] CRAN (R 4.4.3)
- RSpectra             0.16-2     2024-07-18 [1] CRAN (R 4.4.0)
- rstatix              0.7.3      2025-10-18 [1] CRAN (R 4.4.1)
- RStoolbox          * 1.0.2.2    2025-10-02 [1] CRAN (R 4.4.1)
- rts                * 1.1-14     2023-10-01 [1] CRAN (R 4.4.0)
- Rttf2pt1             1.3.14     2025-09-26 [1] CRAN (R 4.4.1)
- Ryacas0              0.4.5      2025-09-04 [1] CRAN (R 4.4.1)
- s2                 * 1.1.9      2025-05-23 [1] CRAN (R 4.4.1)
- S7                   0.2.1      2025-11-14 [1] CRAN (R 4.4.3)
- sandwich             3.1-1      2024-09-15 [1] CRAN (R 4.4.1)
- sass                 0.4.10     2025-04-11 [1] CRAN (R 4.4.1)
- satellite            1.0.6      2025-08-21 [1] CRAN (R 4.4.1)
- scales             * 1.4.0      2025-04-24 [1] CRAN (R 4.4.1)
- sessioninfo          1.2.3      2025-02-05 [1] CRAN (R 4.4.1)
- settings             0.2.7      2021-05-07 [1] CRAN (R 4.4.1)
- sf                 * 1.1-0      2026-02-24 [1] CRAN (R 4.4.3)
- shiny                1.13.0     2026-02-20 [1] CRAN (R 4.4.3)
- shinyjs              2.1.1      2026-01-15 [1] CRAN (R 4.4.3)
- sits               * 1.5.4      2026-01-14 [1] CRAN (R 4.4.3)
- sp                 * 2.2-1      2026-02-13 [1] CRAN (R 4.4.3)
- spacesXYZ            1.6-0      2025-06-06 [1] CRAN (R 4.4.1)
- spData             * 2.3.4      2025-01-08 [1] CRAN (R 4.4.1)
- spdep              * 1.4-2      2026-02-13 [1] CRAN (R 4.4.3)
- stars              * 0.7-1      2026-02-13 [1] CRAN (R 4.4.3)
- StempCens            1.2.0      2025-06-11 [1] CRAN (R 4.4.1)
- stringi              1.8.7      2025-03-27 [1] CRAN (R 4.4.1)
- stringr            * 1.6.0      2025-11-04 [1] CRAN (R 4.4.1)
- supercells         * 1.0.0      2024-02-11 [1] CRAN (R 4.4.0)
- survival             3.8-6      2026-01-16 [1] CRAN (R 4.4.3)
- tensorA              0.36.2.1   2023-12-13 [1] CRAN (R 4.4.1)
- terra              * 1.9-1      2026-03-08 [1] CRAN (R 4.4.3)
- terrainr           * 0.7.6      2025-07-25 [1] CRAN (R 4.4.1)
- testthat           * 3.3.2      2026-01-11 [1] CRAN (R 4.4.3)
- tibble             * 3.3.1      2026-01-11 [1] CRAN (R 4.4.3)
- tidyr              * 1.3.2      2025-12-19 [1] CRAN (R 4.4.3)
- tidyselect           1.2.1      2024-03-11 [1] CRAN (R 4.4.0)
- tidyterra          * 1.1.0      2026-03-11 [1] CRAN (R 4.4.3)
- tidyverse          * 2.0.0      2023-02-22 [1] CRAN (R 4.4.0)
- timechange           0.4.0      2026-01-29 [1] CRAN (R 4.4.3)
- timeDate             4052.112   2026-01-28 [1] CRAN (R 4.4.3)
- tlrmvnmvt            1.1.2.1    2025-12-24 [1] CRAN (R 4.4.3)
- tmap               * 4.2        2025-09-10 [1] CRAN (R 4.4.1)
- tmaptools          * 3.3        2025-07-24 [1] CRAN (R 4.4.1)
- tmvtnorm             1.7        2025-09-01 [1] CRAN (R 4.4.1)
- torch                0.16.3     2025-11-02 [1] CRAN (R 4.4.1)
- tzdb                 0.5.0      2025-03-15 [1] CRAN (R 4.4.1)
- unifir               0.2.4      2024-02-01 [1] CRAN (R 4.4.0)
- units                1.0-1      2026-03-11 [1] CRAN (R 4.4.3)
- usethis              3.2.1      2025-09-06 [1] CRAN (R 4.4.1)
- vctrs                0.7.2      2026-03-21 [1] CRAN (R 4.4.3)
- viridis              0.6.5      2024-01-29 [1] CRAN (R 4.4.0)
- viridisLite          0.4.3      2026-02-04 [1] CRAN (R 4.4.3)
- visNetwork           2.1.4      2025-09-04 [1] CRAN (R 4.4.1)
- withr                3.0.2      2024-10-28 [1] CRAN (R 4.4.1)
- wk                   0.9.5      2025-12-18 [1] CRAN (R 4.4.3)
- xfun                 0.57       2026-03-20 [1] CRAN (R 4.4.3)
- xgboost            * 3.2.1.1    2026-03-18 [1] CRAN (R 4.4.3)
- XML                  3.99-0.23  2026-03-20 [1] CRAN (R 4.4.3)
- xml2                 1.5.2      2026-01-17 [1] CRAN (R 4.4.3)
- xtable               1.8-8      2026-02-22 [1] CRAN (R 4.4.3)
- xts                * 0.14.2     2026-02-28 [1] CRAN (R 4.4.3)
- yaml                 2.3.12     2025-12-10 [1] CRAN (R 4.4.3)
- yulab.utils          0.2.4      2026-02-02 [1] CRAN (R 4.4.3)
- zeallot              0.2.0      2025-05-27 [1] CRAN (R 4.4.1)
- zip                  2.3.3      2025-05-13 [1] CRAN (R 4.4.1)
- zoo                * 1.8-15     2025-12-15 [1] CRAN (R 4.4.3)
+ package     * version date (UTC) lib source
+ cachem        1.1.0   2024-05-16 [1] CRAN (R 4.4.1)
+ cli           3.6.5   2025-04-23 [1] CRAN (R 4.4.1)
+ devtools      2.5.0   2026-03-14 [1] CRAN (R 4.4.3)
+ digest        0.6.39  2025-11-19 [1] CRAN (R 4.4.3)
+ ellipsis      0.3.2   2021-04-29 [1] CRAN (R 4.4.1)
+ evaluate      1.0.5   2025-08-27 [1] CRAN (R 4.4.1)
+ fastmap       1.2.0   2024-05-15 [1] CRAN (R 4.4.1)
+ fs            1.6.7   2026-03-06 [1] CRAN (R 4.4.3)
+ glue          1.8.0   2024-09-30 [1] CRAN (R 4.4.1)
+ htmltools     0.5.9   2025-12-04 [1] CRAN (R 4.4.3)
+ htmlwidgets   1.6.4   2023-12-06 [1] CRAN (R 4.4.0)
+ jsonlite      2.0.0   2025-03-27 [1] CRAN (R 4.4.1)
+ knitr         1.51    2025-12-20 [1] CRAN (R 4.4.3)
+ lifecycle     1.0.5   2026-01-08 [1] CRAN (R 4.4.3)
+ magrittr      2.0.4   2025-09-12 [1] CRAN (R 4.4.1)
+ memoise       2.0.1   2021-11-26 [1] CRAN (R 4.4.0)
+ otel          0.2.0   2025-08-29 [1] CRAN (R 4.4.1)
+ pkgbuild      1.4.8   2025-05-26 [1] CRAN (R 4.4.1)
+ pkgload       1.5.0   2026-02-03 [1] CRAN (R 4.4.3)
+ purrr         1.2.1   2026-01-09 [1] CRAN (R 4.4.3)
+ R6            2.6.1   2025-02-15 [1] CRAN (R 4.4.1)
+ rlang         1.1.7   2026-01-09 [1] CRAN (R 4.4.3)
+ rmarkdown     2.30    2025-09-28 [1] CRAN (R 4.4.1)
+ sessioninfo   1.2.3   2025-02-05 [1] CRAN (R 4.4.1)
+ usethis       3.2.1   2025-09-06 [1] CRAN (R 4.4.1)
+ vctrs         0.7.2   2026-03-21 [1] CRAN (R 4.4.3)
+ xfun          0.57    2026-03-20 [1] CRAN (R 4.4.3)
+ yaml          2.3.12  2025-12-10 [1] CRAN (R 4.4.3)
 
  [1] /Users/seamus/Library/R/arm64/4.4/library
  [2] /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library
- * ── Packages attached to the search path.
 
 ──────────────────────────────────────────────────────────────────────────────</code></pre>
 </div>
 </div>
 
 
+
+</section>
 </section>
 
-</main> <!-- /main -->
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-verra2025risk" class="csl-entry" role="listitem">
+Verra. 2025. <span>“Procedure for Applying the AFOLU Non-Permanence Risk Tool, Version 5.0.”</span> <a href="https://verra.org/wp-content/uploads/2025/12/Procedure-for-Applying-the-AFOLU-Non-Permanence-Risk-Tool-v5.0.pdf">https://verra.org/wp-content/uploads/2025/12/Procedure-for-Applying-the-AFOLU-Non-Permanence-Risk-Tool-v5.0.pdf</a>.
+</div>
+<div id="ref-verra2026" class="csl-entry" role="listitem">
+———. 2026. <span>“VMD0055 Estimation of Emission Reductions from Avoiding Unplanned Deforestation, V1.2.”</span> <a href="https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/">https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/</a>.
+</div>
+</div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
