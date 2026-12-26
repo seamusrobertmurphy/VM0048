@@ -216,11 +216,11 @@ tmap::tm_shape(leakage_belt) +
 
 ### Derive Leakage Masks
 
-After delineating the initial 10 km leakage belt, we applied a series of exclusion masks to remove areas that are not eligible for leakage accounting as per VM0048/VMD0055 criteria. The creation of these masks ensures that the final leakage belt includes only areas where project-related leakage could occur, excluding areas where deforestation is unlikely or not attributable to project activities. Both VM0048 and VMD0055 explicitly stipulate the removal of certain land categories from the leakage belt to ensure accurate and conservative leakage monitoring. In practice, this meant excluding zones near major roads, wetlands, steep slopes, and existing protected areas. Verra’s guidance also emphasizes confirming the legal definitions and extents of these excluded areas in consultation with local stakeholders and authorities. Notably, spatial datasets for features like wetlands, rural roads, and community protection areas can be highly variable in quality; thus, our mask development included careful verification to align with official definitions and the latest available data. Below, we detail the construction of each mask layer:
+After delineating the initial 10 km leakage belt, we applied a series of exclusion masks to remove areas that are not eligible for leakage accounting as per VM0048/VMD0055 criteria. The creation of these masks ensures that the final leakage belt includes only areas where project-related leakage could occur, excluding areas where deforestation is unlikely or not attributable to project activities. Both VM0048 and VMD0055 explicitly stipulate the removal of certain land categories from the leakage belt to ensure accurate and conservative leakage monitoring. In practice, this meant excluding land more than 10 km from a road, wetlands, steep slopes, and existing protected areas. Verra’s guidance also emphasizes confirming the legal definitions and extents of these excluded areas in consultation with local stakeholders and authorities. Notably, spatial datasets for features like wetlands, rural roads, and community protection areas can be highly variable in quality; thus, our mask development included careful verification to align with official definitions and the latest available data. Below, we detail the construction of each mask layer:
 
 #### Roads Mask
 
-Following leakage belt exclusion criteria outlined in VMD0055, we removed areas that were located within 10km of road infrastructure. This was implemented to reduce false-positive leakage signals.
+We kept land within 10 km of a road and removed land farther away. Appendix 2 of VMD0055 defines physically accessible land as "all potentially arable land within 10 km of an existing road." Deforestation is more likely to shift to land that people can reach. VMD0055 sets this rule for land outside the leakage belt, and we applied the same test inside the belt.
 
 *Implementation steps:*
 
@@ -228,7 +228,7 @@ Following leakage belt exclusion criteria outlined in VMD0055, we removed areas 
     -   Imported and validated two road datasets and checked for geometry errors or merging issues.
     -   The Douglas-Peucker algorithm[^7] was employed on larger datasets to reduce computational load by simplifying vertex networks, while maintaining structural and linework integrity.
 2.  Buffering roads:
-    -   Created 10 km buffer around roads with simplified geometries to produce a leakage exclusion mask.
+    -   Created 10 km buffer around roads with simplified geometries to map the accessible land that stays in the leakage belt.
     -   Unified separate buffers into a single comprehensive road mask for spatial consistency.
 
 ```{r, message=F, warning=F, error=F, comment=NA, eval=F}
@@ -271,7 +271,7 @@ roads_two_buffer = sf::st_buffer(
   )
 
 # Combine, dissolve and cast to single feature
-roads_mask = sf::st_combine(roads_one_buffer, roads_two_buffer) |>
+roads_mask = c(sf::st_geometry(roads_one_buffer), sf::st_geometry(roads_two_buffer)) |>
   sf::st_union() |> sf::st_cast("POLYGON")
 
 # Visual check
@@ -397,7 +397,7 @@ tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
 
     -   Initial analyses deliberately excluded protected lands pending further verification of conservation areas' legal statuses with stakeholders, regulatory bodies, and Verra, in accordance with VMD0055 guidelines.
 
-    -   Documentation of all masking operations and criteria applied was systematically recorded for transparency, validation, and future auditing processes, explicitly aligning with VM0048 (Sections 8.3) and VMD0055 (Section 5.1.3-5.2; Appendix 2).
+    -   Documentation of all masking operations and criteria applied was systematically recorded for transparency, validation, and future auditing processes, explicitly aligning with VM0048 (Sections 8.3) and VMD0055 (Section 5.2.3-5.3; Appendix 2).
 
 ```{r, eval=F, error=F}
 protected_areas = sf::st_read("/Users/seamus/Library/CloudStorage/OneDrive-WinrockInternationalInstituteforAgriculturalDevelopment/20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/HABITAT/Protected Areas/Archive/WDPA_Mar2025_Public_32629_GOLA.shp")
@@ -425,7 +425,7 @@ Slope masking operations are performed to comply explicitly with VM0048 and VMD0
     -   Utilized Digital Elevation Model (DEM) data sourced from HydroSHEDS (V2),[^9] which is derived primarily from Shuttle Radar Topography Mission (SRTM) elevation models, including products that are conditioned with void-filling, stream burning, filtering, and manual corrections to ensure hydrological integrity and accuracy. This source is recognized and approved by Verra as a credible data source for hydrological analyses and leakage delineations. Higher resolution DEMs with similar gold standard processing are also available in the ESA Copernicus collection (25m resolution) and many more. Best warehouse for publicly available and transparent methodological reporting can be found through OpenTopography platform.[^10]
 2.  Slope processing:
     -   Calculated slope gradients from the DEM in degrees, subsequently converting these values into percent slope.
-    -   Identified and classified areas with slope gradients greater than 10%, (\> not \>=) marking them explicitly for exclusion based on criteria detailed in VM0048 (Section 8.3) and VMD0055 (Section 5.1.3, Appendix 2).
+    -   Identified and classified areas with slope gradients greater than 10%, (\> not \>=) marking them explicitly for exclusion based on criteria detailed in VM0048 (Section 8.3) and VMD0055 (Section 5.2.3, Appendix 2).
 3.  Slope mask generation:
     -   Transformed high-gradient areas identified as invalid (\>10% slope) into polygon geometries, performing subsequent geoprocessing operations to dissolve and simplify these features, ensuring computational efficiency without compromising compliance with VMD0055 standards.
 4.  Justifying VM0048-compliance:
@@ -481,21 +481,17 @@ tmap::tm_shape(leakage_belt) + tmap::tm_polygons(col="yellow",fill="yellow",fill
 
 After creating the four masks for roads, wetlands, protected areas, slope thresholds, we applied these to the unscreened leakage belt, resulting in a leakage belt compliant with all VM0048/VMD0055 requirements. The process can be applied via successive clipping of ineligible or eligible areas, which yields the final geometry used for leakage area analysis.
 
--   Mask application: We overlaid the unfiltered leakage belt with each exclusion mask to carve out the invalid zones. In practice, this was done by spatial difference or intersection operations: we subtracted the slope, wetland, and protected area masks from the leakage belt applying `st_difference()` function to each, and we intersected the belt with the inverse of the road mask to exclude areas within the 10km buffers surrounding roads. The result is that all areas within 10km of roads, on steep slopes \>10%, in wetlands, or in protected areas were removed. What remained is the valid leakage area – a polygon, or set of polygons, representing the leakage belt after all exclusions. We ensured that throughout this overlay process, geometry validity and topology were preserved (using st_make_valid and snapping as needed to handle any slivers created at mask boundaries). The final output was a clean leakage belt polygon meeting every required criterion.
+-   Mask application: We overlaid the unfiltered leakage belt with each exclusion mask to carve out the invalid zones. In practice, this was done by spatial difference or intersection operations: we subtracted the slope, wetland, and protected area masks from the leakage belt applying `st_difference()` function to each, and we intersected the belt with the road mask to keep only areas within the 10km buffers surrounding roads. The result is that all areas more than 10km from a road, on steep slopes \>10%, in wetlands, or in protected areas were removed. What remained is the valid leakage area – a polygon, or set of polygons, representing the leakage belt after all exclusions. We ensured that throughout this overlay process, geometry validity and topology were preserved (using st_make_valid and snapping as needed to handle any slivers created at mask boundaries). The final output was a clean leakage belt polygon meeting every required criterion.
 -   Results: We documented each masking operation and saved all resulting datasets for transparency and future audit. For example, the final filtered leakage belt shapefile was saved in the project archive. Additionally, intermediate products like the individual mask layers and the intermediate mask layers were preserved with clear filenames. This documentation aimed to ensures auditors can trace each step of the analysis, facilitating their required replication more easily. Documentation of these methods aligns with ISO 19115-1 metadata standards for data lineage, as well as ISO 19105 conformance testing guidelines, by providing evidence for each criterion applied.
     -   The final deliverable of a valid leakage belt shapefile was saved with the filename `LeakageBelt_10km_051625.shp`.
 
 ```{r, error=F, eval=F, echo=T}
-# clip
-roads_leakage           = sf::st_intersection(leakage_belt, roads_mask)
-slope_leakage           = sf::st_difference(leakage_belt, slope_mask)
-wetlands_leakage        = sf::st_difference(leakage_belt, wetlands_mask)
-protected_areas_leakage = sf::st_difference(leakage_belt, protected_areas)
-
-# It may make better sense to derive and apply these separately for faster processing
-leakage_area_a     = sf::st_union(roads_leakage, slope_leakage)
-leakage_area_b     = sf::st_union(leakage_area_a, wetlands_leakage)
-leakage_area_valid = sf::st_union(leakage_area_b, protected_areas_leakage)
+# clip in succession, so that each step works on what the last one left
+leakage_area_valid = leakage_belt |>
+  sf::st_intersection(roads_mask) |>       # keep land within 10 km of a road
+  sf::st_difference(slope_mask) |>
+  sf::st_difference(wetlands_mask) |>
+  sf::st_difference(protected_areas)
 
 # save output before it crashes
 sf::st_write(leakage_area_valid, "/Users/seamus/Library/CloudStorage/OneDrive-WinrockInternationalInstituteforAgriculturalDevelopment/20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/LEAKAGE/Archive/LeakageBelt_10km_051625/LeakageBelt_10k-Radius_Filtered-WDPA_GLWD_SLOPE-10PC_ROADS-10KM.shp", delete_dsn=T)
@@ -634,7 +630,7 @@ devtools::session_info()
 
 [^1]:
     -   <https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf>
-    -   <https://verra.org/wp-content/uploads/2024/10/VMD0055-Estimation-of-Emission-Reductions-from-Avoiding-Unplanned-Deforestation-v1.1-CLEAN-2024.10.21.24.pdf>
+    -   <https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/>
 
 [^2]: Please consult chunk text to confirm data sources, otherwise outlined in this markdown's report content
 

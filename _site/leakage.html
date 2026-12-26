@@ -471,10 +471,10 @@ div.column {
 </section>
 <section id="derive-leakage-masks" class="level3">
 <h3 class="anchored" data-anchor-id="derive-leakage-masks">Derive Leakage Masks</h3>
-<p>After delineating the initial 10 km leakage belt, we applied a series of exclusion masks to remove areas that are not eligible for leakage accounting as per VM0048/VMD0055 criteria. The creation of these masks ensures that the final leakage belt includes only areas where project-related leakage could occur, excluding areas where deforestation is unlikely or not attributable to project activities. Both VM0048 and VMD0055 explicitly stipulate the removal of certain land categories from the leakage belt to ensure accurate and conservative leakage monitoring. In practice, this meant excluding zones near major roads, wetlands, steep slopes, and existing protected areas. Verra’s guidance also emphasizes confirming the legal definitions and extents of these excluded areas in consultation with local stakeholders and authorities. Notably, spatial datasets for features like wetlands, rural roads, and community protection areas can be highly variable in quality; thus, our mask development included careful verification to align with official definitions and the latest available data. Below, we detail the construction of each mask layer:</p>
+<p>After delineating the initial 10 km leakage belt, we applied a series of exclusion masks to remove areas that are not eligible for leakage accounting as per VM0048/VMD0055 criteria. The creation of these masks ensures that the final leakage belt includes only areas where project-related leakage could occur, excluding areas where deforestation is unlikely or not attributable to project activities. Both VM0048 and VMD0055 explicitly stipulate the removal of certain land categories from the leakage belt to ensure accurate and conservative leakage monitoring. In practice, this meant excluding land more than 10 km from a road, wetlands, steep slopes, and existing protected areas. Verra’s guidance also emphasizes confirming the legal definitions and extents of these excluded areas in consultation with local stakeholders and authorities. Notably, spatial datasets for features like wetlands, rural roads, and community protection areas can be highly variable in quality; thus, our mask development included careful verification to align with official definitions and the latest available data. Below, we detail the construction of each mask layer:</p>
 <section id="roads-mask" class="level4">
 <h4 class="anchored" data-anchor-id="roads-mask">Roads Mask</h4>
-<p>Following leakage belt exclusion criteria outlined in VMD0055, we removed areas that were located within 10km of road infrastructure. This was implemented to reduce false-positive leakage signals.</p>
+<p>We kept land within 10 km of a road and removed land farther away. Appendix 2 of VMD0055 defines physically accessible land as “all potentially arable land within 10 km of an existing road.” Deforestation is more likely to shift to land that people can reach. VMD0055 sets this rule for land outside the leakage belt, and we applied the same test inside the belt.</p>
 <p><em>Implementation steps:</em></p>
 <ol type="1">
 <li>Road Data Processing:
@@ -484,7 +484,7 @@ div.column {
 </ul></li>
 <li>Buffering roads:
 <ul>
-<li>Created 10 km buffer around roads with simplified geometries to produce a leakage exclusion mask.</li>
+<li>Created 10 km buffer around roads with simplified geometries to map the accessible land that stays in the leakage belt.</li>
 <li>Unified separate buffers into a single comprehensive road mask for spatial consistency.</li>
 </ul></li>
 </ol>
@@ -528,7 +528,7 @@ div.column {
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine, dissolve and cast to single feature</span></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>roads_mask <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_combine</span>(roads_one_buffer, roads_two_buffer) <span class="sc">|&gt;</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>roads_mask <span class="ot">=</span> <span class="fu">c</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(roads_one_buffer), sf<span class="sc">::</span><span class="fu">st_geometry</span>(roads_two_buffer)) <span class="sc">|&gt;</span></span>
 <span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_union</span>() <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"POLYGON"</span>)</span>
 <span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Visual check</span></span>
@@ -623,7 +623,7 @@ div.column {
 <ul>
 <li><p>All data inputs were verified against regulatory standards, ensuring legality and eligibility for inclusion/exclusion from the leakage belt.</p></li>
 <li><p>Initial analyses deliberately excluded protected lands pending further verification of conservation areas’ legal statuses with stakeholders, regulatory bodies, and Verra, in accordance with VMD0055 guidelines.</p></li>
-<li><p>Documentation of all masking operations and criteria applied was systematically recorded for transparency, validation, and future auditing processes, explicitly aligning with VM0048 (Sections 8.3) and VMD0055 (Section 5.1.3-5.2; Appendix 2).</p></li>
+<li><p>Documentation of all masking operations and criteria applied was systematically recorded for transparency, validation, and future auditing processes, explicitly aligning with VM0048 (Sections 8.3) and VMD0055 (Section 5.2.3-5.3; Appendix 2).</p></li>
 </ul></li>
 </ol>
 <div class="cell">
@@ -654,7 +654,7 @@ div.column {
 <li>Slope processing:
 <ul>
 <li>Calculated slope gradients from the DEM in degrees, subsequently converting these values into percent slope.</li>
-<li>Identified and classified areas with slope gradients greater than 10%, (&gt; not &gt;=) marking them explicitly for exclusion based on criteria detailed in VM0048 (Section 8.3) and VMD0055 (Section 5.1.3, Appendix 2).</li>
+<li>Identified and classified areas with slope gradients greater than 10%, (&gt; not &gt;=) marking them explicitly for exclusion based on criteria detailed in VM0048 (Section 8.3) and VMD0055 (Section 5.2.3, Appendix 2).</li>
 </ul></li>
 <li>Slope mask generation:
 <ul>
@@ -696,34 +696,30 @@ div.column {
 <h3 class="anchored" data-anchor-id="apply-leakage-masks">Apply Leakage Masks</h3>
 <p>After creating the four masks for roads, wetlands, protected areas, slope thresholds, we applied these to the unscreened leakage belt, resulting in a leakage belt compliant with all VM0048/VMD0055 requirements. The process can be applied via successive clipping of ineligible or eligible areas, which yields the final geometry used for leakage area analysis.</p>
 <ul>
-<li>Mask application: We overlaid the unfiltered leakage belt with each exclusion mask to carve out the invalid zones. In practice, this was done by spatial difference or intersection operations: we subtracted the slope, wetland, and protected area masks from the leakage belt applying <code>st_difference()</code> function to each, and we intersected the belt with the inverse of the road mask to exclude areas within the 10km buffers surrounding roads. The result is that all areas within 10km of roads, on steep slopes &gt;10%, in wetlands, or in protected areas were removed. What remained is the valid leakage area – a polygon, or set of polygons, representing the leakage belt after all exclusions. We ensured that throughout this overlay process, geometry validity and topology were preserved (using st_make_valid and snapping as needed to handle any slivers created at mask boundaries). The final output was a clean leakage belt polygon meeting every required criterion.</li>
+<li>Mask application: We overlaid the unfiltered leakage belt with each exclusion mask to carve out the invalid zones. In practice, this was done by spatial difference or intersection operations: we subtracted the slope, wetland, and protected area masks from the leakage belt applying <code>st_difference()</code> function to each, and we intersected the belt with the road mask to keep only areas within the 10km buffers surrounding roads. The result is that all areas more than 10km from a road, on steep slopes &gt;10%, in wetlands, or in protected areas were removed. What remained is the valid leakage area – a polygon, or set of polygons, representing the leakage belt after all exclusions. We ensured that throughout this overlay process, geometry validity and topology were preserved (using st_make_valid and snapping as needed to handle any slivers created at mask boundaries). The final output was a clean leakage belt polygon meeting every required criterion.</li>
 <li>Results: We documented each masking operation and saved all resulting datasets for transparency and future audit. For example, the final filtered leakage belt shapefile was saved in the project archive. Additionally, intermediate products like the individual mask layers and the intermediate mask layers were preserved with clear filenames. This documentation aimed to ensures auditors can trace each step of the analysis, facilitating their required replication more easily. Documentation of these methods aligns with ISO 19115-1 metadata standards for data lineage, as well as ISO 19105 conformance testing guidelines, by providing evidence for each criterion applied.
 <ul>
 <li>The final deliverable of a valid leakage belt shapefile was saved with the filename <code>LeakageBelt_10km_051625.shp</code>.</li>
 </ul></li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># clip</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>roads_leakage           <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(leakage_belt, roads_mask)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>slope_leakage           <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_difference</span>(leakage_belt, slope_mask)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>wetlands_leakage        <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_difference</span>(leakage_belt, wetlands_mask)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>protected_areas_leakage <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_difference</span>(leakage_belt, protected_areas)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># It may make better sense to derive and apply these separately for faster processing</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>leakage_area_a     <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_union</span>(roads_leakage, slope_leakage)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>leakage_area_b     <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_union</span>(leakage_area_a, wetlands_leakage)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>leakage_area_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_union</span>(leakage_area_b, protected_areas_leakage)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># save output before it crashes</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(leakage_area_valid, <span class="st">"/Users/seamus/Library/CloudStorage/OneDrive-WinrockInternationalInstituteforAgriculturalDevelopment/20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/LEAKAGE/Archive/LeakageBelt_10km_051625/LeakageBelt_10k-Radius_Filtered-WDPA_GLWD_SLOPE-10PC_ROADS-10KM.shp"</span>, <span class="at">delete_dsn=</span>T)</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualise</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_valid) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="dv">1</span>, <span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span> </span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"grey30"</span>) <span class="sc">+</span> </span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey70"</span>) <span class="sc">+</span> </span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># clip in succession, so that each step works on what the last one left</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>leakage_area_valid <span class="ot">=</span> leakage_belt <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_intersection</span>(roads_mask) <span class="sc">|&gt;</span>       <span class="co"># keep land within 10 km of a road</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_difference</span>(slope_mask) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_difference</span>(wetlands_mask) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_difference</span>(protected_areas)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># save output before it crashes</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(leakage_area_valid, <span class="st">"/Users/seamus/Library/CloudStorage/OneDrive-WinrockInternationalInstituteforAgriculturalDevelopment/20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/LEAKAGE/Archive/LeakageBelt_10km_051625/LeakageBelt_10k-Radius_Filtered-WDPA_GLWD_SLOPE-10PC_ROADS-10KM.shp"</span>, <span class="at">delete_dsn=</span>T)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualise</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_valid) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="dv">1</span>, <span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span> </span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"grey30"</span>) <span class="sc">+</span> </span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey70"</span>) <span class="sc">+</span> </span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <section id="visual-review" class="level4">
 <h4 class="anchored" data-anchor-id="visual-review">Visual review</h4>
@@ -950,7 +946,7 @@ div.column {
 <ol>
 <li id="fn1"><ul>
 <li><a href="https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf" class="uri">https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf</a></li>
-<li><a href="https://verra.org/wp-content/uploads/2024/10/VMD0055-Estimation-of-Emission-Reductions-from-Avoiding-Unplanned-Deforestation-v1.1-CLEAN-2024.10.21.24.pdf" class="uri">https://verra.org/wp-content/uploads/2024/10/VMD0055-Estimation-of-Emission-Reductions-from-Avoiding-Unplanned-Deforestation-v1.1-CLEAN-2024.10.21.24.pdf</a></li>
+<li><a href="https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/" class="uri">https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/</a></li>
 </ul>
 <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li>
 <li id="fn2"><p>Please consult chunk text to confirm data sources, otherwise outlined in this markdown’s report content<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>

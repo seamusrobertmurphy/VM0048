@@ -10,7 +10,7 @@
   path: ./deforisk.qmd
   image: assets/outputs/deforisk-icon.png
   description: >
-    A workflow for deriving jurisdictional allocated deforestation risk mapping compliant with Verra’s VMD0055 (V1.1) module.
+    A workflow for deriving jurisdictional allocated deforestation risk mapping compliant with Verra’s VMD0055 (V1.2) module.
   categories: [Risk]
   date: 2025-01-04
   
