@@ -355,7 +355,7 @@ div.column {
 <h4 class="anchored" data-anchor-id="data-imports">Data imports:</h4>
 <ul>
 <li><p>Imported the Liberia national boundary and county shapefiles.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<p>Filtered counties to select the Grand Cape Mount and Gharpolu jurisdictions, relevant for the REDD+ project area.</p></li>
+<p>Filtered counties to select the Grand Cape Mount and Gbarpolu jurisdictions, relevant for the REDD+ project area.</p></li>
 </ul>
 </section>
 <section id="data-processing" class="level4">
@@ -440,7 +440,7 @@ div.column {
 <h4 class="anchored" data-anchor-id="leakage-belt-radius">Leakage belt radius:</h4>
 <ul>
 <li>We created an initial 5.5km buffer around the project’s area of interest (AOI), before a second buffer of the first was extended an additional 4.5 km outward. This two-step buffer operation was originally employed to smoothen buffer geometry that was produced by pockets of non-project area and complicated by complex perimeters of project sites.</li>
-<li>All output geometries were checked and repaired systematically using the folloiwng three geometry corrections:
+<li>All output geometries were checked and repaired systematically using the following three geometry corrections:
 <ul>
 <li><code>st_cast()</code>, <code>st_zm()</code>, <code>st_make_valid()</code> <!--# Note to self, need to summarize explicitly the geometry effects of each function and the limitations of systematically applying  to all shapefiles, for example zoom in and review the final leakage belt shapefile below that includes so many triangles. Alternatively, we may recommend use of ST_MakeValid(), ensuring OGC Simple Feature compliance --></li>
 </ul></li>
@@ -451,7 +451,7 @@ div.column {
 <li><p>Leakage Belt Finalization:</p>
 <ul>
 <li>Calculated intersection of leakage buffer with the national boundary to define eligible leakage areas.</li>
-<li>Computed final area (ha) for monitoring maximum and mininum thresholds.</li>
+<li>Computed final area (ha) for monitoring maximum and minimum thresholds.</li>
 </ul></li>
 </ol>
 <div class="cell">
@@ -504,7 +504,7 @@ div.column {
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>roads_two_simplified <span class="ot">=</span> roads_two <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_make_valid</span>() <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"MULTILINESTRING"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  rmapshaper<span class="sc">::</span><span class="fu">ms_simplify</span>(<span class="at">keep=</span><span class="fl">0.5</span>)</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># bigger file needs more simplificaiotn</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># bigger file needs more simplification</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>roads_one_simplified_harsh <span class="ot">=</span> rmapshaper<span class="sc">::</span><span class="fu">ms_simplify</span>(</span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  roads_one_simplified, <span class="at">keep=</span><span class="fl">0.01</span>) </span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
@@ -552,7 +552,7 @@ div.column {
 </section>
 <section id="habitat-masks" class="level4">
 <h4 class="anchored" data-anchor-id="habitat-masks">Habitat Masks</h4>
-<p>Habitat masks were derived using wetlands and protected area datasets confirmed through discussions with the client. Both VM0048 and VMD0055 guidelines explicitly stipulate the exclusion of certain land categories from leakage belts to ensure accurate and conservative leakage monitoring. As highlighted during design meetings in March, Verra has provided additional guidance to project developers wishing to confirm the legal definitions of these area designations. While high variance and inconsistency is typical of spatial datasets representing wetlands, conservation habitats, artisanal farming and rural road networks in forested landscapes, Verra has also acknowledged that such mapping criteria particularly related to proected areas is likely to require considerable discussions and negotiations with local stakeholders, national government, and with Verra’s VM0048 committee.</p>
+<p>Habitat masks were derived using wetlands and protected area datasets confirmed through discussions with the client. Both VM0048 and VMD0055 guidelines explicitly stipulate the exclusion of certain land categories from leakage belts to ensure accurate and conservative leakage monitoring. As highlighted during design meetings in March, Verra has provided additional guidance to project developers wishing to confirm the legal definitions of these area designations. While high variance and inconsistency is typical of spatial datasets representing wetlands, conservation habitats, artisanal farming and rural road networks in forested landscapes, Verra has also acknowledged that such mapping criteria particularly related to protected areas is likely to require considerable discussions and negotiations with local stakeholders, national government, and with Verra’s VM0048 committee.</p>
 <p><em>Implementation steps:</em></p>
 <ol type="1">
 <li>Wetlands data processing:
@@ -712,12 +712,12 @@ div.column {
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>wetlands_leakage        <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_difference</span>(leakage_belt, wetlands_mask)</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>protected_areas_leakage <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_difference</span>(leakage_belt, protected_areas)</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># It may make better sense to derive and apply these seperately for faster processing</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># It may make better sense to derive and apply these separately for faster processing</span></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>leakage_area_a     <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_union</span>(roads_leakage, slope_leakage)</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>leakage_area_b     <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_union</span>(leakage_area_a, wetlands_leakage)</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>leakage_area_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_union</span>(leakage_area_b, protected_areas_leakage)</span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># save ouput before it crashes</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># save output before it crashes</span></span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(leakage_area_valid, <span class="st">"/Users/seamus/Library/CloudStorage/OneDrive-WinrockInternationalInstituteforAgriculturalDevelopment/20087 - RSPB Gola Feasibility/Deliverables/Spatial Data/LEAKAGE/Archive/LeakageBelt_10km_051625/LeakageBelt_10k-Radius_Filtered-WDPA_GLWD_SLOPE-10PC_ROADS-10KM.shp"</span>, <span class="at">delete_dsn=</span>T)</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualise</span></span>
@@ -753,7 +753,7 @@ div.column {
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"beige"</span>) <span class="sc">+</span></span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(pop) <span class="sc">+</span> <span class="fu">tm_symbols</span>(<span class="at">size=</span><span class="fl">0.4</span>, <span class="at">col =</span> <span class="st">"pink"</span>, <span class="at">id=</span><span class="st">"name"</span>, <span class="at">popup.vars =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_add_legend</span>(<span class="at">type=</span><span class="st">"symbols"</span>, <span class="at">col=</span><span class="st">"pink"</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">labels=</span><span class="st">"Settlments"</span>) <span class="sc">+</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_add_legend</span>(<span class="at">type=</span><span class="st">"symbols"</span>, <span class="at">col=</span><span class="st">"pink"</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">labels=</span><span class="st">"Settlements"</span>) <span class="sc">+</span></span>
 <span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
