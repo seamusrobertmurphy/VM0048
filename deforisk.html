@@ -124,9 +124,6 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
-<link href="site_libs/htmltools-fill/fill.css" rel="stylesheet">
-<script src="site_libs/jquery/jquery-3.6.0.min.js"></script>
-<link href="site_libs/rstudio_leaflet/rstudio_leaflet.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -357,7 +354,7 @@ window.Quarto = {
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
 <p>This assessment develops a spatially explicit deforestation risk map and allocation framework for Bong County, Liberia, following Verra’s VM0048 methodology requirements. The analysis integrates the baseline emissions estimates developed in the previous workflow with spatial risk modeling to allocate jurisdictional deforestation across the landscape based on empirically-derived risk factors.</p>
-<p>This analysis maintains consistency with the baseline emissions assessment by focusing exclusively on Bong County (8,772 km²), located in west-central Liberia. The county encompasses diverse forest-agricultural landscapes within the Upper Guinea Forest biodiversity hotspot, representing typical West African deforestation pressures including:</p>
+<p>This analysis focuses exclusively on Bong County (8,772 km²), located in west-central Liberia. The county encompasses diverse forest-agricultural landscapes within the Upper Guinea Forest biodiversity hotspot, representing typical West African deforestation pressures including:</p>
 <ul>
 <li>Agricultural expansion (primarily rice and cassava)</li>
 <li>Small-scale logging and charcoal production</li>
@@ -391,6 +388,8 @@ window.Quarto = {
 <div class="cell-output cell-output-stdout">
 <pre><code>NA Study Area: 8565 km²</code></pre>
 </div>
+</div>
+<div class="cell">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize AOI</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">col=</span><span class="st">"purple"</span>, <span class="at">lwd=</span><span class="dv">2</span>) <span class="sc">+</span></span>
@@ -398,8 +397,14 @@ window.Quarto = {
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position=</span><span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_title</span>(<span class="st">"AOI Jurisdictional Boundaries"</span>, <span class="at">size=</span>.<span class="dv">8</span>) <span class="sc">+</span> </span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"OpenTopoMap"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div class="cell-output-display">
-<p></p><img src="./assets/MAPS/deforisk-aoi-map.png" class="img-fluid" alt="Map of Liberia in purple with Bong County in red"><p></p>
+<div>
+<figure class="figure">
+<p><img src="./assets/MAPS/deforisk-aoi-map.png" class="img-fluid figure-img" width="1000"></p>
+</figure>
+</div>
 </div>
 </div>
 <section id="area-check" class="level4">
@@ -414,51 +419,36 @@ window.Quarto = {
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>forest_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>forest_2024_poly<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">as.polygons</span>(forest_2024) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>()</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>forest_2024_poly<span class="sc">$</span>area_ha <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(forest_2024_poly) <span class="sc">*</span> <span class="fl">0.0001</span>, <span class="dv">4</span>))</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>forest_2024_poly <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> janitor<span class="sc">::</span><span class="fu">adorn_totals</span>() </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>forest_2024_poly <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> janitor<span class="sc">::</span><span class="fu">adorn_totals</span>() </span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>slivers <span class="ot">=</span> forest_2024_poly <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">as.numeric</span>(area_ha) <span class="sc">&lt;</span> <span class="dv">1</span>)  </span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>slivers </span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># no artefacts found??</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
 <div class="cell-output-display">
-<div class="kable-table">
 <table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
 <th style="text-align: left;">label</th>
-<th style="text-align: right;">area_ha</th>
+<th style="text-align: left;">area_ha</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">0</td>
-<td style="text-align: right;">13648</td>
+<td style="text-align: left;">13648</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">1</td>
-<td style="text-align: right;">509738</td>
+<td style="text-align: left;">509738</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Total</td>
-<td style="text-align: right;">523386</td>
+<td style="text-align: left;">523386</td>
 </tr>
 </tbody>
 </table>
 </div>
-</div>
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>slivers <span class="ot">=</span> forest_2024_poly <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">as.numeric</span>(area_ha) <span class="sc">&lt;</span> <span class="dv">1</span>)  </span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>slivers </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output-display">
-<div class="kable-table">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: right;">label</th>
-<th style="text-align: left;">geometry</th>
-<th style="text-align: right;">area_ha</th>
-</tr>
-</thead>
-<tbody>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># no artefacts found??</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <hr>
 </section>
@@ -466,102 +456,102 @@ window.Quarto = {
 <h4 class="anchored" data-anchor-id="spatial-covariates">Spatial Covariates</h4>
 <p>The following spatial covariates were processed as potential drivers of deforestation risk. Covariates were merged between sociodemographic and geographic datasets surrounding the project area and national level datasets beyond the project area in order to enable jurisdictions analysis.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Forest edge</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>forest_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>forest <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">classify</span>(forest_2024, <span class="fu">cbind</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">1</span>,<span class="cn">NA</span>)))</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>forest_edge <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">boundaries</span>(forest, <span class="at">inner=</span><span class="cn">FALSE</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>distance_forest_edge <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">distance</span>(forest_edge)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>distance_forest_edge <span class="ot">=</span> distance_forest_edge <span class="sc">/</span> <span class="dv">1000</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(distance_forest_edge) <span class="ot">=</span> <span class="st">"edge_distance_km"</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_forest_edge, <span class="st">"./assets/RISK/distance_to_edge.tif"</span>, <span class="at">overwrite=</span>T)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Roads</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>osmdata<span class="sc">::</span><span class="fu">available_features</span>()  </span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>osmdata<span class="sc">::</span><span class="fu">available_tags</span>(<span class="st">"route"</span>) <span class="co"># "highway", "public_transport", "side_road", "tracks"</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>osm_bbox <span class="ot">=</span> osmdata<span class="sc">::</span><span class="fu">getbb</span>(<span class="st">"Liberia"</span>)</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>roads_osm <span class="ot">=</span> osm_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"route"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>()</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>template <span class="ot">&lt;-</span> forest</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>roads_rast <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(<span class="fu">vect</span>(roads_osm), template, <span class="at">field=</span><span class="dv">1</span>, <span class="at">background=</span><span class="dv">0</span>)</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>roads_rast <span class="ot">&lt;-</span> <span class="fu">subst</span>(roads_rast, <span class="at">from=</span><span class="dv">0</span>, <span class="at">to=</span><span class="cn">NA</span>)</span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>distance_to_roads <span class="ot">&lt;-</span> <span class="fu">distance</span>(roads_rast)</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_roads, <span class="st">"./assets/RISK/distance_to_roads.tif"</span>, <span class="at">overwrite=</span>T)</span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Hospitals</span></span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>buildings_hospital <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"amenity"</span>, <span class="at">value =</span> <span class="st">"hospital"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>() <span class="co"># |&gt; st_transform(crs_master)</span></span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Housing</span></span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>buildings_residential <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"building"</span>, <span class="at">value =</span> <span class="st">"residential"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>() <span class="co"># |&gt; st_transform(crs_master)</span></span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Religion</span></span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>buildings_workship <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"building"</span>, <span class="at">value =</span> <span class="st">"religious"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>() </span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Towns </span></span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>townnames <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"place"</span>, <span class="at">value =</span> <span class="st">"town"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>()</span>
-<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Villages</span></span>
-<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>villages <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
-<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"place"</span>, <span class="at">value =</span> <span class="st">"village"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>()</span>
-<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Places</span></span>
-<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>places_merged <span class="ot">=</span> townnames<span class="sc">$</span>osm_points <span class="sc">|&gt;</span> <span class="fu">bind_rows</span>(villages<span class="sc">$</span>osm_points) <span class="sc">|&gt;</span></span>
-<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="fu">across</span>(<span class="sc">-</span>geometry)) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"POINT"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">geometry =</span> <span class="fu">st_union</span>(geometry), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(places_merged, <span class="st">"./assets/RISK/distance_to_places.shp"</span>, <span class="at">delete_dsn=</span>T) </span>
-<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>places <span class="ot">=</span> buildings_hospital<span class="sc">$</span>osm_points <span class="sc">|&gt;</span></span>
-<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(buildings_residential<span class="sc">$</span>osm_points, buildings_workship<span class="sc">$</span>osm_points, places_merged<span class="sc">$</span>osm_points) <span class="sc">|&gt;</span></span>
-<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="fu">across</span>(<span class="sc">-</span>geometry)) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"POINT"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">geometry =</span> <span class="fu">st_union</span>(geometry), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(places, <span class="st">"./assets/RISK/distance_to_places.shp"</span>, <span class="at">delete_dsn=</span>T) </span>
-<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>waterways_rast<span class="ot">&lt;-</span><span class="fu">rasterize</span>(<span class="fu">vect</span>(waterways_rast), template, <span class="at">field=</span><span class="dv">1</span>, <span class="at">background=</span><span class="dv">0</span>)</span>
-<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>waterways_rast<span class="ot">&lt;-</span><span class="fu">subst</span>(waterways_rast, <span class="at">from=</span><span class="dv">0</span>, <span class="at">to=</span><span class="cn">NA</span>)</span>
-<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>distance_to_waterways<span class="ot">&lt;-</span><span class="fu">distance</span>(waterways_rast)</span>
-<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_waterways, <span class="st">"./assets/RISK/distance_to_waterways.tif"</span>, <span class="at">overwrite=</span>T)</span>
-<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a><span class="co"># Normalize covariates </span></span>
-<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>normalize <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
-<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>  (x<span class="sc">-</span><span class="fu">global</span>(x,<span class="st">"min"</span>,<span class="at">na.rm=</span>T))<span class="sc">/</span></span>
-<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">global</span>(x,<span class="st">"max"</span>,<span class="at">na.rm=</span>T) <span class="sc">-</span></span>
-<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a>       <span class="fu">global</span>(x, <span class="st">"min"</span>,<span class="at">na.rm=</span>T))}</span>
-<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a>dem   <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">subset</span>(STACK, <span class="st">"DEM"</span>)</span>
-<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a>slope_tangent <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">terrain</span>(</span>
-<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a>  dem, <span class="at">opt=</span><span class="st">"slope"</span>,<span class="at">unit=</span><span class="st">"tangent"</span>,<span class="at">neighbors=</span><span class="dv">8</span>,<span class="at">filename=</span><span class="st">"./assets/DEM/slope_tangent.tif"</span>)</span>
-<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a>slope_tangent <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/DEM/slope_tangent.tif"</span>)</span>
-<span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a>slope_percent <span class="ot">=</span> slope_tangent <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a>slope_percent <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">clamp</span>(slope_percent, <span class="dv">0</span>, <span class="dv">100</span>) </span>
-<span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a>slope_percent <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(slope_percent)</span>
-<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a>slope   <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(slope)</span>
-<span id="cb9-79"><a href="#cb9-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-80"><a href="#cb9-80" aria-hidden="true" tabindex="-1"></a>slope               <span class="ot">=</span> <span class="fu">normalize</span>(slope)</span>
-<span id="cb9-81"><a href="#cb9-81" aria-hidden="true" tabindex="-1"></a>distance_to_forest  <span class="ot">=</span> <span class="fu">normalize_function</span>(distance_to_forest)</span>
-<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a>distance_to_roads   <span class="ot">=</span> <span class="fu">normalize_function</span>(distance_to_roads)</span>
-<span id="cb9-83"><a href="#cb9-83" aria-hidden="true" tabindex="-1"></a>distance_to_places  <span class="ot">=</span> <span class="fu">normalize_function</span>(distance_to_places)</span>
-<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a>distance_to_water   <span class="ot">=</span> <span class="fu">normalize_function</span>(distance_to_waterways)</span>
-<span id="cb9-85"><a href="#cb9-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a><span class="co"># invert all risk-producing covariates</span></span>
-<span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a>distance_to_edge_inv   <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> distance_to_forest</span>
-<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a>distance_to_roads_inv  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> distance_to_roads</span>
-<span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>distance_to_places_inv <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> distance_to_places</span>
-<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a>distance_to_water_inv  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> distance_to_waterways</span>
-<span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_edge_inv, <span class="st">"./assets/RISK/distance_to_edge_inverted.tif"</span>, <span class="at">overwrite=</span>T)</span>
-<span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_roads_inv, <span class="st">"./assets/RISK/distance_to_roads_inverted.tif"</span>, <span class="at">overwrite=</span>T)</span>
-<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_places_inv, <span class="st">"./assets/RISK/distance_to_places_inverted.tif"</span>, <span class="at">overwrite=</span>T)</span>
-<span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_water_inv, <span class="st">"./assets/RISK/distance_to_water_inverted.tif"</span>, <span class="at">overwrite=</span>T)</span>
-<span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(slope_norm, <span class="st">"./assets/RISK/slope_norm.tif"</span>, <span class="at">overwrite=</span>T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Forest edge</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>forest_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>forest <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">classify</span>(forest_2024, <span class="fu">cbind</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">1</span>,<span class="cn">NA</span>)))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>forest_edge <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">boundaries</span>(forest, <span class="at">inner=</span><span class="cn">FALSE</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>distance_forest_edge <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">distance</span>(forest_edge)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>distance_forest_edge <span class="ot">=</span> distance_forest_edge <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(distance_forest_edge) <span class="ot">=</span> <span class="st">"edge_distance_km"</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_forest_edge, <span class="st">"./assets/RISK/distance_to_edge.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Roads</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>osmdata<span class="sc">::</span><span class="fu">available_features</span>()  </span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>osmdata<span class="sc">::</span><span class="fu">available_tags</span>(<span class="st">"route"</span>) <span class="co"># "highway", "public_transport", "side_road", "tracks"</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>osm_bbox <span class="ot">=</span> osmdata<span class="sc">::</span><span class="fu">getbb</span>(<span class="st">"Liberia"</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>roads_osm <span class="ot">=</span> osm_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"route"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>()</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>template <span class="ot">&lt;-</span> forest</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>roads_rast <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(<span class="fu">vect</span>(roads_osm), template, <span class="at">field=</span><span class="dv">1</span>, <span class="at">background=</span><span class="dv">0</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>roads_rast <span class="ot">&lt;-</span> <span class="fu">subst</span>(roads_rast, <span class="at">from=</span><span class="dv">0</span>, <span class="at">to=</span><span class="cn">NA</span>)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>distance_to_roads <span class="ot">&lt;-</span> <span class="fu">distance</span>(roads_rast)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_roads, <span class="st">"./assets/RISK/distance_to_roads.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Hospitals</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>buildings_hospital <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"amenity"</span>, <span class="at">value =</span> <span class="st">"hospital"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>() <span class="co"># |&gt; st_transform(crs_master)</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Housing</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>buildings_residential <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"building"</span>, <span class="at">value =</span> <span class="st">"residential"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>() <span class="co"># |&gt; st_transform(crs_master)</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Religion</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>buildings_workship <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"building"</span>, <span class="at">value =</span> <span class="st">"religious"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>() </span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Towns </span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>townnames <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"place"</span>, <span class="at">value =</span> <span class="st">"town"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>()</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Villages</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>villages <span class="ot">=</span> aoi_bbox <span class="sc">|&gt;</span> osmdata<span class="sc">::</span><span class="fu">opq</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">add_osm_feature</span>(<span class="at">key =</span> <span class="st">"place"</span>, <span class="at">value =</span> <span class="st">"village"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>  osmdata<span class="sc">::</span><span class="fu">osmdata_sf</span>()</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a><span class="co"># Places</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>places_merged <span class="ot">=</span> townnames<span class="sc">$</span>osm_points <span class="sc">|&gt;</span> <span class="fu">bind_rows</span>(villages<span class="sc">$</span>osm_points) <span class="sc">|&gt;</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="fu">across</span>(<span class="sc">-</span>geometry)) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"POINT"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">geometry =</span> <span class="fu">st_union</span>(geometry), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(places_merged, <span class="st">"./assets/RISK/distance_to_places.shp"</span>, <span class="at">delete_dsn=</span>T) </span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>places <span class="ot">=</span> buildings_hospital<span class="sc">$</span>osm_points <span class="sc">|&gt;</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(buildings_residential<span class="sc">$</span>osm_points, buildings_workship<span class="sc">$</span>osm_points, places_merged<span class="sc">$</span>osm_points) <span class="sc">|&gt;</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(<span class="fu">across</span>(<span class="sc">-</span>geometry)) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"POINT"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">geometry =</span> <span class="fu">st_union</span>(geometry), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(places, <span class="st">"./assets/RISK/distance_to_places.shp"</span>, <span class="at">delete_dsn=</span>T) </span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>waterways_rast<span class="ot">&lt;-</span><span class="fu">rasterize</span>(<span class="fu">vect</span>(waterways_rast), template, <span class="at">field=</span><span class="dv">1</span>, <span class="at">background=</span><span class="dv">0</span>)</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>waterways_rast<span class="ot">&lt;-</span><span class="fu">subst</span>(waterways_rast, <span class="at">from=</span><span class="dv">0</span>, <span class="at">to=</span><span class="cn">NA</span>)</span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>distance_to_waterways<span class="ot">&lt;-</span><span class="fu">distance</span>(waterways_rast)</span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_waterways, <span class="st">"./assets/RISK/distance_to_waterways.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a><span class="co"># Normalize covariates </span></span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>normalize <span class="ot">&lt;-</span> <span class="cf">function</span>(x){</span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>  (x<span class="sc">-</span><span class="fu">global</span>(x,<span class="st">"min"</span>,<span class="at">na.rm=</span>T))<span class="sc">/</span></span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>    (<span class="fu">global</span>(x,<span class="st">"max"</span>,<span class="at">na.rm=</span>T) <span class="sc">-</span></span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>       <span class="fu">global</span>(x, <span class="st">"min"</span>,<span class="at">na.rm=</span>T))}</span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>dem   <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">subset</span>(STACK, <span class="st">"DEM"</span>)</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>slope_tangent <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">terrain</span>(</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>  dem, <span class="at">opt=</span><span class="st">"slope"</span>,<span class="at">unit=</span><span class="st">"tangent"</span>,<span class="at">neighbors=</span><span class="dv">8</span>,<span class="at">filename=</span><span class="st">"./assets/DEM/slope_tangent.tif"</span>)</span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>slope_tangent <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/DEM/slope_tangent.tif"</span>)</span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>slope_percent <span class="ot">=</span> slope_tangent <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>slope_percent <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">clamp</span>(slope_percent, <span class="dv">0</span>, <span class="dv">100</span>) </span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>slope_percent <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(slope_percent)</span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>slope   <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(slope)</span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>slope               <span class="ot">=</span> <span class="fu">normalize</span>(slope)</span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a>distance_to_forest  <span class="ot">=</span> <span class="fu">normalize_function</span>(distance_to_forest)</span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>distance_to_roads   <span class="ot">=</span> <span class="fu">normalize_function</span>(distance_to_roads)</span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>distance_to_places  <span class="ot">=</span> <span class="fu">normalize_function</span>(distance_to_places)</span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>distance_to_water   <span class="ot">=</span> <span class="fu">normalize_function</span>(distance_to_waterways)</span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a><span class="co"># invert all risk-producing covariates</span></span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>distance_to_edge_inv   <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> distance_to_forest</span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>distance_to_roads_inv  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> distance_to_roads</span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>distance_to_places_inv <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> distance_to_places</span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>distance_to_water_inv  <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> distance_to_waterways</span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_edge_inv, <span class="st">"./assets/RISK/distance_to_edge_inverted.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_roads_inv, <span class="st">"./assets/RISK/distance_to_roads_inverted.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_places_inv, <span class="st">"./assets/RISK/distance_to_places_inverted.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(distance_to_water_inv, <span class="st">"./assets/RISK/distance_to_water_inverted.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(slope_norm, <span class="st">"./assets/RISK/slope_norm.tif"</span>, <span class="at">overwrite=</span>T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
@@ -613,49 +603,52 @@ window.Quarto = {
 \]</span></p>
 <p>Both formulas describe the same operation in different orders of multiplication: each pixel in a given zone Z receives a share of annual_loss_10yr<sub>Z</sub> based on its proportional risk (the pixel’s risk relative to the sum of all pixel risks in that zone). This ensures that higher-risk pixels are allocated more deforestation, in line with the Verra guidance for an allocated deforestation risk map.</p>
 <p>We intend to present both of these approaches for broader review and discussion in our upcoming meeting.</p>
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>risk_index <span class="ot">&lt;-</span> (<span class="fl">0.2</span> <span class="sc">*</span> distance_to_edge) <span class="sc">+</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.2</span> <span class="sc">*</span> distance_to_roads) <span class="sc">+</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.2</span> <span class="sc">*</span> distance_to_places) <span class="sc">+</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.1</span> <span class="sc">*</span> distance_to_urban) <span class="sc">+</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.1</span> <span class="sc">*</span> distance_to_water) <span class="sc">+</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.1</span> <span class="sc">*</span> slope)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Re-normalize the index to between 0 and 1</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>rmin <span class="ot">&lt;-</span> <span class="fu">global</span>(risk_index, <span class="st">"min"</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>)[<span class="dv">1</span>]</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>rmax <span class="ot">&lt;-</span> <span class="fu">global</span>(risk_index, <span class="st">"max"</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>)[<span class="dv">1</span>]</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>risk_index_norm <span class="ot">&lt;-</span> (risk_index <span class="sc">-</span> rmin) <span class="sc">/</span> (rmax <span class="sc">-</span> rmin)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(risk_index_norm, <span class="st">"./assets/RISK/deforestation_risk_index.tif"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Returns a data.frame with columns: ID, risk_index_norm_sum</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>risk_sum <span class="ot">&lt;-</span> <span class="fu">extract</span>(risk_index_norm, zones_sv, <span class="at">fun =</span> sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>)</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(risk_sum) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"zone_id"</span>,<span class="st">"sum_risk"</span>)</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>zones_stats <span class="ot">&lt;-</span> <span class="fu">merge</span>(zones_sf, risk_sum, <span class="at">by=</span><span class="st">"zone_id"</span>, <span class="at">all.x=</span><span class="cn">TRUE</span>)</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>zones_rast <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(<span class="fu">vect</span>(zones_stats), risk_index_norm, <span class="at">field=</span><span class="st">"zone_id"</span>)</span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>zones_stats<span class="sc">$</span>loss_factor <span class="ot">&lt;-</span> zones_stats<span class="sc">$</span>annual_loss_10yr <span class="sc">/</span> zones_stats<span class="sc">$</span>sum_risk</span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>loss_factor_rast <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(<span class="fu">vect</span>(zones_stats), risk_index_norm, <span class="at">field=</span><span class="st">"loss_factor"</span>)</span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>allocated_loss <span class="ot">&lt;-</span> risk_index_norm <span class="sc">*</span> loss_factor_rast</span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(allocated_loss, <span class="st">"./assets/RISK/allocated_deforestation.tif"</span>, <span class="at">overwrite=</span>T)</span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize</span></span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(risk_index_norm, <span class="at">main=</span><span class="st">"Deforestation risk map"</span>)</span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(allocated_loss, <span class="at">main=</span><span class="st">"Allocated deforestation map"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>risk_index <span class="ot">&lt;-</span> (<span class="fl">0.2</span> <span class="sc">*</span> distance_to_edge) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.2</span> <span class="sc">*</span> distance_to_roads) <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.2</span> <span class="sc">*</span> distance_to_places) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.1</span> <span class="sc">*</span> distance_to_urban) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.1</span> <span class="sc">*</span> distance_to_water) <span class="sc">+</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>              (<span class="fl">0.1</span> <span class="sc">*</span> slope)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Re-normalize the index to between 0 and 1</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>rmin <span class="ot">&lt;-</span> <span class="fu">global</span>(risk_index, <span class="st">"min"</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>)[<span class="dv">1</span>]</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>rmax <span class="ot">&lt;-</span> <span class="fu">global</span>(risk_index, <span class="st">"max"</span>, <span class="at">na.rm=</span><span class="cn">TRUE</span>)[<span class="dv">1</span>]</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>risk_index_norm <span class="ot">&lt;-</span> (risk_index <span class="sc">-</span> rmin) <span class="sc">/</span> (rmax <span class="sc">-</span> rmin)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(risk_index_norm, <span class="st">"./assets/RISK/deforestation_risk_index.tif"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Returns a data.frame with columns: ID, risk_index_norm_sum</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>risk_sum <span class="ot">&lt;-</span> <span class="fu">extract</span>(risk_index_norm, zones_sv, <span class="at">fun =</span> sum, <span class="at">na.rm=</span><span class="cn">TRUE</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(risk_sum) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"zone_id"</span>,<span class="st">"sum_risk"</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>zones_stats <span class="ot">&lt;-</span> <span class="fu">merge</span>(zones_sf, risk_sum, <span class="at">by=</span><span class="st">"zone_id"</span>, <span class="at">all.x=</span><span class="cn">TRUE</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>zones_rast <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(<span class="fu">vect</span>(zones_stats), risk_index_norm, <span class="at">field=</span><span class="st">"zone_id"</span>)</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>zones_stats<span class="sc">$</span>loss_factor <span class="ot">&lt;-</span> zones_stats<span class="sc">$</span>annual_loss_10yr <span class="sc">/</span> zones_stats<span class="sc">$</span>sum_risk</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>loss_factor_rast <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(<span class="fu">vect</span>(zones_stats), risk_index_norm, <span class="at">field=</span><span class="st">"loss_factor"</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>allocated_loss <span class="ot">&lt;-</span> risk_index_norm <span class="sc">*</span> loss_factor_rast</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(allocated_loss, <span class="st">"./assets/RISK/allocated_deforestation.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(risk_index_norm, <span class="at">main=</span><span class="st">"Deforestation risk map"</span>)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(allocated_loss, <span class="at">main=</span><span class="st">"Allocated deforestation map"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell quarto-layout-panel" data-layout-ncol="3">
+
+</div>
 <div class="cell quarto-layout-panel" data-layout-ncol="3">
 
 </div>
 <div class="cell quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="deforisk_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid" width="672"></p>
+<p><img src="./assets/MAPS/deforestation-risk.png" class="img-fluid" width="672"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="deforisk_files/figure-html/unnamed-chunk-8-2.png" class="img-fluid" width="672"></p>
+<p><img src="./assets/MAPS/allocated-deforestation.png" class="img-fluid" width="672"></p>
 </div>
 </div>
 </div>
 <section id="runtime-log" class="level6">
 <h6 class="anchored" data-anchor-id="runtime-log">Runtime log</h6>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 
@@ -741,7 +734,7 @@ Government of Liberia. 2019. <span>“Liberia’s Forest Reference Emission Leve
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/seamusrobertmurphy\.quarto\.pub\/vm0048");
+        var filterRegex = new RegExp("https:\/\/seamusrobertmurphy\.github\.io\/VM0048\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
