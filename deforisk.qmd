@@ -82,18 +82,6 @@ div.column {
     vertical-align: top;
     width: 50%;
 }
-
-#TOC::before {
-  content: "";
-  display: block;
-  height:200px;
-  width: 200px;
-  background-image: url(https://verra.org/wp-content/uploads/JNR-Logo-Tagline-Color.avif);
-  background-size: contain;
-  background-position: 50% 50%;
-  padding-top: 80px !important;
-  background-repeat: no-repeat;
-}
 ```
 
 ## 1. Introduction

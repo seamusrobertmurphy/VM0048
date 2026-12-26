@@ -12,9 +12,24 @@ $link-color: rgb(39, 128, 227);
 /* Fonts */
 $font-family-sans-serif: "Source Sans Pro", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 $font-size-root: 17px;
-$toc-font-size: 14px;
+$toc-font-size: 12px;
 
 /* Code Chunk */
-$code-font-size: 11px;
 //$code-block-border-left: #2d1283;
 //$code-block-bg: #160941;
+
+/*-- scss:rules --*/
+
+/* Verra logo above the table of contents, as in VM0010.
+   Source: https://verra.org/wp-content/uploads/2024/11/VCS-overview-300x254-1.webp */
+#TOC::before {
+  content: "";
+  display: block;
+  height: 50px;
+  width: 200px;
+  background-image: url(assets/verra-logo.webp);
+  background-size: contain;
+  background-position: 50% 50%;
+  padding-top: 5px !important;
+  background-repeat: no-repeat;
+}
