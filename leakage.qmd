@@ -580,25 +580,158 @@ tmap::tm_shape(slope_mask) + tmap::tm_borders(col="purple") +
 
 ### Tally Leakage Area Features
 
-#### Intersections
+The results below apply the same steps to public layers from Google Earth Engine for the Gola forest in Liberia. The boundary of Gola Forest National Park stands in for the project area, so these figures are a demonstration and not the project's own results.
 
-To inform the project's monitoring strategy and stakeholder engagement plans, we intersected the leakage area polygon with three spatial datasets: road networks, waterway networks, and village locations. Linear features were quantified by their total lengths in kilometers, while point features were counted based on their occurrence within the leakage belt.
+#### Earth Engine Layers
 
-The resulting spatial visualizations enable the project team to clearly assess the distribution and density of these deforestation drivers, identifying areas at greatest risk due to human activities and physical accessibility.
+The belt was drawn 10 km around the park and cut at the national border. Forest was land with at least 30 per cent canopy cover in 2000 that had not been cleared by the end of 2025. Each hectare of forest was then tested in order for distance to roads, slope, wetland and protected status. The code runs only when its results file is missing.
+
+```{r}
+#| echo: false
+Sys.setenv(RETICULATE_PYTHON = "/opt/local/bin/python3")
+```
+
+```{python}
+#| label: gola-layers
+#| eval: !expr '!file.exists("assets/outputs/leakage-gola.csv")'
+import csv, os
+import ee, requests
+ee.Initialize(project="murphys-deforisk")
+os.makedirs("data/leakage", exist_ok=True)
+
+# World Database on Protected Areas
+# https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons
+wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+# LSIB 2017 country boundaries
+# https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_SIMPLE_2017
+liberia = (ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
+           .filter(ee.Filter.eq("country_na", "Liberia")).geometry())
+# Hansen Global Forest Change v1.13, 2000 to 2025
+# https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2025_v1_13
+gfc = ee.Image("UMD/hansen/global_forest_change_2025_v1_13")
+# GRIP4 global roads, Africa
+# https://gee-community-catalog.org/projects/grip/
+grip = ee.FeatureCollection("projects/sat-io/open-datasets/GRIP4/Africa")
+# HydroSHEDS void-filled elevation, 3 arc-seconds
+# https://developers.google.com/earth-engine/datasets/catalog/WWF_HydroSHEDS_03VFDEM
+dem = ee.Image("WWF/HydroSHEDS/03VFDEM")
+# Global Lakes and Wetlands Database v2, main class where wetland covers half the cell
+# https://gee-community-catalog.org/projects/glwd/
+glwd = ee.Image("projects/sat-io/open-datasets/GLWD/GLWD_V2_DELTA_MAIN_CLASS_50PCT")
+# Free Flowing Rivers, HydroSHEDS
+# https://developers.google.com/earth-engine/datasets/catalog/WWF_HydroSHEDS_v1_FreeFlowingRivers
+rivers = ee.FeatureCollection("WWF/HydroSHEDS/v1/FreeFlowingRivers")
+
+# Project area and 10 km belt inside Liberia
+park = wdpa.filter(ee.Filter.eq("NAME", "Gola Forest National Park")).geometry()
+belt = park.buffer(10000, 50).difference(park, 50).intersection(liberia, 50)
+
+# Forest at the end of 2025: at least 30 per cent canopy in 2000 and not cleared since
+forest = gfc.select("treecover2000").gte(30).And(gfc.select("loss").unmask(0).eq(0))
+
+# The four tests, each true where land fails
+roads   = grip.filterBounds(belt.buffer(10000, 50))
+near    = roads.distance(11000).lte(10000).unmask(0)
+steep   = ee.Terrain.slope(dem).multiply(3.141592653589793 / 180).tan().multiply(100).gt(10)
+wetland = glwd.gt(0).unmask(0)
+others  = (wdpa.filterBounds(belt).filter(ee.Filter.eq("STATUS", "Designated"))
+           .filter(ee.Filter.neq("NAME", "Gola Forest National Park")))
+protect = ee.Image(0).byte().paint(others, 1)
+
+# 1 stays; 2 far from roads; 3 steep; 4 wetland; 5 protected; 6 not forest
+status = (ee.Image(1).where(protect, 5).where(wetland, 4).where(steep, 3)
+          .where(near.Not(), 2).where(forest.Not(), 6).clip(belt).rename("status").toByte())
+area = (ee.Image.pixelArea().divide(1e4).addBands(status)
+        .reduceRegion(ee.Reducer.sum().group(1, "status"), belt, 30, "EPSG:32629", maxPixels=1e10))
+
+def km(fc):
+    cut = fc.filterBounds(belt).map(lambda f: f.set("m", f.geometry().intersection(belt, 10).length(10)))
+    return cut.aggregate_sum("m").divide(1000)
+
+out = ee.Dictionary({"area": area.get("groups"), "roads_km": km(grip), "rivers_km": km(rivers),
+                     "park_ha": park.area(10).divide(1e4)}).getInfo()
+rows = [("status_%d" % g["status"], g["sum"]) for g in out["area"]]
+rows += [(k, out[k]) for k in ("roads_km", "rivers_km", "park_ha")]
+with open("assets/outputs/leakage-gola.csv", "w", newline="") as f:
+    csv.writer(f).writerows([("item", "value")] + rows)
+
+# Layers for the map
+url = status.getDownloadURL({"region": belt.bounds(), "scale": 100, "crs": "EPSG:32629", "format": "GEO_TIFF"})
+open("data/leakage/status.tif", "wb").write(requests.get(url, timeout=120).content)
+for name, fc in (("park", ee.FeatureCollection([ee.Feature(park)])), ("belt", ee.FeatureCollection([ee.Feature(belt)])),
+                 ("roads", roads.select(["GP_RTP"]))):
+    r = requests.get(fc.getDownloadURL("geojson"), timeout=120)
+    open("data/leakage/%s.geojson" % name, "wb").write(r.content)
+```
 
 #### Results
 
-Quantifying infrastructure and settlement density within the leakage zone directly informs targeted leakage mitigation strategies. Understanding the spatial distribution of communities and infrastructure helps project proponents tailor interventions such as community outreach, agricultural intensification programs, and alternative livelihood development specifically aimed at reducing deforestation pressures.
+```{r}
+#| label: gola-results
+#| echo: false
+gola = read.csv("assets/outputs/leakage-gola.csv")
+g    = setNames(gola$value, gola$item)
+ha   = function(k) ifelse(is.na(g[paste0("status_", k)]), 0, g[paste0("status_", k)])
+fmt  = function(x) format(round(x), big.mark = ",", trim = TRUE)
+belt_ha   = sum(sapply(1:6, ha))
+forest_ha = belt_ha - ha(6)
+removed   = c(ha(6), ha(2), ha(3), ha(4), ha(5))
+```
 
-Our analysis revealed substantial infrastructure and population within the leakage belt:
+*Table 1: Hectares left in the Gola leakage belt after each step*
 
--   **Waterways**: 1,235.5 km
+```{r}
+#| label: gola-table
+#| echo: false
+knitr::kable(
+  data.frame(
+    c("Land within 10 km of the park, inside Liberia", "Not forest at the end of 2025",
+      "More than 10 km from a road", "Slope above 10 per cent", "Wetland", "Protected area"),
+    c("", fmt(removed)), fmt(belt_ha - c(0, cumsum(removed)))),
+  col.names = c("Step", "Removed (ha)", "Left (ha)"), align = "lrr", row.names = FALSE)
+```
 
--   **Road Network**: 2,135.5 km
+The final belt covered `r fmt(ha(1))` ha, or `r round(100 * ha(1) / forest_ha)` per cent of the `r fmt(forest_ha)` ha of forest around the park. Distance to roads removed the most forest, `r fmt(ha(2))` ha, and slope removed `r fmt(ha(3))` ha. The full 10 km belt held `r fmt(g["roads_km"])` km of mapped roads and `r fmt(g["rivers_km"])` km of rivers.
 
--   **Total Leakage Area within 10 km of Project Boundary**: 118,109 ha
+The park covers `r fmt(g["park_ha"])` ha, which is less than the forest around it. In that case, VMD0055 requires a narrower belt, with forest equal to the project area and a width of at least 2 km. This demonstration kept the full 10 km.
 
-These findings highlight critical areas for potential leakage activity, guiding strategic interventions and resource allocation to effectively address deforestation risk.
+```{r}
+#| label: gola-map
+#| eval: !expr '!file.exists("assets/outputs/leakage-gola-map.png")'
+status = terra::rast("data/leakage/status.tif")
+status = terra::ifel(status == 0, NA, status)
+levels(status) = data.frame(id = 1:6, status = c(
+  "Leakage belt", "Over 10 km from a road", "Slope above 10%", "Wetland", "Protected area", "Not forest"))
+read_utm = function(x) sf::st_read(paste0("data/leakage/", x, ".geojson"), quiet = TRUE) |>
+  sf::st_transform(32629)
+park = read_utm("park"); belt = read_utm("belt"); roads = read_utm("roads")
+box  = sf::st_bbox(belt)
+
+gola_map = ggplot2::ggplot() +
+  tidyterra::geom_spatraster(data = status, maxcell = 5e6) +
+  ggplot2::geom_sf(data = park, fill = "grey92", colour = "black", linewidth = 0.5) +
+  ggplot2::geom_sf(data = roads, colour = "#B2182B", linewidth = 0.45) +
+  ggplot2::geom_sf_text(data = park, label = "Gola Forest\nNational Park", size = 3.4) +
+  ggplot2::scale_fill_manual(
+    values = c("Leakage belt" = "#1B7837", "Over 10 km from a road" = "#FDB863",
+               "Slope above 10%" = "#8073AC", "Wetland" = "#4393C3",
+               "Protected area" = "#40004B", "Not forest" = "#D9D9D9"),
+    na.value = "transparent", na.translate = FALSE, name = NULL) +
+  ggplot2::coord_sf(crs = 32629, datum = sf::st_crs(32629),
+                    xlim = box[c(1, 3)], ylim = box[c(2, 4)]) +
+  ggplot2::scale_x_continuous(labels = function(x) x / 1000) +
+  ggplot2::scale_y_continuous(labels = function(x) x / 1000) +
+  ggplot2::labs(x = "Easting (km, UTM zone 29N)", y = "Northing (km)") +
+  ggplot2::theme_bw(base_size = 11)
+ggplot2::ggsave("assets/outputs/leakage-gola-map.png", gola_map,
+                width = 9, height = 6.5, dpi = 200, bg = "white")
+```
+
+![Figure 1: Leakage belt around Gola Forest National Park, Liberia, after each exclusion. Red lines are mapped roads.](assets/outputs/leakage-gola-map.png)
+
+#### Project Code
+
+The code below is the original tally for the project's own files, which are not stored with this guide.
 
 ```{r, message=F, warning=F, error=F, comment=NA, eval=F}
 waterways_count_whole = sf::st_intersection(waterways, sf::st_as_sf(leakage_belt_crop))
@@ -608,8 +741,8 @@ waterways_length_valid = sum(sf::st_length(waterways_count_valid))
 
 road_count_whole = sf::st_intersection(roads_ext, sf::st_as_sf(leakage_belt_crop))
 road_count_valid = sf::st_intersection(roads_ext, leakage_belt)
-road_length_whole = sum(sf::st_length(road_count_whole)) + sum(sf::st_length(road_count_whole))
-road_length_valid = sum(sf::st_length(road_count_valid)) + sum(sf::st_length(road_count_valid))
+road_length_whole = sum(sf::st_length(road_count_whole))
+road_length_valid = sum(sf::st_length(road_count_valid))
 
 community_count_whole = sf::st_intersection(pop, sf::st_as_sf(leakage_belt_crop))
 community_count_valid = sf::st_intersection(pop, leakage_belt)
