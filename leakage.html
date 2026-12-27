@@ -419,21 +419,57 @@ div.column {
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Polygons:"</span>, <span class="fu">nrow</span>(artefacts_polygons), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>area_ha <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(aoi) <span class="sc">*</span> <span class="fl">0.0001</span>, <span class="dv">4</span>))</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>aoi <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> janitor<span class="sc">::</span><span class="fu">adorn_totals</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  flextable<span class="sc">::</span><span class="fu">flextable</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  flextable<span class="sc">::</span><span class="fu">fontsize</span>(<span class="at">size=</span><span class="dv">8</span>,<span class="at">part=</span><span class="st">"all"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  flextable<span class="sc">::</span><span class="fu">autofit</span>() </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>area_table <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">item  =</span> <span class="fu">c</span>(<span class="st">"Reserve area (ha)"</span>, <span class="st">"Artefact points"</span>, <span class="st">"Artefact lines"</span>, <span class="st">"Artefact polygons"</span>),</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">c</span>(<span class="fu">sum</span>(aoi<span class="sc">$</span>area_ha), <span class="fu">nrow</span>(artefacts_points), <span class="fu">nrow</span>(artefacts_lines), <span class="fu">nrow</span>(artefacts_polygons)))</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(area_table, <span class="at">format.args=</span><span class="fu">list</span>(<span class="at">big.mark=</span><span class="st">","</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><em>Table 1: Reserve area and geometry errors found</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Reserve area (ha)</td>
+<td style="text-align: right;">65,384</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Artefact points</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Artefact lines</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Artefact polygons</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span>  </span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.8</span>, <span class="at">col=</span><span class="st">"orange"</span>) <span class="sc">+</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"brown"</span>) <span class="sc">+</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"name"</span>, <span class="at">size=</span><span class="fl">0.8</span>, <span class="at">col=</span><span class="st">"brown"</span>) <span class="sc">+</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>) <span class="sc">+</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_view</span>(<span class="at">set_zoom_limits =</span> <span class="fu">c</span>(<span class="dv">8</span>,<span class="dv">14</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>map_boundaries <span class="ot">=</span> tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.8</span>, <span class="at">col=</span><span class="st">"orange"</span>) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"name"</span>, <span class="at">size=</span><span class="fl">0.6</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>, <span class="at">text.color =</span> <span class="st">"white"</span>) <span class="sc">+</span> </span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>map_boundaries</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-01-boundaries.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 1: Kambui Hills reserve (red), districts (white) and the national boundary of Sierra Leone (orange).</figcaption>
+</figure>
 </div>
 </section>
 </section>
@@ -449,6 +485,12 @@ div.column {
 <li><code>st_cast()</code>, <code>st_zm()</code>, <code>st_make_valid()</code> <!--# Note to self, need to summarize explicitly the geometry effects of each function and the limitations of systematically applying  to all shapefiles, for example zoom in and review the final leakage belt shapefile below that includes so many triangles. Alternatively, we may recommend use of ST_MakeValid(), ensuring OGC Simple Feature compliance --></li>
 </ul></li>
 </ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-02-buffer.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 2: Land within 10 km of the reserve (yellow), with the reserve outlined in white.</figcaption>
+</figure>
+</div>
 <ol start="2" type="1">
 <li><p>Concave Hull Application:</p>
 <p>The <code>concavehull()</code> function was used to refine polygon edges by more accurately matching project perimeters where linework is more complex. Effectively, using a concave hull instead of a simple convex buffer ensures the leakage delineation addresses all indentations of the forest boundary and avoids convex gaps not adjacent to the project.&nbsp;</p></li>
@@ -463,15 +505,22 @@ div.column {
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>leakage_belt         <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(country, leakage_belt) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(geometry)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>leakage_belt<span class="sc">$</span>area_ha <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(leakage_belt) <span class="sc">*</span> <span class="fl">0.0001</span>, <span class="dv">4</span>))</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> </span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>map_belt <span class="ot">=</span> tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> </span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.3</span>)<span class="sc">+</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.4</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span> </span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span> </span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.7</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># save locally</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(leakage_belt, <span class="st">"./assets/LEAKAGE/leakage_belt_10km.gpkg"</span>, <span class="at">delete_dsn=</span>T, <span class="at">quiet=</span>T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>map_belt</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># save locally</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(leakage_belt, <span class="st">"./assets/LEAKAGE/leakage_belt_10km.gpkg"</span>, <span class="at">delete_dsn=</span>T, <span class="at">quiet=</span>T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-03-belt.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 3: Leakage belt before any exclusion (yellow), with the reserve cut out.</figcaption>
+</figure>
 </div>
 </section>
 </section>
@@ -540,19 +589,27 @@ div.column {
 <span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_union</span>()</span>
 <span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="co"># Visual check</span></span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_one_simplified_harsh) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">lwd=</span><span class="dv">2</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_two_simplified) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">lwd=</span><span class="dv">2</span>, <span class="at">col=</span><span class="st">"green"</span>) <span class="sc">+</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>map_roads <span class="ot">=</span> tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"pink"</span>, <span class="at">fill_alpha=</span><span class="fl">0.25</span>, <span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_one_simplified_harsh) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_two_simplified) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"green"</span>) <span class="sc">+</span></span>
 <span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"pink"</span>) <span class="sc">+</span> </span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  <span class="co">#tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scale_bar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="co"># Save output to MASKS folder and purge memory</span></span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(roads_mask, <span class="st">"./assets/LEAKAGE/mask_roads_10km.gpkg"</span>, <span class="at">delete_dsn=</span>T, <span class="at">quiet=</span>T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  <span class="co">#tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>, <span class="at">text.color =</span> <span class="st">"white"</span>) <span class="sc">+</span> </span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>map_roads</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a><span class="co"># Save output to MASKS folder and purge memory</span></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(roads_mask, <span class="st">"./assets/LEAKAGE/mask_roads_10km.gpkg"</span>, <span class="at">delete_dsn=</span>T, <span class="at">quiet=</span>T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-04-roads.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 4: Land within 10 km of a road (pink), main roads (red), minor roads (green) and the reserve (white).</figcaption>
+</figure>
 </div>
 </section>
 <section id="habitat-masks" class="level4">
@@ -607,22 +664,30 @@ div.column {
 <span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(wetlands) <span class="ot">&lt;-</span> code_dict_2</span>
 <span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>wetlands[wetlands <span class="sc">==</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="co"># derive wetland mask</span></span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> wetlands</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>wetland_classes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">21</span>, <span class="dv">26</span>, <span class="dv">31</span>)</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">ifel</span>(terra<span class="sc">::</span><span class="fu">app</span>(wetlands_mask, <span class="cf">function</span>(x) x <span class="sc">%in%</span> wetland_classes) <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span>, <span class="cn">NA</span>)</span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">as.polygons</span>(wetlands_mask, <span class="at">dissolve=</span>T) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_union</span>()</span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt)<span class="sc">+</span>tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>,<span class="at">lwd=</span><span class="fl">1.5</span>) <span class="sc">+</span> </span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(wetlands) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Wetlands (GLWD"</span>)) <span class="sc">+</span></span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
-<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.3</span>, <span class="at">col=</span><span class="st">"black"</span>) <span class="sc">+</span></span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>wetlands <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">droplevels</span>(wetlands)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="co"># derive wetland mask</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> wetlands</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>wetland_classes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">21</span>, <span class="dv">26</span>, <span class="dv">31</span>)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">ifel</span>(terra<span class="sc">::</span><span class="fu">app</span>(wetlands_mask, <span class="cf">function</span>(x) x <span class="sc">%in%</span> wetland_classes) <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span>, <span class="cn">NA</span>)</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">as.polygons</span>(wetlands_mask, <span class="at">dissolve=</span>T) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_union</span>()</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>map_wetlands <span class="ot">=</span> tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt)<span class="sc">+</span>tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>,<span class="at">lwd=</span><span class="fl">1.5</span>) <span class="sc">+</span> </span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(wetlands) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Wetlands (GLWD)"</span>)) <span class="sc">+</span></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.7</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>, <span class="at">text.color =</span> <span class="st">"white"</span>) <span class="sc">+</span> </span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>map_wetlands</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-05-wetlands.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 5: Wetland classes within 10 km of the reserve, from the Global Lakes and Wetlands Database.</figcaption>
+</figure>
 </div>
 <p><em>Implementation steps:</em></p>
 <ol type="1">
@@ -645,17 +710,24 @@ div.column {
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>protected_areas <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/LEAKAGE/protected_areas.geojson"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="dv">32629</span>) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_make_valid</span>()</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>map_protected <span class="ot">=</span> tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> </span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>, <span class="at">lwd=</span><span class="dv">1</span>)<span class="sc">+</span> </span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(protected_areas) <span class="sc">+</span> </span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"NAME"</span>, <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Protected Areas (WDPA)"</span>)) <span class="sc">+</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey"</span>) <span class="sc">+</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.7</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>, <span class="at">text.color =</span> <span class="st">"white"</span>) <span class="sc">+</span> </span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark=</span><span class="st">"gray60"</span>, <span class="at">text.color=</span><span class="st">"gray60"</span>, <span class="at">position=</span><span class="fu">c</span>(<span class="st">"left"</span>,<span class="st">"top"</span>)) <span class="sc">+</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>map_protected</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-06-protected.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 6: Other protected areas near the reserve, from the World Database on Protected Areas.</figcaption>
+</figure>
 </div>
 </section>
 <section id="slope-mask" class="level4">
@@ -700,13 +772,21 @@ div.column {
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(slope_invalid, <span class="st">"./assets/LEAKAGE/mask_slope_10pc.tif"</span>, <span class="at">overwrite=</span>T)</span>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>slope_mask <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/LEAKAGE/mask_slope_10pc.gpkg"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>, <span class="at">lwd=</span><span class="fl">1.5</span>)<span class="sc">+</span> </span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.3</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(slope_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"purple"</span>, <span class="at">fill_alpha=</span><span class="fl">0.6</span>, <span class="at">lwd=</span><span class="dv">0</span>)<span class="sc">+</span> </span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>map_slope <span class="ot">=</span> tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>, <span class="at">lwd=</span><span class="fl">1.5</span>)<span class="sc">+</span> </span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.7</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(slope_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"purple"</span>, <span class="at">fill_alpha=</span><span class="fl">0.6</span>, <span class="at">lwd=</span><span class="dv">0</span>)<span class="sc">+</span> </span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>, <span class="at">text.color =</span> <span class="st">"white"</span>) <span class="sc">+</span> </span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>map_slope</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-07-slope.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 7: Slopes above 10% (purple) over the leakage belt (yellow).</figcaption>
+</figure>
 </div>
 </section>
 </section>
@@ -734,12 +814,20 @@ div.column {
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>leakage_belt_valid <span class="ot">=</span> leakage_area_valid</span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualise</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_valid) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="dv">1</span>, <span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span> </span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"grey30"</span>) <span class="sc">+</span> </span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey70"</span>) <span class="sc">+</span> </span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>map_filtered <span class="ot">=</span> tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_valid) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="dv">1</span>, <span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span> </span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"grey30"</span>) <span class="sc">+</span> </span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey70"</span>) <span class="sc">+</span> </span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>map_filtered</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-08-filtered.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 8: Leakage belt left after all four masks (yellow), before land without forest was removed.</figcaption>
+</figure>
 </div>
 <section id="visual-review" class="level4">
 <h4 class="anchored" data-anchor-id="visual-review">Visual review</h4>
@@ -752,22 +840,30 @@ div.column {
 </ol>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visual check</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"plot"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>map_review <span class="ot">=</span> tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"grey30"</span>) <span class="sc">+</span> </span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey70"</span>) <span class="sc">+</span> </span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>, <span class="at">lwd=</span><span class="dv">1</span>)<span class="sc">+</span> </span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(wetlands) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Wetlands (GLWD"</span>)) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(wetlands) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Wetlands (GLWD)"</span>)) <span class="sc">+</span></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(waterways) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">lwd=</span><span class="fl">0.4</span>, <span class="at">col=</span><span class="st">"skyblue"</span>)<span class="sc">+</span> </span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(protected_areas) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"NAME"</span>,<span class="at">fill.legend=</span><span class="fu">tm_legend</span>(<span class="st">"Protected Areas (WDPA)"</span>))<span class="sc">+</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(slope_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="at">title=</span><span class="st">""</span>, <span class="at">palette=</span><span class="st">"purple"</span>, <span class="at">labels=</span><span class="st">"Slope Exclusion Zone"</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(slope_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"purple"</span>, <span class="at">fill_alpha=</span><span class="fl">0.6</span>, <span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">col=</span><span class="st">"green"</span>, <span class="at">lwd=</span><span class="fl">1.5</span>) <span class="sc">+</span></span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_ext) <span class="sc">+</span>tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">col=</span><span class="st">"highway"</span>,   <span class="at">col.legend=</span><span class="fu">tm_legend</span>(<span class="st">"Road network"</span>)) <span class="sc">+</span></span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"beige"</span>) <span class="sc">+</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(pop) <span class="sc">+</span> <span class="fu">tm_symbols</span>(<span class="at">size=</span><span class="fl">0.4</span>, <span class="at">col =</span> <span class="st">"pink"</span>, <span class="at">id=</span><span class="st">"name"</span>, <span class="at">popup.vars =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_add_legend</span>(<span class="at">type=</span><span class="st">"symbols"</span>, <span class="at">col=</span><span class="st">"pink"</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">labels=</span><span class="st">"Settlements"</span>) <span class="sc">+</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(pop) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_symbols</span>(<span class="at">size=</span><span class="fl">0.15</span>, <span class="at">fill=</span><span class="st">"pink"</span>, <span class="at">lwd=</span><span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_add_legend</span>(<span class="at">type=</span><span class="st">"symbols"</span>, <span class="at">fill=</span><span class="st">"pink"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">labels=</span><span class="st">"Settlements"</span>) <span class="sc">+</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_add_legend</span>(<span class="at">type=</span><span class="st">"polygons"</span>, <span class="at">fill=</span><span class="st">"purple"</span>, <span class="at">labels=</span><span class="st">"Slope above 10%"</span>) <span class="sc">+</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>map_review</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-09-review.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 9: Belt, masks, roads and settlements together.</figcaption>
+</figure>
 </div>
 </section>
 </section>
@@ -807,6 +903,47 @@ div.column {
 <span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"region"</span>: zone.bounds(<span class="dv">50</span>, <span class="st">"EPSG:32629"</span>), <span class="st">"scale"</span>: scale, <span class="st">"crs"</span>: <span class="st">"EPSG:32629"</span>, <span class="st">"format"</span>: <span class="st">"GEO_TIFF"</span>})</span>
 <span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">open</span>(<span class="st">"assets/LEAKAGE/</span><span class="sc">%s</span><span class="st">.tif"</span> <span class="op">%</span> name, <span class="st">"wb"</span>).write(requests.get(url, timeout<span class="op">=</span><span class="dv">300</span>).content)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<p><em>Table 2: Layers downloaded from Google Earth Engine</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Contents</th>
+<th style="text-align: left;">Cell size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">kambui_reserve.geojson</td>
+<td style="text-align: left;">1 boundary</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">protected_areas.geojson</td>
+<td style="text-align: left;">4 boundaries</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dem_hydrosheds.tif</td>
+<td style="text-align: left;">859 rows by 573 columns</td>
+<td style="text-align: left;">90 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">wetlands_glwd.tif</td>
+<td style="text-align: left;">859 rows by 573 columns</td>
+<td style="text-align: left;">90 m</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">forest_2025.tif</td>
+<td style="text-align: left;">2577 rows by 1719 columns</td>
+<td style="text-align: left;">30 m</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </section>
 <section id="results" class="level4">
 <h4 class="anchored" data-anchor-id="results">Results</h4>
@@ -834,9 +971,9 @@ div.column {
 <span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">item  =</span> <span class="fu">c</span>(<span class="st">"roads_km"</span>, <span class="st">"rivers_km"</span>, <span class="st">"villages"</span>, <span class="st">"reserve_ha"</span>, <span class="st">"reserve_forest_ha"</span>),</span>
 <span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>             <span class="at">value =</span> <span class="fu">c</span>(<span class="fu">km</span>(roads_ext), <span class="fu">km</span>(waterways), <span class="fu">lengths</span>(sf<span class="sc">::</span><span class="fu">st_intersects</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(leakage_belt), pop)),</span>
 <span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">sum</span>(aoi<span class="sc">$</span>area_ha), terra<span class="sc">::</span><span class="fu">global</span>(forest <span class="sc">*</span> <span class="fu">flag</span>(aoi), <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[[<span class="dv">1</span>]] <span class="sc">*</span> ha)))</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(tally, <span class="st">"./assets/tables/leakage-kambui.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>tally</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p><em>Table 1: Hectares left in the Kambui leakage belt after each step</em></p>
+<p><em>Table 3: Hectares left in the Kambui leakage belt after each step</em></p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -906,13 +1043,12 @@ div.column {
 <span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="cf">function</span>(x) x <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
 <span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Easting (km, UTM zone 29N)"</span>, <span class="at">y =</span> <span class="st">"Northing (km)"</span>) <span class="sc">+</span></span>
 <span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggsave</span>(<span class="st">"assets/outputs/leakage-kambui-map.png"</span>, kambui_map,</span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">6.5</span>, <span class="at">dpi =</span> <span class="dv">200</span>, <span class="at">bg =</span> <span class="st">"white"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>kambui_map</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="assets/outputs/leakage-kambui-map.png" class="img-fluid figure-img"></p>
-<figcaption>Figure 1: Leakage belt around the Kambui Hills reserve, Sierra Leone, after each exclusion. Red lines are main roads.</figcaption>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-kambui-map.png" class="img-fluid figure-img" loading="lazy"></p>
+<figcaption>Figure 10: Leakage belt around the Kambui Hills reserve, Sierra Leone, after each exclusion. Red lines are main roads.</figcaption>
 </figure>
 </div>
 </section>
@@ -934,12 +1070,42 @@ div.column {
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>community_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(pop, leakage_belt_crop)</span>
 <span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>community_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(pop, leakage_belt)</span>
 <span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>waterways_length_whole</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>waterways_length_valid</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>road_length_whole</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>road_length_valid</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(community_count_whole)</span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(community_count_valid)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>features <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">feature =</span> <span class="fu">c</span>(<span class="st">"Waterways (km)"</span>, <span class="st">"Roads (km)"</span>, <span class="st">"Settlements"</span>),</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">whole   =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(waterways_length_whole) <span class="sc">/</span> <span class="dv">1000</span>, <span class="fu">as.numeric</span>(road_length_whole) <span class="sc">/</span> <span class="dv">1000</span>, <span class="fu">nrow</span>(community_count_whole)),</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">belt    =</span> <span class="fu">c</span>(<span class="fu">as.numeric</span>(waterways_length_valid) <span class="sc">/</span> <span class="dv">1000</span>, <span class="fu">as.numeric</span>(road_length_valid) <span class="sc">/</span> <span class="dv">1000</span>, <span class="fu">nrow</span>(community_count_valid)))</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(features, <span class="at">digits=</span><span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><em>Table 4: Waterways, roads and settlements inside the 10 km buffer and the belt</em></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: right;">Buffer with the reserve</th>
+<th style="text-align: right;">Belt without the reserve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Waterways (km)</td>
+<td style="text-align: right;">267</td>
+<td style="text-align: right;">221</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Roads (km)</td>
+<td style="text-align: right;">889</td>
+<td style="text-align: right;">791</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Settlements</td>
+<td style="text-align: right;">341</td>
+<td style="text-align: right;">285</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r numCode numberLines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>

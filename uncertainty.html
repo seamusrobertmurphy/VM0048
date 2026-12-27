@@ -377,31 +377,104 @@ window.Quarto = {
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>adjustment <span class="ot">=</span> <span class="cf">function</span>(u_pct) {</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(u_pct <span class="sc">&lt;</span> <span class="dv">100</span>)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(u_pct <span class="sc">&lt;=</span> <span class="dv">10</span>, <span class="dv">0</span>, u_pct <span class="sc">*</span> t_67 <span class="sc">/</span> (<span class="dv">100</span> <span class="sc">*</span> t_90))</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># discount at 15 percent uncertainty</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">adjustment</span>(<span class="dv">15</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.03927594</code></pre>
+</div>
 </div>
 </section>
 <section id="stock-uncertainty" class="level2">
 <h2 class="anchored" data-anchor-id="stock-uncertainty">2. Stock Uncertainty</h2>
 <p>Each carbon pool needs a mean and a standard error for every stratum, before and after deforestation. The standard errors must cover plot sampling and parameters such as the carbon fraction and root-to-shoot ratio. VMD0055 leaves out the error of allometric equations and does not require measurement error.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dummy data, except the community forest means (Baseline chapter, Table 3)</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>stocks <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">stratum =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Community forest"</span>, <span class="st">"Degraded forest"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">pool    =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Aboveground"</span>, <span class="st">"Belowground"</span>, <span class="st">"Soil"</span>), <span class="dv">2</span>),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">pre     =</span> <span class="fu">c</span>(<span class="fl">184.64</span>,  <span class="fl">37.17</span>, <span class="fl">190.67</span>, <span class="fl">106.00</span>, <span class="fl">21.00</span>, <span class="fl">171.00</span>),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">se_pre  =</span> <span class="fu">c</span>( <span class="fl">16.00</span>,   <span class="fl">4.80</span>,  <span class="fl">17.00</span>,  <span class="fl">11.50</span>,  <span class="fl">3.00</span>,  <span class="fl">16.00</span>),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">post    =</span> <span class="fu">c</span>( <span class="fl">59.88</span>,  <span class="fl">13.74</span>, <span class="fl">145.59</span>,  <span class="fl">59.88</span>, <span class="fl">13.74</span>, <span class="fl">130.58</span>),</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">se_post =</span> <span class="fu">c</span>(  <span class="fl">7.50</span>,   <span class="fl">2.70</span>,  <span class="fl">14.50</span>,   <span class="fl">7.50</span>,  <span class="fl">2.70</span>,  <span class="fl">13.50</span>))</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Baseline deforestation allocated to each stratum (ha per year), dummy data</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>ad_bsl <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Community forest"</span> <span class="ot">=</span> <span class="dv">300</span>, <span class="st">"Degraded forest"</span> <span class="ot">=</span> <span class="dv">200</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dummy data, except the community forest means (Baseline chapter, Table 3)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>stocks <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">stratum =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Community forest"</span>, <span class="st">"Degraded forest"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">pool    =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Aboveground"</span>, <span class="st">"Belowground"</span>, <span class="st">"Soil"</span>), <span class="dv">2</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">pre     =</span> <span class="fu">c</span>(<span class="fl">184.64</span>,  <span class="fl">37.17</span>, <span class="fl">190.67</span>, <span class="fl">106.00</span>, <span class="fl">21.00</span>, <span class="fl">171.00</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">se_pre  =</span> <span class="fu">c</span>( <span class="fl">16.00</span>,   <span class="fl">4.80</span>,  <span class="fl">17.00</span>,  <span class="fl">11.50</span>,  <span class="fl">3.00</span>,  <span class="fl">16.00</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">post    =</span> <span class="fu">c</span>( <span class="fl">59.88</span>,  <span class="fl">13.74</span>, <span class="fl">145.59</span>,  <span class="fl">59.88</span>, <span class="fl">13.74</span>, <span class="fl">130.58</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">se_post =</span> <span class="fu">c</span>(  <span class="fl">7.50</span>,   <span class="fl">2.70</span>,  <span class="fl">14.50</span>,   <span class="fl">7.50</span>,  <span class="fl">2.70</span>,  <span class="fl">13.50</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Baseline deforestation allocated to each stratum (ha per year), dummy data</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>ad_bsl <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Community forest"</span> <span class="ot">=</span> <span class="dv">300</span>, <span class="st">"Degraded forest"</span> <span class="ot">=</span> <span class="dv">200</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>stocks</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">stratum</th>
+<th style="text-align: left;">pool</th>
+<th style="text-align: right;">pre</th>
+<th style="text-align: right;">se_pre</th>
+<th style="text-align: right;">post</th>
+<th style="text-align: right;">se_post</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">Aboveground</td>
+<td style="text-align: right;">184.64</td>
+<td style="text-align: right;">16.0</td>
+<td style="text-align: right;">59.88</td>
+<td style="text-align: right;">7.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">Belowground</td>
+<td style="text-align: right;">37.17</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">13.74</td>
+<td style="text-align: right;">2.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Community forest</td>
+<td style="text-align: left;">Soil</td>
+<td style="text-align: right;">190.67</td>
+<td style="text-align: right;">17.0</td>
+<td style="text-align: right;">145.59</td>
+<td style="text-align: right;">14.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Aboveground</td>
+<td style="text-align: right;">106.00</td>
+<td style="text-align: right;">11.5</td>
+<td style="text-align: right;">59.88</td>
+<td style="text-align: right;">7.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Belowground</td>
+<td style="text-align: right;">21.00</td>
+<td style="text-align: right;">3.0</td>
+<td style="text-align: right;">13.74</td>
+<td style="text-align: right;">2.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Degraded forest</td>
+<td style="text-align: left;">Soil</td>
+<td style="text-align: right;">171.00</td>
+<td style="text-align: right;">16.0</td>
+<td style="text-align: right;">130.58</td>
+<td style="text-align: right;">13.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 </div>
 <p>The emission from each pool is the stock before deforestation minus the stock after it. Equation 4 combines the two half-widths as the root of their summed squares.</p>
 <p><span class="math display">\[U(\Delta C_{p,i}) = \sqrt{U(C_{p,i})^2 + U(C_{p,post,i})^2} \tag{4}\]</span></p>
 <p>where <span class="math inline">\(U\)</span> is the half-width of the 90 per cent confidence interval, <span class="math inline">\(p\)</span> is the carbon pool and <span class="math inline">\(i\)</span> is the forest stratum.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>stocks<span class="sc">$</span>dC   <span class="ot">=</span> stocks<span class="sc">$</span>pre <span class="sc">-</span> stocks<span class="sc">$</span>post</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>stocks<span class="sc">$</span>u_dC <span class="ot">=</span> <span class="fu">sqrt</span>((t_90 <span class="sc">*</span> stocks<span class="sc">$</span>se_pre)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (t_90 <span class="sc">*</span> stocks<span class="sc">$</span>se_post)<span class="sc">^</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>stocks<span class="sc">$</span>dC   <span class="ot">=</span> stocks<span class="sc">$</span>pre <span class="sc">-</span> stocks<span class="sc">$</span>post</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>stocks<span class="sc">$</span>u_dC <span class="ot">=</span> <span class="fu">sqrt</span>((t_90 <span class="sc">*</span> stocks<span class="sc">$</span>se_pre)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (t_90 <span class="sc">*</span> stocks<span class="sc">$</span>se_post)<span class="sc">^</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><em>Table 1: Carbon stocks and half-widths of the 90% confidence interval (tCO2e ha-1), dummy data</em></p>
 <div class="cell">
@@ -477,14 +550,20 @@ window.Quarto = {
 <p>where <span class="math inline">\(AD_{BSL,i}\)</span> is the baseline deforestation in stratum <span class="math inline">\(i\)</span> (ha per year). Equation 11 sets the discount when uncertainty exceeds 10 per cent. At or below 10 per cent, the discount is zero.</p>
 <p><span class="math display">\[DF_{W\Delta C} = \frac{U_\%(W\Delta C) \times t_{66.67\%}}{100 \times t_{10\%}} \tag{11}\]</span></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ad       <span class="ot">=</span> ad_bsl[stocks<span class="sc">$</span>stratum]</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>w_dC     <span class="ot">=</span> <span class="fu">tapply</span>(ad <span class="sc">*</span> stocks<span class="sc">$</span>dC, stocks<span class="sc">$</span>pool, sum) <span class="sc">/</span> <span class="fu">sum</span>(ad_bsl)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>u_w_dC   <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">tapply</span>((ad <span class="sc">*</span> stocks<span class="sc">$</span>u_dC)<span class="sc">^</span><span class="dv">2</span>, stocks<span class="sc">$</span>pool, sum)) <span class="sc">/</span> <span class="fu">sum</span>(ad_bsl)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>wdc      <span class="ot">=</span> <span class="fu">sum</span>(w_dC)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>u_wdc    <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(u_w_dC<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>u_pct_dC <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> u_wdc <span class="sc">/</span> wdc</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>df_dC    <span class="ot">=</span> <span class="fu">adjustment</span>(u_pct_dC)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ad       <span class="ot">=</span> ad_bsl[stocks<span class="sc">$</span>stratum]</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>w_dC     <span class="ot">=</span> <span class="fu">tapply</span>(ad <span class="sc">*</span> stocks<span class="sc">$</span>dC, stocks<span class="sc">$</span>pool, sum) <span class="sc">/</span> <span class="fu">sum</span>(ad_bsl)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>u_w_dC   <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">tapply</span>((ad <span class="sc">*</span> stocks<span class="sc">$</span>u_dC)<span class="sc">^</span><span class="dv">2</span>, stocks<span class="sc">$</span>pool, sum)) <span class="sc">/</span> <span class="fu">sum</span>(ad_bsl)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>wdc      <span class="ot">=</span> <span class="fu">sum</span>(w_dC)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>u_wdc    <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(u_w_dC<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>u_pct_dC <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> u_wdc <span class="sc">/</span> wdc</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>df_dC    <span class="ot">=</span> <span class="fu">adjustment</span>(u_pct_dC)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">emission =</span> wdc, <span class="at">half_width =</span> u_wdc, <span class="at">uncertainty_pct =</span> u_pct_dC, <span class="at">discount_pct =</span> <span class="dv">100</span> <span class="sc">*</span> df_dC), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       emission      half_width uncertainty_pct    discount_pct 
+         153.48           33.14           21.59            5.65 </code></pre>
+</div>
 </div>
 <p>The weighted emission was 153.48 ± 33.14 tCO2e per hectare, an uncertainty of 21.59 per cent. That exceeded 10 per cent, so every pool was discounted by 5.65 per cent. The discounted emissions apply to both baseline and project deforestation inside the project area. Emissions in the leakage belt are not discounted.</p>
 <p><em>Table 2: Discount at different levels of uncertainty</em></p>
@@ -538,16 +617,16 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="area-uncertainty">3. Area Uncertainty</h2>
 <p>Deforestation during the monitoring period is estimated from sample points interpreted on high-resolution imagery. VMD0055 requires the project area, the leakage belt and each forest stratum to be sampled as separate strata. It also advises at least three strata that differ in their likelihood of deforestation. A map accuracy table, such as the one in the Baseline chapter, does not replace this sample.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dummy data: sample points, and those that changed from forest to non-forest.</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># The dummy leakage belt holds degraded forest only.</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>samples <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">zone   =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Project area"</span>, <span class="st">"Project area"</span>, <span class="st">"Leakage belt"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">forest =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Community forest"</span>, <span class="st">"Degraded forest"</span>, <span class="st">"Degraded forest"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">risk   =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"High"</span>, <span class="st">"Medium"</span>, <span class="st">"Low"</span>), <span class="dv">3</span>),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">area   =</span> <span class="fu">c</span>(<span class="dv">3000</span>, <span class="dv">4000</span>, <span class="dv">6000</span>, <span class="dv">2000</span>, <span class="dv">3000</span>, <span class="dv">4000</span>, <span class="dv">7000</span>, <span class="dv">11000</span>, <span class="dv">20000</span>),   <span class="co"># ha</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">300</span>, <span class="dv">200</span>, <span class="dv">180</span>, <span class="dv">200</span>, <span class="dv">150</span>, <span class="dv">120</span>, <span class="dv">700</span>, <span class="dv">550</span>, <span class="dv">600</span>),</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">lost   =</span> <span class="fu">c</span>(<span class="dv">14</span>, <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">48</span>, <span class="dv">17</span>, <span class="dv">3</span>))</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>years <span class="ot">=</span> <span class="dv">3</span>   <span class="co"># length of the monitoring period</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dummy data: sample points, and those that changed from forest to non-forest.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># The dummy leakage belt holds degraded forest only.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>samples <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">zone   =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Project area"</span>, <span class="st">"Project area"</span>, <span class="st">"Leakage belt"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">forest =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Community forest"</span>, <span class="st">"Degraded forest"</span>, <span class="st">"Degraded forest"</span>), <span class="at">each =</span> <span class="dv">3</span>),</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">risk   =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"High"</span>, <span class="st">"Medium"</span>, <span class="st">"Low"</span>), <span class="dv">3</span>),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">area   =</span> <span class="fu">c</span>(<span class="dv">3000</span>, <span class="dv">4000</span>, <span class="dv">6000</span>, <span class="dv">2000</span>, <span class="dv">3000</span>, <span class="dv">4000</span>, <span class="dv">7000</span>, <span class="dv">11000</span>, <span class="dv">20000</span>),   <span class="co"># ha</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">300</span>, <span class="dv">200</span>, <span class="dv">180</span>, <span class="dv">200</span>, <span class="dv">150</span>, <span class="dv">120</span>, <span class="dv">700</span>, <span class="dv">550</span>, <span class="dv">600</span>),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">lost   =</span> <span class="fu">c</span>(<span class="dv">14</span>, <span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">48</span>, <span class="dv">17</span>, <span class="dv">3</span>))</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>years <span class="ot">=</span> <span class="dv">3</span>   <span class="co"># length of the monitoring period</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><em>Table 3: Sample points by sampling stratum, dummy data</em></p>
 <div class="cell">
@@ -653,24 +732,35 @@ window.Quarto = {
 <p><span class="math display">\[U_\%(A_{UDef}) = 100 \times t_{10\%} \times \frac{S(Prop_{UDef}) \times A_{PSF}}{A_{UDef}} \tag{46, 47}\]</span></p>
 <p>where <span class="math inline">\(ws_{ss}\)</span> is the share of the sampling frame in sampling stratum <span class="math inline">\(ss\)</span>, <span class="math inline">\(Count\)</span> is the number of sample points and <span class="math inline">\(A_{PSF}\)</span> is the area of the sampling frame (ha).</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>a_psf  <span class="ot">=</span> <span class="fu">sum</span>(samples<span class="sc">$</span>area)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ws     <span class="ot">=</span> samples<span class="sc">$</span>area <span class="sc">/</span> a_psf</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>prop   <span class="ot">=</span> samples<span class="sc">$</span>lost <span class="sc">/</span> samples<span class="sc">$</span>points</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>a_lost <span class="ot">=</span> a_psf <span class="sc">*</span> ws <span class="sc">*</span> prop              <span class="co"># deforested area in each stratum (ha)</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>in_pa  <span class="ot">=</span> samples<span class="sc">$</span>zone <span class="sc">==</span> <span class="st">"Project area"</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>a_pa   <span class="ot">=</span> <span class="fu">tapply</span>(a_lost[in_pa], samples<span class="sc">$</span>forest[in_pa], sum)</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>a_lb   <span class="ot">=</span> <span class="fu">sum</span>(a_lost[<span class="sc">!</span>in_pa])</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>s_prop <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(ws<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> prop <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> prop) <span class="sc">/</span> (samples<span class="sc">$</span>points <span class="sc">-</span> <span class="dv">1</span>)))</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>u_pct_area <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> t_90 <span class="sc">*</span> s_prop <span class="sc">*</span> a_psf <span class="sc">/</span> (<span class="fu">sum</span>(a_pa) <span class="sc">+</span> a_lb)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>a_psf  <span class="ot">=</span> <span class="fu">sum</span>(samples<span class="sc">$</span>area)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ws     <span class="ot">=</span> samples<span class="sc">$</span>area <span class="sc">/</span> a_psf</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>prop   <span class="ot">=</span> samples<span class="sc">$</span>lost <span class="sc">/</span> samples<span class="sc">$</span>points</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>a_lost <span class="ot">=</span> a_psf <span class="sc">*</span> ws <span class="sc">*</span> prop              <span class="co"># deforested area in each stratum (ha)</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>in_pa  <span class="ot">=</span> samples<span class="sc">$</span>zone <span class="sc">==</span> <span class="st">"Project area"</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>a_pa   <span class="ot">=</span> <span class="fu">tapply</span>(a_lost[in_pa], samples<span class="sc">$</span>forest[in_pa], sum)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>a_lb   <span class="ot">=</span> <span class="fu">sum</span>(a_lost[<span class="sc">!</span>in_pa])</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>s_prop <span class="ot">=</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(ws<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> prop <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> prop) <span class="sc">/</span> (samples<span class="sc">$</span>points <span class="sc">-</span> <span class="dv">1</span>)))</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>u_pct_area <span class="ot">=</span> <span class="dv">100</span> <span class="sc">*</span> t_90 <span class="sc">*</span> s_prop <span class="sc">*</span> a_psf <span class="sc">/</span> (<span class="fu">sum</span>(a_pa) <span class="sc">+</span> a_lb)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(a_pa, <span class="st">"Leakage belt"</span> <span class="ot">=</span> a_lb, <span class="at">uncertainty_pct =</span> u_pct_area), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Community forest  Degraded forest     Leakage belt  uncertainty_pct 
+          220.00           160.00           920.00            17.65 </code></pre>
+</div>
 </div>
 <p>Equation 48 uses the same formula as the stock discount, with one difference. The measured area is scaled up, because more project deforestation means fewer credits. Equations 49 and 51 apply the factor and divide by the years monitored.</p>
 <p><span class="math display">\[AD_{MP,i} = \frac{A_{PA,UDef,i} \times (1 + IF_{UDef})}{MPL} \tag{49, 51}\]</span></p>
 <p>where <span class="math inline">\(IF_{UDef}\)</span> is the inflation factor and <span class="math inline">\(MPL\)</span> is the length of the monitoring period (years).</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>if_area <span class="ot">=</span> <span class="fu">adjustment</span>(u_pct_area)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>ad_mp   <span class="ot">=</span> a_pa <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> if_area) <span class="sc">/</span> years</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>if_area <span class="ot">=</span> <span class="fu">adjustment</span>(u_pct_area)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ad_mp   <span class="ot">=</span> a_pa <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> if_area) <span class="sc">/</span> years</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(ad_mp, <span class="at">inflation_pct =</span> <span class="dv">100</span> <span class="sc">*</span> if_area), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Community forest  Degraded forest    inflation_pct 
+           76.72            55.80             4.62 </code></pre>
+</div>
 </div>
 <p>The sample gave 380 ha of deforestation in the project area over three years. Uncertainty for the whole sampling frame was 17.65 per cent, so the area was raised by 4.62 per cent. The result was 132.5 ha per year, against 500 ha per year in the baseline.</p>
 <p>The baseline rate carries its own deduction, made when the jurisdictional data are prepared. Uncertainty between 10 and 20 per cent scales the historical area down, and data above 20 per cent are not admissible.</p>
@@ -679,17 +769,17 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="risk-rating">4. Risk Rating</h2>
 <p>The buffer percentage comes from the AFOLU Non-Permanence Risk Tool, which projects complete online in the Verra Project Hub. Version 5.0 of its procedure sets the rules <span class="citation" data-cites="verra2025risk">(<a href="#ref-verra2025risk" role="doc-biblioref">Verra 2025</a>)</span>. The tool scores internal, external and natural risks, adds the three scores and rounds the total up to a whole number. A total below 12 is raised to 12. A project fails if its total exceeds 60, or if a category exceeds its own limit.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">category =</span> <span class="fu">c</span>(<span class="st">"Internal"</span>, <span class="st">"External"</span>, <span class="st">"Natural"</span>),</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">rating   =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">2</span>, <span class="fl">3.75</span>),   <span class="co"># dummy data</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">limit    =</span> <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">20</span>, <span class="dv">35</span>))</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>buffer_rating <span class="ot">=</span> <span class="cf">function</span>(rating, limit) {</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  total <span class="ot">=</span> <span class="fu">ceiling</span>(<span class="fu">sum</span>(rating))</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">any</span>(rating <span class="sc">&gt;</span> limit) <span class="sc">||</span> total <span class="sc">&gt;</span> <span class="dv">60</span>) <span class="fu">stop</span>(<span class="st">"Project fails the risk analysis"</span>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(total, <span class="dv">12</span>)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>buffer_pct <span class="ot">=</span> <span class="fu">buffer_rating</span>(risk<span class="sc">$</span>rating, risk<span class="sc">$</span>limit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>risk <span class="ot">=</span> <span class="fu">data.frame</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">category =</span> <span class="fu">c</span>(<span class="st">"Internal"</span>, <span class="st">"External"</span>, <span class="st">"Natural"</span>),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">rating   =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">2</span>, <span class="fl">3.75</span>),   <span class="co"># dummy data</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">limit    =</span> <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">20</span>, <span class="dv">35</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>buffer_rating <span class="ot">=</span> <span class="cf">function</span>(rating, limit) {</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  total <span class="ot">=</span> <span class="fu">ceiling</span>(<span class="fu">sum</span>(rating))</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">any</span>(rating <span class="sc">&gt;</span> limit) <span class="sc">||</span> total <span class="sc">&gt;</span> <span class="dv">60</span>) <span class="fu">stop</span>(<span class="st">"Project fails the risk analysis"</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>(total, <span class="dv">12</span>)</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>buffer_pct <span class="ot">=</span> <span class="fu">buffer_rating</span>(risk<span class="sc">$</span>rating, risk<span class="sc">$</span>limit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><em>Table 4: Non-permanence risk ratings, dummy data</em></p>
 <div class="cell">
@@ -736,22 +826,22 @@ window.Quarto = {
 <p>where <span class="math inline">\(\Delta C_{BSL,t}\)</span> and <span class="math inline">\(\Delta C_{MP,t}\)</span> are the baseline and project emissions in year <span class="math inline">\(t\)</span>, and <span class="math inline">\(GHG\)</span> is the part that comes from other greenhouse gas sources (tCO2e). Version 1.2 calculates each year separately, where version 1.1 used running totals.</p>
 <p>Equations 18 and 53 set the timing of those emissions. Aboveground carbon is emitted in the year of clearing. Belowground carbon is emitted over 10 years and soil carbon over 20 years. The example left out tree harvesting, wood products, dead wood, litter, fire and fertiliser emissions, so both <span class="math inline">\(GHG\)</span> terms are zero.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Equations 12 to 14: discounted emission per hectare, by pool and stratum</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>dCc <span class="ot">=</span> <span class="fu">tapply</span>(stocks<span class="sc">$</span>dC <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> df_dC), <span class="fu">list</span>(stocks<span class="sc">$</span>stratum, stocks<span class="sc">$</span>pool), sum)</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Equations 18 and 53: annual emissions under constant yearly deforestation.</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Valid for the first 10 years, before the belowground emissions run out.</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>annual <span class="ot">=</span> <span class="cf">function</span>(ad, t) {</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(t <span class="sc">&lt;=</span> <span class="dv">10</span>)</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(ad <span class="sc">*</span> (dCc[<span class="fu">names</span>(ad), <span class="st">"Aboveground"</span>] <span class="sc">+</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>            t <span class="sc">*</span> dCc[<span class="fu">names</span>(ad), <span class="st">"Belowground"</span>] <span class="sc">/</span> <span class="dv">10</span> <span class="sc">+</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>            t <span class="sc">*</span> dCc[<span class="fu">names</span>(ad), <span class="st">"Soil"</span>] <span class="sc">/</span> <span class="dv">20</span>))</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>year <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span>years</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>bsl  <span class="ot">=</span> <span class="fu">sapply</span>(year, <span class="cf">function</span>(t) <span class="fu">annual</span>(ad_bsl, t))</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>mp   <span class="ot">=</span> <span class="fu">sapply</span>(year, <span class="cf">function</span>(t) <span class="fu">annual</span>(ad_mp, t))</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>buffer <span class="ot">=</span> (bsl <span class="sc">-</span> mp) <span class="sc">*</span> buffer_pct <span class="sc">/</span> <span class="dv">100</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Equations 12 to 14: discounted emission per hectare, by pool and stratum</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>dCc <span class="ot">=</span> <span class="fu">tapply</span>(stocks<span class="sc">$</span>dC <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> df_dC), <span class="fu">list</span>(stocks<span class="sc">$</span>stratum, stocks<span class="sc">$</span>pool), sum)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Equations 18 and 53: annual emissions under constant yearly deforestation.</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Valid for the first 10 years, before the belowground emissions run out.</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>annual <span class="ot">=</span> <span class="cf">function</span>(ad, t) {</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(t <span class="sc">&lt;=</span> <span class="dv">10</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(ad <span class="sc">*</span> (dCc[<span class="fu">names</span>(ad), <span class="st">"Aboveground"</span>] <span class="sc">+</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>            t <span class="sc">*</span> dCc[<span class="fu">names</span>(ad), <span class="st">"Belowground"</span>] <span class="sc">/</span> <span class="dv">10</span> <span class="sc">+</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>            t <span class="sc">*</span> dCc[<span class="fu">names</span>(ad), <span class="st">"Soil"</span>] <span class="sc">/</span> <span class="dv">20</span>))</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>year <span class="ot">=</span> <span class="dv">1</span><span class="sc">:</span>years</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>bsl  <span class="ot">=</span> <span class="fu">sapply</span>(year, <span class="cf">function</span>(t) <span class="fu">annual</span>(ad_bsl, t))</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>mp   <span class="ot">=</span> <span class="fu">sapply</span>(year, <span class="cf">function</span>(t) <span class="fu">annual</span>(ad_mp, t))</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>buffer <span class="ot">=</span> (bsl <span class="sc">-</span> mp) <span class="sc">*</span> buffer_pct <span class="sc">/</span> <span class="dv">100</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><em>Table 5: Yearly emissions and buffer contribution (tCO2e), dummy data</em></p>
 <div class="cell">
@@ -801,10 +891,10 @@ window.Quarto = {
 <p><span class="math display">\[VCU_t = NER_t - Buffer_{Total,t} \tag{88}\]</span></p>
 <p>where <span class="math inline">\(NER_t\)</span> is the net emission reduction and <span class="math inline">\(\Delta C_{LK,t}\)</span> is the leakage in year <span class="math inline">\(t\)</span> (tCO2e). Verified Carbon Units, <span class="math inline">\(VCU_t\)</span>, are the credits issued for the year.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>leakage <span class="ot">=</span> <span class="fu">rep</span>(<span class="dv">5000</span>, years)   <span class="co"># dummy data (tCO2e per year)</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ner     <span class="ot">=</span> bsl <span class="sc">-</span> mp <span class="sc">-</span> leakage</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ner     <span class="ot">=</span> <span class="fu">ifelse</span>(bsl <span class="sc">-</span> mp <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> ner <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="dv">0</span>, ner)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>vcu     <span class="ot">=</span> <span class="fu">floor</span>(ner <span class="sc">-</span> buffer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>leakage <span class="ot">=</span> <span class="fu">rep</span>(<span class="dv">5000</span>, years)   <span class="co"># dummy data (tCO2e per year)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>ner     <span class="ot">=</span> bsl <span class="sc">-</span> mp <span class="sc">-</span> leakage</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>ner     <span class="ot">=</span> <span class="fu">ifelse</span>(bsl <span class="sc">-</span> mp <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;</span> ner <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="dv">0</span>, ner)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>vcu     <span class="ot">=</span> <span class="fu">floor</span>(ner <span class="sc">-</span> buffer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><em>Table 6: Credits issued in each year (tCO2e), dummy data</em></p>
 <div class="cell">
@@ -857,7 +947,7 @@ window.Quarto = {
 <section id="runtime-info" class="level4">
 <h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>─ Session info ───────────────────────────────────────────────────────────────
  setting  value
