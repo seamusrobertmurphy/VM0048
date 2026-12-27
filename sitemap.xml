@@ -1,71 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/uncertainty.html</loc>
-    <lastmod>2026-12-26T23:31:19.560Z</lastmod>
+    <loc>https://seamusrobertmurphy.github.io/VM0048/teaching/index.html</loc>
+    <lastmod>2026-12-26T15:57:38.510Z</lastmod>
+  </url>
+  <url>
+    <loc>https://seamusrobertmurphy.github.io/VM0048/index.html</loc>
+    <lastmod>2026-12-27T01:09:39.930Z</lastmod>
   </url>
   <url>
     <loc>https://seamusrobertmurphy.github.io/VM0048/leakage.html</loc>
-    <lastmod>2026-12-27T00:24:28.210Z</lastmod>
+    <lastmod>2026-12-27T01:13:43.990Z</lastmod>
+  </url>
+  <url>
+    <loc>https://seamusrobertmurphy.github.io/VM0048/uncertainty.html</loc>
+    <lastmod>2026-12-27T01:14:35.690Z</lastmod>
   </url>
   <url>
     <loc>https://seamusrobertmurphy.github.io/VM0048/deforisk.html</loc>
-    <lastmod>2026-12-26T23:48:00.830Z</lastmod>
+    <lastmod>2026-12-27T01:13:43.990Z</lastmod>
   </url>
   <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/inputs/watershed_site.html</loc>
-    <lastmod>2026-12-26T15:57:33.520Z</lastmod>
+    <loc>https://seamusrobertmurphy.github.io/VM0048/boundaries.html</loc>
+    <lastmod>2026-12-27T01:13:44.000Z</lastmod>
   </url>
   <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/inputs/rivers_country.html</loc>
-    <lastmod>2026-12-26T15:57:33.460Z</lastmod>
+    <loc>https://seamusrobertmurphy.github.io/VM0048/baseline.html</loc>
+    <lastmod>2026-12-27T01:13:43.980Z</lastmod>
   </url>
   <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/inputs/lakes_country.html</loc>
-    <lastmod>2026-12-26T15:57:33.390Z</lastmod>
+    <loc>https://seamusrobertmurphy.github.io/VM0048/stocks.html</loc>
+    <lastmod>2026-12-27T01:13:43.990Z</lastmod>
   </url>
   <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/inputs/chilwa_watershed_4326.html</loc>
-    <lastmod>2026-12-26T15:57:33.360Z</lastmod>
+    <loc>https://seamusrobertmurphy.github.io/VM0048/emissions.html</loc>
+    <lastmod>2026-12-27T01:13:44.000Z</lastmod>
   </url>
   <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/LULC/inputs/training_samples/samples_winrock2.html</loc>
-    <lastmod>2026-12-26T15:57:31.710Z</lastmod>
+    <loc>https://seamusrobertmurphy.github.io/VM0048/credits.html</loc>
+    <lastmod>2026-12-27T01:13:43.990Z</lastmod>
   </url>
   <url>
     <loc>https://seamusrobertmurphy.github.io/VM0048/about.html</loc>
     <lastmod>2026-12-26T15:57:31.200Z</lastmod>
-  </url>
-  <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/LULC/inputs/training_samples/samples_winrock.html</loc>
-    <lastmod>2026-12-26T15:57:31.700Z</lastmod>
-  </url>
-  <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/LULC/inputs/training_samples/samples_winrock3.html</loc>
-    <lastmod>2026-12-26T15:57:31.710Z</lastmod>
-  </url>
-  <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/inputs/chilwa_watershed_extent.html</loc>
-    <lastmod>2026-12-26T15:57:33.370Z</lastmod>
-  </url>
-  <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/inputs/lakes_site.html</loc>
-    <lastmod>2026-12-26T15:57:33.400Z</lastmod>
-  </url>
-  <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/assets/inputs/rivers_site.html</loc>
-    <lastmod>2026-12-26T15:57:33.510Z</lastmod>
-  </url>
-  <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/baseline.html</loc>
-    <lastmod>2026-12-26T23:48:00.820Z</lastmod>
-  </url>
-  <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/index.html</loc>
-    <lastmod>2026-12-26T15:57:38.440Z</lastmod>
-  </url>
-  <url>
-    <loc>https://seamusrobertmurphy.github.io/VM0048/teaching/index.html</loc>
-    <lastmod>2026-12-26T15:57:38.510Z</lastmod>
   </url>
 </urlset>
