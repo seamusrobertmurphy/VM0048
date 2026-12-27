@@ -280,8 +280,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#tally-leakage-area-features" id="toc-tally-leakage-area-features" class="nav-link" data-scroll-target="#tally-leakage-area-features">Tally Leakage Area Features</a>
   <ul>
-  <li><a href="#intersections" id="toc-intersections" class="nav-link" data-scroll-target="#intersections">Intersections</a></li>
+  <li><a href="#earth-engine-layers" id="toc-earth-engine-layers" class="nav-link" data-scroll-target="#earth-engine-layers">Earth Engine Layers</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#project-code" id="toc-project-code" class="nav-link" data-scroll-target="#project-code">Project Code</a></li>
   </ul></li>
   </ul></li>
   </ul>
@@ -753,44 +754,206 @@ div.column {
 </section>
 <section id="tally-leakage-area-features" class="level3">
 <h3 class="anchored" data-anchor-id="tally-leakage-area-features">Tally Leakage Area Features</h3>
-<section id="intersections" class="level4">
-<h4 class="anchored" data-anchor-id="intersections">Intersections</h4>
-<p>To inform the project’s monitoring strategy and stakeholder engagement plans, we intersected the leakage area polygon with three spatial datasets: road networks, waterway networks, and village locations. Linear features were quantified by their total lengths in kilometers, while point features were counted based on their occurrence within the leakage belt.</p>
-<p>The resulting spatial visualizations enable the project team to clearly assess the distribution and density of these deforestation drivers, identifying areas at greatest risk due to human activities and physical accessibility.</p>
+<p>The results below apply the same steps to public layers from Google Earth Engine for the Gola forest in Liberia. The boundary of Gola Forest National Park stands in for the project area, so these figures are a demonstration and not the project’s own results.</p>
+<section id="earth-engine-layers" class="level4">
+<h4 class="anchored" data-anchor-id="earth-engine-layers">Earth Engine Layers</h4>
+<p>The belt was drawn 10 km around the park and cut at the national border. Forest was land with at least 30 per cent canopy cover in 2000 that had not been cleared by the end of 2025. Each hectare of forest was then tested in order for distance to roads, slope, wetland and protected status. The code runs only when its results file is missing.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv, os</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ee, requests</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ee.Initialize(project<span class="op">=</span><span class="st">"murphys-deforisk"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>os.makedirs(<span class="st">"data/leakage"</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="co"># World Database on Protected Areas</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>wdpa <span class="op">=</span> ee.FeatureCollection(<span class="st">"WCMC/WDPA/current/polygons"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># LSIB 2017 country boundaries</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/USDOS_LSIB_SIMPLE_2017</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>liberia <span class="op">=</span> (ee.FeatureCollection(<span class="st">"USDOS/LSIB_SIMPLE/2017"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>           .<span class="bu">filter</span>(ee.Filter.eq(<span class="st">"country_na"</span>, <span class="st">"Liberia"</span>)).geometry())</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Hansen Global Forest Change v1.13, 2000 to 2025</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2025_v1_13</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>gfc <span class="op">=</span> ee.Image(<span class="st">"UMD/hansen/global_forest_change_2025_v1_13"</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co"># GRIP4 global roads, Africa</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="co"># https://gee-community-catalog.org/projects/grip/</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>grip <span class="op">=</span> ee.FeatureCollection(<span class="st">"projects/sat-io/open-datasets/GRIP4/Africa"</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="co"># HydroSHEDS void-filled elevation, 3 arc-seconds</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/WWF_HydroSHEDS_03VFDEM</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>dem <span class="op">=</span> ee.Image(<span class="st">"WWF/HydroSHEDS/03VFDEM"</span>)</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Global Lakes and Wetlands Database v2, main class where wetland covers half the cell</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="co"># https://gee-community-catalog.org/projects/glwd/</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>glwd <span class="op">=</span> ee.Image(<span class="st">"projects/sat-io/open-datasets/GLWD/GLWD_V2_DELTA_MAIN_CLASS_50PCT"</span>)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Free Flowing Rivers, HydroSHEDS</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/WWF_HydroSHEDS_v1_FreeFlowingRivers</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>rivers <span class="op">=</span> ee.FeatureCollection(<span class="st">"WWF/HydroSHEDS/v1/FreeFlowingRivers"</span>)</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Project area and 10 km belt inside Liberia</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>park <span class="op">=</span> wdpa.<span class="bu">filter</span>(ee.Filter.eq(<span class="st">"NAME"</span>, <span class="st">"Gola Forest National Park"</span>)).geometry()</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>belt <span class="op">=</span> park.<span class="bu">buffer</span>(<span class="dv">10000</span>, <span class="dv">50</span>).difference(park, <span class="dv">50</span>).intersection(liberia, <span class="dv">50</span>)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Forest at the end of 2025: at least 30 per cent canopy in 2000 and not cleared since</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>forest <span class="op">=</span> gfc.select(<span class="st">"treecover2000"</span>).gte(<span class="dv">30</span>).And(gfc.select(<span class="st">"loss"</span>).unmask(<span class="dv">0</span>).eq(<span class="dv">0</span>))</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a><span class="co"># The four tests, each true where land fails</span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>roads   <span class="op">=</span> grip.filterBounds(belt.<span class="bu">buffer</span>(<span class="dv">10000</span>, <span class="dv">50</span>))</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>near    <span class="op">=</span> roads.distance(<span class="dv">11000</span>).lte(<span class="dv">10000</span>).unmask(<span class="dv">0</span>)</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>steep   <span class="op">=</span> ee.Terrain.slope(dem).multiply(<span class="fl">3.141592653589793</span> <span class="op">/</span> <span class="dv">180</span>).tan().multiply(<span class="dv">100</span>).gt(<span class="dv">10</span>)</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>wetland <span class="op">=</span> glwd.gt(<span class="dv">0</span>).unmask(<span class="dv">0</span>)</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>others  <span class="op">=</span> (wdpa.filterBounds(belt).<span class="bu">filter</span>(ee.Filter.eq(<span class="st">"STATUS"</span>, <span class="st">"Designated"</span>))</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>           .<span class="bu">filter</span>(ee.Filter.neq(<span class="st">"NAME"</span>, <span class="st">"Gola Forest National Park"</span>)))</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>protect <span class="op">=</span> ee.Image(<span class="dv">0</span>).byte().paint(others, <span class="dv">1</span>)</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 stays; 2 far from roads; 3 steep; 4 wetland; 5 protected; 6 not forest</span></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>status <span class="op">=</span> (ee.Image(<span class="dv">1</span>).where(protect, <span class="dv">5</span>).where(wetland, <span class="dv">4</span>).where(steep, <span class="dv">3</span>)</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>          .where(near.Not(), <span class="dv">2</span>).where(forest.Not(), <span class="dv">6</span>).clip(belt).rename(<span class="st">"status"</span>).toByte())</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>area <span class="op">=</span> (ee.Image.pixelArea().divide(<span class="fl">1e4</span>).addBands(status)</span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>        .reduceRegion(ee.Reducer.<span class="bu">sum</span>().group(<span class="dv">1</span>, <span class="st">"status"</span>), belt, <span class="dv">30</span>, <span class="st">"EPSG:32629"</span>, maxPixels<span class="op">=</span><span class="fl">1e10</span>))</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> km(fc):</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>    cut <span class="op">=</span> fc.filterBounds(belt).<span class="bu">map</span>(<span class="kw">lambda</span> f: f.<span class="bu">set</span>(<span class="st">"m"</span>, f.geometry().intersection(belt, <span class="dv">10</span>).length(<span class="dv">10</span>)))</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cut.aggregate_sum(<span class="st">"m"</span>).divide(<span class="dv">1000</span>)</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> ee.Dictionary({<span class="st">"area"</span>: area.get(<span class="st">"groups"</span>), <span class="st">"roads_km"</span>: km(grip), <span class="st">"rivers_km"</span>: km(rivers),</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"park_ha"</span>: park.area(<span class="dv">10</span>).divide(<span class="fl">1e4</span>)}).getInfo()</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>rows <span class="op">=</span> [(<span class="st">"status_</span><span class="sc">%d</span><span class="st">"</span> <span class="op">%</span> g[<span class="st">"status"</span>], g[<span class="st">"sum"</span>]) <span class="cf">for</span> g <span class="kw">in</span> out[<span class="st">"area"</span>]]</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>rows <span class="op">+=</span> [(k, out[k]) <span class="cf">for</span> k <span class="kw">in</span> (<span class="st">"roads_km"</span>, <span class="st">"rivers_km"</span>, <span class="st">"park_ha"</span>)]</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"assets/outputs/leakage-gola.csv"</span>, <span class="st">"w"</span>, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> f:</span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>    csv.writer(f).writerows([(<span class="st">"item"</span>, <span class="st">"value"</span>)] <span class="op">+</span> rows)</span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Layers for the map</span></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>url <span class="op">=</span> status.getDownloadURL({<span class="st">"region"</span>: belt.bounds(), <span class="st">"scale"</span>: <span class="dv">100</span>, <span class="st">"crs"</span>: <span class="st">"EPSG:32629"</span>, <span class="st">"format"</span>: <span class="st">"GEO_TIFF"</span>})</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a><span class="bu">open</span>(<span class="st">"data/leakage/status.tif"</span>, <span class="st">"wb"</span>).write(requests.get(url, timeout<span class="op">=</span><span class="dv">120</span>).content)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>22510</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, fc <span class="kw">in</span> ((<span class="st">"park"</span>, ee.FeatureCollection([ee.Feature(park)])), (<span class="st">"belt"</span>, ee.FeatureCollection([ee.Feature(belt)])),</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                 (<span class="st">"roads"</span>, roads.select([<span class="st">"GP_RTP"</span>]))):</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> requests.get(fc.getDownloadURL(<span class="st">"geojson"</span>), timeout<span class="op">=</span><span class="dv">120</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">open</span>(<span class="st">"data/leakage/</span><span class="sc">%s</span><span class="st">.geojson"</span> <span class="op">%</span> name, <span class="st">"wb"</span>).write(r.content)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>21949
+40633
+116563</code></pre>
+</div>
+</div>
 </section>
 <section id="results" class="level4">
 <h4 class="anchored" data-anchor-id="results">Results</h4>
-<p>Quantifying infrastructure and settlement density within the leakage zone directly informs targeted leakage mitigation strategies. Understanding the spatial distribution of communities and infrastructure helps project proponents tailor interventions such as community outreach, agricultural intensification programs, and alternative livelihood development specifically aimed at reducing deforestation pressures.</p>
-<p>Our analysis revealed substantial infrastructure and population within the leakage belt:</p>
-<ul>
-<li><p><strong>Waterways</strong>: 1,235.5 km</p></li>
-<li><p><strong>Road Network</strong>: 2,135.5 km</p></li>
-<li><p><strong>Total Leakage Area within 10 km of Project Boundary</strong>: 118,109 ha</p></li>
-</ul>
-<p>These findings highlight critical areas for potential leakage activity, guiding strategic interventions and resource allocation to effectively address deforestation risk.</p>
+<p><em>Table 1: Hectares left in the Gola leakage belt after each step</em></p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>waterways_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(waterways, sf<span class="sc">::</span><span class="fu">st_as_sf</span>(leakage_belt_crop))</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>waterways_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(waterways, leakage_belt)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>waterways_length_whole <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(waterways_count_whole))</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>waterways_length_valid <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(waterways_count_valid))</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>road_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(roads_ext, sf<span class="sc">::</span><span class="fu">st_as_sf</span>(leakage_belt_crop))</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>road_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(roads_ext, leakage_belt)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>road_length_whole <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(road_count_whole)) <span class="sc">+</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(road_count_whole))</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>road_length_valid <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(road_count_valid)) <span class="sc">+</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(road_count_valid))</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>community_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(pop, sf<span class="sc">::</span><span class="fu">st_as_sf</span>(leakage_belt_crop))</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>community_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(pop, leakage_belt)</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>waterways_length_whole</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>waterways_length_valid</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>road_length_whole</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>road_length_valid</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>community_count_whole</span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>community_count_valid</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 66%">
+<col style="width: 18%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: right;">Removed (ha)</th>
+<th style="text-align: right;">Left (ha)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Land within 10 km of the park, inside Liberia</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">131,420</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Not forest at the end of 2025</td>
+<td style="text-align: right;">12,789</td>
+<td style="text-align: right;">118,631</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">More than 10 km from a road</td>
+<td style="text-align: right;">43,513</td>
+<td style="text-align: right;">75,118</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Slope above 10 per cent</td>
+<td style="text-align: right;">29,965</td>
+<td style="text-align: right;">45,153</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wetland</td>
+<td style="text-align: right;">419</td>
+<td style="text-align: right;">44,734</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Protected area</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">44,732</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The final belt covered 44,732 ha, or 38 per cent of the 118,631 ha of forest around the park. Distance to roads removed the most forest, 43,513 ha, and slope removed 29,965 ha. The full 10 km belt held 116 km of mapped roads and 517 km of rivers.</p>
+<p>The park covers 98,372 ha, which is less than the forest around it. In that case, VMD0055 requires a narrower belt, with forest equal to the project area and a width of at least 2 km. This demonstration kept the full 10 km.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"data/leakage/status.tif"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">ifel</span>(status <span class="sc">==</span> <span class="dv">0</span>, <span class="cn">NA</span>, status)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(status) <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">status =</span> <span class="fu">c</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Leakage belt"</span>, <span class="st">"Over 10 km from a road"</span>, <span class="st">"Slope above 10%"</span>, <span class="st">"Wetland"</span>, <span class="st">"Protected area"</span>, <span class="st">"Not forest"</span>))</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>read_utm <span class="ot">=</span> <span class="cf">function</span>(x) sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">paste0</span>(<span class="st">"data/leakage/"</span>, x, <span class="st">".geojson"</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="dv">32629</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>park <span class="ot">=</span> <span class="fu">read_utm</span>(<span class="st">"park"</span>); belt <span class="ot">=</span> <span class="fu">read_utm</span>(<span class="st">"belt"</span>); roads <span class="ot">=</span> <span class="fu">read_utm</span>(<span class="st">"roads"</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>box  <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_bbox</span>(belt)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>gola_map <span class="ot">=</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  tidyterra<span class="sc">::</span><span class="fu">geom_spatraster</span>(<span class="at">data =</span> status, <span class="at">maxcell =</span> <span class="fl">5e6</span>) <span class="sc">+</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_sf</span>(<span class="at">data =</span> park, <span class="at">fill =</span> <span class="st">"grey92"</span>, <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_sf</span>(<span class="at">data =</span> roads, <span class="at">colour =</span> <span class="st">"#B2182B"</span>, <span class="at">linewidth =</span> <span class="fl">0.45</span>) <span class="sc">+</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_sf_text</span>(<span class="at">data =</span> park, <span class="at">label =</span> <span class="st">"Gola Forest</span><span class="sc">\n</span><span class="st">National Park"</span>, <span class="at">size =</span> <span class="fl">3.4</span>) <span class="sc">+</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Leakage belt"</span> <span class="ot">=</span> <span class="st">"#1B7837"</span>, <span class="st">"Over 10 km from a road"</span> <span class="ot">=</span> <span class="st">"#FDB863"</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Slope above 10%"</span> <span class="ot">=</span> <span class="st">"#8073AC"</span>, <span class="st">"Wetland"</span> <span class="ot">=</span> <span class="st">"#4393C3"</span>,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Protected area"</span> <span class="ot">=</span> <span class="st">"#40004B"</span>, <span class="st">"Not forest"</span> <span class="ot">=</span> <span class="st">"#D9D9D9"</span>),</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">na.value =</span> <span class="st">"transparent"</span>, <span class="at">na.translate =</span> <span class="cn">FALSE</span>, <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">32629</span>, <span class="at">datum =</span> sf<span class="sc">::</span><span class="fu">st_crs</span>(<span class="dv">32629</span>),</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>                    <span class="at">xlim =</span> box[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)], <span class="at">ylim =</span> box[<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)]) <span class="sc">+</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> <span class="cf">function</span>(x) x <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="cf">function</span>(x) x <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Easting (km, UTM zone 29N)"</span>, <span class="at">y =</span> <span class="st">"Northing (km)"</span>) <span class="sc">+</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggsave</span>(<span class="st">"assets/outputs/leakage-gola-map.png"</span>, gola_map,</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">6.5</span>, <span class="at">dpi =</span> <span class="dv">200</span>, <span class="at">bg =</span> <span class="st">"white"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/outputs/leakage-gola-map.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 1: Leakage belt around Gola Forest National Park, Liberia, after each exclusion. Red lines are mapped roads.</figcaption>
+</figure>
+</div>
+</section>
+<section id="project-code" class="level4">
+<h4 class="anchored" data-anchor-id="project-code">Project Code</h4>
+<p>The code below is the original tally for the project’s own files, which are not stored with this guide.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>waterways_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(waterways, sf<span class="sc">::</span><span class="fu">st_as_sf</span>(leakage_belt_crop))</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>waterways_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(waterways, leakage_belt)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>waterways_length_whole <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(waterways_count_whole))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>waterways_length_valid <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(waterways_count_valid))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>road_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(roads_ext, sf<span class="sc">::</span><span class="fu">st_as_sf</span>(leakage_belt_crop))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>road_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(roads_ext, leakage_belt)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>road_length_whole <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(road_count_whole))</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>road_length_valid <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(road_count_valid))</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>community_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(pop, sf<span class="sc">::</span><span class="fu">st_as_sf</span>(leakage_belt_crop))</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>community_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(pop, leakage_belt)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>waterways_length_whole</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>waterways_length_valid</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>road_length_whole</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>road_length_valid</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>community_count_whole</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>community_count_valid</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r numCode numberLines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r numCode numberLines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>─ Session info ───────────────────────────────────────────────────────────────
  setting  value
@@ -865,6 +1028,7 @@ div.column {
  lwgeom              0.2-15    2026-01-12 [1] CRAN (R 4.4.3)
  magrittr            2.0.4     2025-09-12 [1] CRAN (R 4.4.1)
  maptiles          * 0.11.0    2025-12-12 [1] CRAN (R 4.4.3)
+ Matrix              1.7-5     2026-03-21 [1] CRAN (R 4.4.3)
  memoise             2.0.1     2021-11-26 [1] CRAN (R 4.4.0)
  microbenchmark      1.5.0     2024-09-04 [1] CRAN (R 4.4.1)
  officer             0.7.3     2026-01-16 [1] CRAN (R 4.4.3)
@@ -889,6 +1053,7 @@ div.column {
  Rcpp              * 1.1.1     2026-01-10 [1] CRAN (R 4.4.3)
  RcppThread        * 2.3.0     2026-01-16 [1] CRAN (R 4.4.3)
  reproj            * 0.7.0     2024-06-11 [1] CRAN (R 4.4.0)
+ reticulate          1.45.0    2026-02-13 [1] CRAN (R 4.4.3)
  rlang               1.1.7     2026-01-09 [1] CRAN (R 4.4.3)
  rmapshaper        * 0.6.0     2025-12-04 [1] CRAN (R 4.4.3)
  rmarkdown         * 2.30      2025-09-28 [1] CRAN (R 4.4.1)
@@ -929,10 +1094,20 @@ div.column {
  [2] /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library
  * ── Packages attached to the search path.
 
+─ Python configuration ───────────────────────────────────────────────────────
+ python:         /opt/local/bin/python3
+ libpython:      /opt/local/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/config-3.12-darwin/libpython3.12.dylib
+ pythonhome:     /opt/local/Library/Frameworks/Python.framework/Versions/3.12:/opt/local/Library/Frameworks/Python.framework/Versions/3.12
+ version:        3.12.16 (main, Oct 28 2026, 12:31:02) [Clang 17.0.0 (clang-1700.0.13.5)]
+ numpy:          /opt/local/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/numpy
+ numpy_version:  2.5.5
+ 
+ NOTE: Python version was forced by RETICULATE_PYTHON
+
 ──────────────────────────────────────────────────────────────────────────────</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r numCode numberLines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a><span class="co">#Sys.getenv()</span></span>
-<span id="cb13-2"><a href="#cb13-2"></a><span class="co">#.libPaths()</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r numCode numberLines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="co">#Sys.getenv()</span></span>
+<span id="cb18-2"><a href="#cb18-2"></a><span class="co">#.libPaths()</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 
