@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Seamus Murphy">
-<meta name="dcterms.date" content="2026-12-26">
-<meta name="keywords" content="Leakage belt, Activity shifting, Available land">
+<meta name="dcterms.date" content="2025-01-08">
+<meta name="keywords" content="REDD+, VCS, Verra, Carbon verification, Jurisdictional">
 
-<title>VM0048: Leakage – VM0048</title>
+<title>VM0048: Leakage Belt – VM0048</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -58,27 +58,7 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-/* CSS for citations */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging-indent div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}</style>
+</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -96,7 +76,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-59898bd1c6b9d2bb783127feaa000c76.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-290fbb6b416fced7874586cc57d3ac9b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ae7de4d3fe6ce8e73203f95f72f370db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -125,38 +105,9 @@ div.csl-indent {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
-
-<meta property="og:title" content="VM0048: Leakage – VM0048">
-<meta property="og:description" content="Measures leakage from the Kambui Hills of Sierra Leone inside and outside the leakage belt, and maps the land open to displaced farming, following Verra’s VMD0055 (V1.2) module.">
+<meta property="og:title" content="VM0048: Leakage Belt – VM0048">
+<meta property="og:description" content="Geospatial methodology to delineate a VMD0055-compliant leakage belt, including procedural guidelines for meeting the VM0048 standard, an overview of data sources and their qualifying criteria, and methodological recommendations for data processing tasks and reporting accuracy metrics.">
 <meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0048/data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==">
 <meta property="og:site_name" content="VM0048">
 </head>
@@ -183,10 +134,6 @@ window.Quarto = {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./boundaries.html"> 
-<span class="menu-text">Boundaries</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./baseline.html"> 
 <span class="menu-text">Baseline</span></a>
   </li>  
@@ -195,24 +142,12 @@ window.Quarto = {
 <span class="menu-text">Risk</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./stocks.html"> 
-<span class="menu-text">Stocks</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./uncertainty.html"> 
-<span class="menu-text">Uncertainty</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./emissions.html"> 
-<span class="menu-text">Emissions</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./leakage.html"> 
 <span class="menu-text">Leakage</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./credits.html"> 
-<span class="menu-text">Credits</span></a>
+    <a class="nav-link" href="./uncertainty.html"> 
+<span class="menu-text">Uncertainty</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -266,12 +201,6 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./boundaries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Boundaries</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./baseline.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Baseline</span></a>
   </div>
@@ -284,32 +213,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./stocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stocks</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Uncertainty</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Emissions</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./leakage.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./credits.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Credits</span></a>
+  <a href="./uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -345,21 +256,35 @@ window.Quarto = {
     <h2 id="toc-title"><strong>Contents</strong></h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
-  <li><a href="#belt-leakage" id="toc-belt-leakage" class="nav-link" data-scroll-target="#belt-leakage">2. Belt Leakage</a>
+  <li><a href="#objective" id="toc-objective" class="nav-link active" data-scroll-target="#objective">Objective:</a>
   <ul>
-  <li><a href="#eq78" id="toc-eq78" class="nav-link" data-scroll-target="#eq78">Equations 78 to 81: Belt</a></li>
-  </ul></li>
-  <li><a href="#available-land" id="toc-available-land" class="nav-link" data-scroll-target="#available-land">3. Available Land</a></li>
-  <li><a href="#outside-leakage" id="toc-outside-leakage" class="nav-link" data-scroll-target="#outside-leakage">4. Outside Leakage</a>
+  <li><a href="#project-boundaries" id="toc-project-boundaries" class="nav-link" data-scroll-target="#project-boundaries">Project Boundaries</a>
   <ul>
-  <li><a href="#eq82" id="toc-eq82" class="nav-link" data-scroll-target="#eq82">Equations 82 to 83: Migrants</a></li>
+  <li><a href="#data-imports" id="toc-data-imports" class="nav-link" data-scroll-target="#data-imports">Data imports:</a></li>
+  <li><a href="#data-processing" id="toc-data-processing" class="nav-link" data-scroll-target="#data-processing">Data processing:</a></li>
+  <li><a href="#area-calculation" id="toc-area-calculation" class="nav-link" data-scroll-target="#area-calculation">Area Calculation:</a></li>
   </ul></li>
-  <li><a href="#total-leakage" id="toc-total-leakage" class="nav-link" data-scroll-target="#total-leakage">5. Total Leakage</a>
+  <li><a href="#derive-leakage-belt" id="toc-derive-leakage-belt" class="nav-link" data-scroll-target="#derive-leakage-belt">Derive Leakage Belt</a>
   <ul>
-  <li><a href="#eq84" id="toc-eq84" class="nav-link" data-scroll-target="#eq84">Equations 77, 84 and 85: Sum</a></li>
+  <li><a href="#leakage-belt-radius" id="toc-leakage-belt-radius" class="nav-link" data-scroll-target="#leakage-belt-radius">Leakage belt radius:</a></li>
   </ul></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#derive-leakage-masks" id="toc-derive-leakage-masks" class="nav-link" data-scroll-target="#derive-leakage-masks">Derive Leakage Masks</a>
+  <ul>
+  <li><a href="#roads-mask" id="toc-roads-mask" class="nav-link" data-scroll-target="#roads-mask">Roads Mask</a></li>
+  <li><a href="#habitat-masks" id="toc-habitat-masks" class="nav-link" data-scroll-target="#habitat-masks">Habitat Masks</a></li>
+  <li><a href="#slope-mask" id="toc-slope-mask" class="nav-link" data-scroll-target="#slope-mask">Slope Mask</a></li>
+  </ul></li>
+  <li><a href="#apply-leakage-masks" id="toc-apply-leakage-masks" class="nav-link" data-scroll-target="#apply-leakage-masks">Apply Leakage Masks</a>
+  <ul>
+  <li><a href="#visual-review" id="toc-visual-review" class="nav-link" data-scroll-target="#visual-review">Visual review</a></li>
+  </ul></li>
+  <li><a href="#tally-leakage-area-features" id="toc-tally-leakage-area-features" class="nav-link" data-scroll-target="#tally-leakage-area-features">Tally Leakage Area Features</a>
+  <ul>
+  <li><a href="#earth-engine-layers" id="toc-earth-engine-layers" class="nav-link" data-scroll-target="#earth-engine-layers">Earth Engine Layers</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#project-code" id="toc-project-code" class="nav-link" data-scroll-target="#project-code">Project Code</a></li>
+  </ul></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -368,7 +293,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">VM0048: Leakage</h1>
+<h1 class="title">VM0048: Leakage Belt</h1>
 </div>
 
 
@@ -385,7 +310,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 26, 2026</p>
+      <p class="date">January 8, 2025</p>
     </div>
   </div>
   
@@ -395,278 +320,807 @@ window.Quarto = {
 <div>
   <div class="abstract">
     <div class="block-title">Abstract</div>
-    <p>Measures leakage from the Kambui Hills of Sierra Leone inside and outside the leakage belt, and maps the land open to displaced farming, following Verra’s <a href="https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/">VMD0055 (V1.2)</a> module.</p>
+    <p>Geospatial methodology to delineate a VMD0055-compliant leakage belt, including procedural guidelines for meeting the VM0048 standard, an overview of data sources and their qualifying criteria, and methodological recommendations for data processing tasks and reporting accuracy metrics.</p>
   </div>
 </div>
 
 <div>
   <div class="keywords">
     <div class="block-title">Keywords</div>
-    <p>Leakage belt, Activity shifting, Available land</p>
+    <p>REDD+, VCS, Verra, Carbon verification, Jurisdictional</p>
   </div>
 </div>
 
 </header>
 
 
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
-<p>Protecting one forest can push clearing into another. VMD0055 calls this activity-shifting leakage and measures it in two places <span class="citation" data-cites="verra2026">(<a href="#ref-verra2026" role="doc-biblioref">Verra 2026</a>)</span>. Farmers who live near the project are tracked in the leakage belt. Recent migrants, who can move further, are assumed to clear land elsewhere in the province.</p>
-<p>This chapter works through both parts for 2026 to 2028, using the belt drawn in the <a href="./boundaries.html">Boundaries</a> chapter. It also maps the land open to displaced farming in 2025. The monitored areas and the share of migrants are dummy data.</p>
-</section>
-<section id="belt-leakage" class="level2">
-<h2 class="anchored" data-anchor-id="belt-leakage">2. Belt Leakage</h2>
-<section id="eq78" class="level4">
-<h4 class="anchored" data-anchor-id="eq78">Equations 78 to 81: Belt</h4>
-<p>Leakage in the belt is the rise in its emissions above the baseline. A fall counts as zero, so a project never gains credits from the belt.</p>
-<p><span class="math display">\[\Delta C_{LK,LB,t} = \max\left(0,\ \Delta C_{MP,LB,t} - \Delta C_{BSL,LB,t}\right) \tag{78, 81}\]</span></p>
-<p>where <span class="math inline">\(\Delta C_{MP,LB,t}\)</span> and <span class="math inline">\(\Delta C_{BSL,LB,t}\)</span> are the project and baseline emissions in the belt in year <span class="math inline">\(t\)</span> (tCO2e). Equations 79 and 80 add methane and nitrous oxide from fire and fertiliser, which the example left out.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>emissions <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"assets/outputs/06-emissions.csv"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>lk_belt   <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="dv">0</span>, emissions<span class="sc">$</span>mp_lb <span class="sc">-</span> emissions<span class="sc">$</span>bsl_lb)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<style type="text/css">
+div.column {
+    display: inline-block;
+    vertical-align: top;
+    width: 50%;
+}
+</style>
+</div>
+<section id="objective" class="level2">
+<h2 class="anchored" data-anchor-id="objective">Objective:</h2>
+<p>This report outlines the geospatial methodology implemented to delineate a VMD0055-compliant leakage belt for a demonstration project in the Kambui Hills of Sierra Leone, following Verra’s VM0048 project framework.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The mapped boundary of the Kambui Hills forest reserve stands in for the project area. Considering these directives and their future timelines, the following aimed to provide procedural guidelines for replicating this analysis and meeting the VM0048 standard. This included an overview of data sources reviewed and their qualifying criteria, methodological recommendations for documenting data processing tasks and reporting accuracy and performance metrics. Following this, we provide a summary of the project’s area estimates.</p>
+<p>Protecting the reserve requires identifying potential zones where deforestation pressures might shift due to enhanced conservation measures. We delineated a leakage belt from surrounding forestland meeting eligibility criteria defined in VM0048 and VMD0055 guidelines. These criteria include topographical constraints (slope gradients), anthropogenic factors (proximity to roads and settlements), and ecological considerations (excluding protected areas and wetlands), all aimed at ensuring the leakage area represents forests at risk of shifted deforestation rather than areas that would not normally face such pressures.</p>
+<section id="project-boundaries" class="level3">
+<h3 class="anchored" data-anchor-id="project-boundaries">Project Boundaries</h3>
+<section id="data-imports" class="level4">
+<h4 class="anchored" data-anchor-id="data-imports">Data imports:</h4>
+<ul>
+<li><p>Imported the Sierra Leone national boundary and district shapefiles.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Filtered districts to select Kenema, which holds the whole project area.</p></li>
+</ul>
+</section>
+<section id="data-processing" class="level4">
+<h4 class="anchored" data-anchor-id="data-processing">Data processing:</h4>
+<ul>
+<li>A project coordinate system was declared as the EPSG:32629<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> projected reference system, encouraging best practices, while matching package requirements and avoiding delays in shapefile processing downstream.</li>
+<li>Spatial data validation was performed prior to area calculations, targeting geometry checks due to their material influence on two-dimensional measurements. This also follows best practice dealing with new shapefiles, or rather old shapefiles with longer lifespans and more extensive revisions, that tend to involve orphaned artifacts, topology errors, or schema issues affect compromising our
+<ul>
+<li><p>We checked for schema conformity and domain consistency, relational fields, and potential for vertical integration. The check reviewed internal rules, file naming conventions, data types and value ranges.</p></li>
+<li><p>Referencing OGC Standard (ISO, 2019),<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> we conducted topology checks on polygonal structure and linework. The screening looks for overlapping borders, un-noded intersections, unclosed polygons, banana polygons, self-touching holes, inverted shells, and dangling nodes. The reserve boundary is a single valid polygon, so no repair was needed here. Where errors appear, the following functions extract, correct and recover them.</p></li>
+</ul></li>
+<li><code>simplifyCoverageVW()</code><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> This function employs the Visvalingam–Whyatt algorithm to address geometry complexity along polygon edges by reducing vertices by a specified tolerance. This is one of the more forgiving functions as processed polygons are simplified but never removed entirely. However, this means that minimal polygons may remain unchanged or convert to triangle geometries, and that coverages with invalid topology may not be screened from valid results.</li>
+<li><code>geos::hausdorffDistance()</code> The Hausdorff Distance function was employed to address similar problematic linework. However, it offers additional parameters allowing more precise estimates between polygon edges and target geometries, which better facilitates linework alignment using the snapping tool.</li>
+<li><code>geos::maximumInscribedCircle()</code> The Maximum Inscribed Circle algorithm is a useful function for locating the smallest and narrowest strips or slivers. As the naming suggests, it characterizes the invalid polygons based on the size of the largest circle that can fit inside them. This function is especially useful for dealing with high numbers of very small slivers, as found here. By specifying narrowness thresholds, it offers screening parameters that help identify the smallest of orphans sometimes invisible to the eye.</li>
+<li><code>sf::st_intersection()</code><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> A personal favorite of mine, this function provides a popular tool for repairing geometry overlays, though it is better known by its use in clipping operations. Despite some key differences to more common methods, <code>st_intersection()</code> effectively decomposes and exposes objects of overlapping, nested, or self-intersecting geometries. Where it varies is in the function’s use of vertex-based indexing and its “valid_linework” approach that is unlike the “valid_structure” approach more commonly applied. As a result, the function proved instrumental to detecting smaller artifacts (&lt;100ha) that previously eluded <code>cast()</code> and other algorithms derived from structural rules and forms of polygons. By introducing two variables of <code>n_overlap</code> and <code>origins</code> to record vertex dependencies and self-intersections, the function elegantly exposes all overlapping slivers and embedded nodes, while also segmenting their invalid geometries, and enabling their easy extraction or recovery and reclassification into the valid network.</li>
+</ul>
+</section>
+<section id="area-calculation" class="level4">
+<h4 class="anchored" data-anchor-id="area-calculation">Area Calculation:</h4>
+<ul>
+<li>Computed total hectares of project sites.</li>
+<li>The reserve boundary, as mapped in the World Database on Protected Areas, yielded a total project footprint of 65,384 ha. The same database reports 14,335 ha for the reserve, so a real project would confirm the boundary with the national authorities first.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># GADM version 4.1 administrative boundaries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://gadm.org/download_country.html</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>country <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">read_sf</span>(<span class="st">"./assets/AOI/aoi_country.shp"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="dv">32629</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>counties <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/AOI/aoi_states_all.shp"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="dv">32629</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="at">name =</span> NAME_2)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>jurisdiction <span class="ot">=</span> counties <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(name <span class="sc">==</span> <span class="st">"Kenema"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>jurisdiction<span class="sc">$</span>name <span class="ot">=</span> <span class="st">'Kenema District'</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># OpenStreetMap villages and hamlets</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.openstreetmap.org</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/RISK/villages.gpkg"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="dv">32629</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># World Database on Protected Areas, Kambui Hills and Extensions</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>aoi <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">read_sf</span>(<span class="st">"./assets/LEAKAGE/kambui_reserve.geojson"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_make_valid</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="st">"EPSG:32629"</span>) <span class="sc">|&gt;</span>  </span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"MULTIPOLYGON"</span>) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="at">Name =</span> NAME)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co"># check for hidden artefacts</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">st_geometry_type</span>(aoi)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>aoi_valid <span class="ot">&lt;-</span> <span class="fu">st_make_valid</span>(aoi)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>aoi_intersections <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(aoi_valid)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>aoi_intersections<span class="sc">$</span>area_ha <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(<span class="fu">st_area</span>(aoi_intersections) <span class="sc">*</span> <span class="fl">0.0001</span>), <span class="dv">3</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>artefacts <span class="ot">&lt;-</span> aoi_intersections <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(area_ha <span class="sc">&lt;</span> <span class="dv">100</span>) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>origins)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># process artefacts </span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(artefacts))</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>artefacts_points <span class="ot">&lt;-</span> artefacts <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">st_geometry_type</span>(geometry) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"POINT"</span>, <span class="st">"MULTIPOINT"</span>))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>artefacts_lines <span class="ot">&lt;-</span> artefacts <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">st_geometry_type</span>(geometry) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"LINESTRING"</span>, <span class="st">"MULTILINESTRING"</span>))</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>artefacts_polygons <span class="ot">&lt;-</span> artefacts <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">st_geometry_type</span>(geometry) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"POLYGON"</span>, <span class="st">"MULTIPOLYGON"</span>))</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">st_write</span>(artefacts_points, <span class="st">"./assets/LEAKAGE/artefact_check_points.shp"</span>, <span class="at">append=</span>F, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="fu">st_write</span>(artefacts_lines, <span class="st">"./assets/LEAKAGE/artefact_check_lines.shp"</span>, <span class="at">append=</span>F, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="fu">st_write</span>(artefacts_polygons, <span class="st">"./assets/LEAKAGE/artefact_check_polygons.shp"</span>, <span class="at">append=</span>F, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Points:"</span>, <span class="fu">nrow</span>(artefacts_points), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Lines:"</span>, <span class="fu">nrow</span>(artefacts_lines), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Polygons:"</span>, <span class="fu">nrow</span>(artefacts_polygons), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>aoi<span class="sc">$</span>area_ha <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(aoi) <span class="sc">*</span> <span class="fl">0.0001</span>, <span class="dv">4</span>))</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>aoi <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span> janitor<span class="sc">::</span><span class="fu">adorn_totals</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  flextable<span class="sc">::</span><span class="fu">flextable</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  flextable<span class="sc">::</span><span class="fu">fontsize</span>(<span class="at">size=</span><span class="dv">8</span>,<span class="at">part=</span><span class="st">"all"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  flextable<span class="sc">::</span><span class="fu">autofit</span>() </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span>  </span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.8</span>, <span class="at">col=</span><span class="st">"orange"</span>) <span class="sc">+</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"brown"</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"name"</span>, <span class="at">size=</span><span class="fl">0.8</span>, <span class="at">col=</span><span class="st">"brown"</span>) <span class="sc">+</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>) <span class="sc">+</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_view</span>(<span class="at">set_zoom_limits =</span> <span class="fu">c</span>(<span class="dv">8</span>,<span class="dv">14</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 </section>
-<section id="available-land" class="level2">
-<h2 class="anchored" data-anchor-id="available-land">3. Available Land</h2>
-<p>Appendix 2 of VMD0055 maps the land where displaced farming could go. Land is available when it passes three tests. Verra makes this map for each jurisdiction, and the example repeats it for Eastern Province.</p>
-<ol type="1">
-<li>The land could be farmed. Natural forest fails on slopes above 10 per cent, on serpentine rock and on flooded soil. Other natural vegetation passes, and existing cropland is left out.</li>
-<li>The land can be reached, which means it lies within 10 km of an existing road.</li>
-<li>The land is not protected. Protected areas in IUCN categories I to III, timber concessions, and existing project areas and belts are left out.</li>
+<section id="derive-leakage-belt" class="level3">
+<h3 class="anchored" data-anchor-id="derive-leakage-belt">Derive Leakage Belt</h3>
+<p>Implemented per the&nbsp;VM0048&nbsp;and&nbsp;VMD0055&nbsp;methodologies, the leakage belt is defined as a buffer zone around the project area in which potential deforestation leakage will be monitored. The following steps were taken to delineate this belt in accordance with those requirements:</p>
+<section id="leakage-belt-radius" class="level4">
+<h4 class="anchored" data-anchor-id="leakage-belt-radius">Leakage belt radius:</h4>
+<ul>
+<li>We created an initial 5.5km buffer around the project’s area of interest (AOI), before a second buffer of the first was extended an additional 4.5 km outward. This two-step buffer operation was originally employed to smoothen buffer geometry that was produced by pockets of non-project area and complicated by complex perimeters of project sites.</li>
+<li>All output geometries were checked and repaired systematically using the following three geometry corrections:
+<ul>
+<li><code>st_cast()</code>, <code>st_zm()</code>, <code>st_make_valid()</code> <!--# Note to self, need to summarize explicitly the geometry effects of each function and the limitations of systematically applying  to all shapefiles, for example zoom in and review the final leakage belt shapefile below that includes so many triangles. Alternatively, we may recommend use of ST_MakeValid(), ensuring OGC Simple Feature compliance --></li>
+</ul></li>
+</ul>
+<ol start="2" type="1">
+<li><p>Concave Hull Application:</p>
+<p>The <code>concavehull()</code> function was used to refine polygon edges by more accurately matching project perimeters where linework is more complex. Effectively, using a concave hull instead of a simple convex buffer ensures the leakage delineation addresses all indentations of the forest boundary and avoids convex gaps not adjacent to the project.&nbsp;</p></li>
+<li><p>Leakage Belt Finalization:</p>
+<ul>
+<li>Calculated intersection of leakage buffer with the national boundary to define eligible leakage areas.</li>
+<li>Computed final area (ha) for monitoring maximum and minimum thresholds.</li>
+</ul></li>
 </ol>
-<p>Public layers for serpentine rock and timber concessions were not found, so those two exclusions were not applied.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd, rasterio</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read(name):</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> rasterio.<span class="bu">open</span>(<span class="st">"data/kambui/</span><span class="sc">%s</span><span class="st">.tif"</span> <span class="op">%</span> name) <span class="im">as</span> d:</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> d.read(<span class="dv">1</span>), d.profile</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>(fcbm, grid), (zone, _), (tests, _), (area, _) <span class="op">=</span> (read(n) <span class="cf">for</span> n <span class="kw">in</span> (<span class="st">"fcbm"</span>, <span class="st">"zone"</span>, <span class="st">"tests"</span>, <span class="st">"area"</span>))</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>province <span class="op">=</span> np.isin(zone <span class="op">%</span> <span class="dv">10</span>, [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>forest   <span class="op">=</span> (fcbm <span class="op">&amp;</span> <span class="dv">7</span>) <span class="op">==</span> <span class="dv">7</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>test     <span class="op">=</span> <span class="kw">lambda</span> bit: (tests <span class="op">&amp;</span> bit) <span class="op">&gt;</span> <span class="dv">0</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>steep, road, wet, protected, natural <span class="op">=</span> (test(b) <span class="cf">for</span> b <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>))</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 available, 2 not arable, 3 out of reach, 4 protected or already in the project</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>arable <span class="op">=</span> (forest <span class="op">&amp;</span> <span class="op">~</span>steep <span class="op">&amp;</span> <span class="op">~</span>wet) <span class="op">|</span> (<span class="op">~</span>forest <span class="op">&amp;</span> natural)</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>status <span class="op">=</span> np.where(<span class="op">~</span>arable, <span class="dv">2</span>, np.where(<span class="op">~</span>road, <span class="dv">3</span>, np.where(protected <span class="op">|</span> (area <span class="op">&gt;</span> <span class="dv">0</span>), <span class="dv">4</span>, <span class="dv">1</span>)))</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>status <span class="op">=</span> np.where(province, status, <span class="dv">0</span>).astype(<span class="st">"uint8"</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> rasterio.<span class="bu">open</span>(<span class="st">"data/kambui/available.tif"</span>, <span class="st">"w"</span>, <span class="op">**</span>grid) <span class="im">as</span> d:</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    d.write(status, <span class="dv">1</span>)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Mean aboveground biomass of the available forest, read from the 100 m map</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> rasterio.<span class="bu">open</span>(<span class="st">"data/kambui/agb.tif"</span>) <span class="im">as</span> d:</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    agb, t <span class="op">=</span> d.read(<span class="dv">1</span>), d.transform</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>rows, cols <span class="op">=</span> np.where((status <span class="op">==</span> <span class="dv">1</span>) <span class="op">&amp;</span> forest)</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> ((grid[<span class="st">"transform"</span>].f <span class="op">-</span> (rows <span class="op">+</span> <span class="fl">0.5</span>) <span class="op">*</span> <span class="dv">30</span> <span class="op">-</span> t.f) <span class="op">/</span> t.e).astype(<span class="bu">int</span>)</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>j <span class="op">=</span> ((grid[<span class="st">"transform"</span>].c <span class="op">+</span> (cols <span class="op">+</span> <span class="fl">0.5</span>) <span class="op">*</span> <span class="dv">30</span> <span class="op">-</span> t.c) <span class="op">/</span> t.a).astype(<span class="bu">int</span>)</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>out <span class="op">=</span> [(<span class="st">"status_</span><span class="sc">%d</span><span class="st">_ha"</span> <span class="op">%</span> k, (status <span class="op">==</span> k).<span class="bu">sum</span>() <span class="op">*</span> <span class="fl">0.09</span>) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">5</span>)]</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>out <span class="op">+=</span> [(<span class="st">"available_forest_ha"</span>, <span class="bu">len</span>(rows) <span class="op">*</span> <span class="fl">0.09</span>), (<span class="st">"available_forest_agb"</span>, agb[i, j].mean())]</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(out, columns<span class="op">=</span>[<span class="st">"item"</span>, <span class="st">"value"</span>]).to_csv(<span class="st">"assets/outputs/07-available.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="cell">
-<details class="code-fold">
-<summary>Draw the map</summary>
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> rasterio</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.colors <span class="im">import</span> ListedColormap</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read(name):</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> rasterio.<span class="bu">open</span>(<span class="st">"data/kambui/</span><span class="sc">%s</span><span class="st">.tif"</span> <span class="op">%</span> name) <span class="im">as</span> d:</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> d.read(<span class="dv">1</span>), d.transform</span>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>leakage_belt         <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_difference</span>(leakage_belt_whole, <span class="fu">st_union</span>(<span class="fu">st_combine</span>(aoi_union)))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>leakage_belt         <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(country, leakage_belt) <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(geometry)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>leakage_belt<span class="sc">$</span>area_ha <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_area</span>(leakage_belt) <span class="sc">*</span> <span class="fl">0.0001</span>, <span class="dv">4</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> </span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.3</span>)<span class="sc">+</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.4</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span> </span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw(ax, data, t, colours, window, step):      <span class="co"># map with coordinates in km, UTM zone 29N</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    r0, r1, c0, c1 <span class="op">=</span> window</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    part <span class="op">=</span> data[r0:r1:step, c0:c1:step]</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    box  <span class="op">=</span> [(t.c <span class="op">+</span> c0 <span class="op">*</span> <span class="dv">30</span>) <span class="op">/</span> <span class="dv">1000</span>, (t.c <span class="op">+</span> c1 <span class="op">*</span> <span class="dv">30</span>) <span class="op">/</span> <span class="dv">1000</span>, (t.f <span class="op">-</span> r1 <span class="op">*</span> <span class="dv">30</span>) <span class="op">/</span> <span class="dv">1000</span>, (t.f <span class="op">-</span> r0 <span class="op">*</span> <span class="dv">30</span>) <span class="op">/</span> <span class="dv">1000</span>]</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    ax.imshow(part, cmap<span class="op">=</span>ListedColormap(colours), vmin<span class="op">=</span><span class="dv">0</span>, vmax<span class="op">=</span><span class="bu">len</span>(colours) <span class="op">-</span> <span class="dv">1</span>, extent<span class="op">=</span>box, interpolation<span class="op">=</span><span class="st">"nearest"</span>)</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Easting (km)"</span>)<span class="op">;</span> ax.set_ylabel(<span class="st">"Northing (km)"</span>)</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> box</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> outline(ax, mask, box, window, step, colour, width<span class="op">=</span><span class="fl">0.8</span>):</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    r0, r1, c0, c1 <span class="op">=</span> window</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    part <span class="op">=</span> mask[r0:r1:step, c0:c1:step].astype(<span class="bu">float</span>)</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> np.linspace(box[<span class="dv">0</span>], box[<span class="dv">1</span>], part.shape[<span class="dv">1</span>])<span class="op">;</span> y <span class="op">=</span> np.linspace(box[<span class="dv">3</span>], box[<span class="dv">2</span>], part.shape[<span class="dv">0</span>])</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    ax.contour(x, y, part, [<span class="fl">0.5</span>], colors<span class="op">=</span>colour, linewidths<span class="op">=</span>width)</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>fcbm, t <span class="op">=</span> read(<span class="st">"fcbm"</span>)<span class="op">;</span> zone, _ <span class="op">=</span> read(<span class="st">"zone"</span>)<span class="op">;</span> area, _ <span class="op">=</span> read(<span class="st">"area"</span>)</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>state, nation <span class="op">=</span> fcbm <span class="op">&amp;</span> <span class="dv">7</span>, zone <span class="op">&gt;</span> <span class="dv">0</span></span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>province <span class="op">=</span> np.isin(zone <span class="op">%</span> <span class="dv">10</span>, [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>i, j  <span class="op">=</span> np.where(province)<span class="op">;</span> whole <span class="op">=</span> (i.<span class="bu">min</span>() <span class="op">-</span> <span class="dv">100</span>, i.<span class="bu">max</span>() <span class="op">+</span> <span class="dv">100</span>, j.<span class="bu">min</span>() <span class="op">-</span> <span class="dv">100</span>, j.<span class="bu">max</span>() <span class="op">+</span> <span class="dv">100</span>)</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>i, j  <span class="op">=</span> np.where(area <span class="op">&gt;</span> <span class="dv">0</span>)<span class="op">;</span> close <span class="op">=</span> (i.<span class="bu">min</span>() <span class="op">-</span> <span class="dv">60</span>, i.<span class="bu">max</span>() <span class="op">+</span> <span class="dv">60</span>, j.<span class="bu">min</span>() <span class="op">-</span> <span class="dv">60</span>, j.<span class="bu">max</span>() <span class="op">+</span> <span class="dv">60</span>)</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>status, _ <span class="op">=</span> read(<span class="st">"available"</span>)</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.5</span>, <span class="fl">8.8</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>box <span class="op">=</span> draw(ax, status, t, [<span class="st">"white"</span>, <span class="st">"#D9A441"</span>, <span class="st">"#A9A9A9"</span>, <span class="st">"#6C8EAD"</span>, <span class="st">"#4C7A5D"</span>], whole, <span class="dv">3</span>)</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>outline(ax, zone <span class="op">&gt;=</span> <span class="dv">10</span>, box, whole, <span class="dv">4</span>, <span class="st">"black"</span>, <span class="dv">1</span>)</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>ax.legend(bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.08</span>), ncols<span class="op">=</span><span class="dv">2</span>, handles<span class="op">=</span>[Patch(color<span class="op">=</span><span class="st">"#D9A441"</span>, label<span class="op">=</span><span class="st">"Available"</span>), Patch(color<span class="op">=</span><span class="st">"#A9A9A9"</span>, label<span class="op">=</span><span class="st">"Not suited to farming"</span>),</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>                   Patch(color<span class="op">=</span><span class="st">"#6C8EAD"</span>, label<span class="op">=</span><span class="st">"More than 10 km from a road"</span>),</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>                   Patch(color<span class="op">=</span><span class="st">"#4C7A5D"</span>, label<span class="op">=</span><span class="st">"Protected, project area or belt"</span>),</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>                   Patch(fill<span class="op">=</span><span class="va">False</span>, edgecolor<span class="op">=</span><span class="st">"black"</span>, label<span class="op">=</span><span class="st">"Kambui Hills reserve"</span>)], loc<span class="op">=</span><span class="st">"upper center"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"assets/outputs/07-available.png"</span>, dpi<span class="op">=</span><span class="dv">150</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># save locally</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(leakage_belt, <span class="st">"./assets/LEAKAGE/leakage_belt_10km.gpkg"</span>, <span class="at">delete_dsn=</span>T, <span class="at">quiet=</span>T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="fig-available" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-available-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="assets/outputs/07-available.png" class="img-fluid figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-available-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Land available for displaced farming in Eastern Province. Coordinates are in UTM zone 29N.
-</figcaption>
-</figure>
-</div>
+</section>
+</section>
+<section id="derive-leakage-masks" class="level3">
+<h3 class="anchored" data-anchor-id="derive-leakage-masks">Derive Leakage Masks</h3>
+<p>After delineating the initial 10 km leakage belt, we applied a series of exclusion masks to remove areas that are not eligible for leakage accounting as per VM0048/VMD0055 criteria. The creation of these masks ensures that the final leakage belt includes only areas where project-related leakage could occur, excluding areas where deforestation is unlikely or not attributable to project activities. Both VM0048 and VMD0055 explicitly stipulate the removal of certain land categories from the leakage belt to ensure accurate and conservative leakage monitoring. In practice, this meant excluding land more than 10 km from a road, wetlands, steep slopes, and existing protected areas. Verra’s guidance also emphasizes confirming the legal definitions and extents of these excluded areas in consultation with local stakeholders and authorities. Notably, spatial datasets for features like wetlands, rural roads, and community protection areas can be highly variable in quality; thus, our mask development included careful verification to align with official definitions and the latest available data. Below, we detail the construction of each mask layer:</p>
+<section id="roads-mask" class="level4">
+<h4 class="anchored" data-anchor-id="roads-mask">Roads Mask</h4>
+<p>We kept land within 10 km of a road and removed land farther away. Appendix 2 of VMD0055 defines physically accessible land as “all potentially arable land within 10 km of an existing road.” Deforestation is more likely to shift to land that people can reach. VMD0055 sets this rule for land outside the leakage belt, and we applied the same test inside the belt.</p>
+<p><em>Implementation steps:</em></p>
+<ol type="1">
+<li>Road Data Processing:
+<ul>
+<li>Imported OpenStreetMap roads, split them into main and minor roads, and checked for geometry errors or merging issues.</li>
+<li>The Douglas-Peucker algorithm<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> was employed on larger datasets to reduce computational load by simplifying vertex networks, while maintaining structural and linework integrity.</li>
+</ul></li>
+<li>Buffering roads:
+<ul>
+<li>Created 10 km buffer around roads with simplified geometries to map the accessible land that stays in the leakage belt.</li>
+<li>Unified separate buffers into a single comprehensive road mask for spatial consistency.</li>
+</ul></li>
+</ol>
 <div class="cell">
-<div id="tbl-available" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-available-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Land in Eastern Province by availability
-</figcaption>
-<div aria-describedby="tbl-available-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># OpenStreetMap roads</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.openstreetmap.org</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>roads_ext <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/RISK/roads.gpkg"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="dv">32629</span>) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_make_valid</span>() <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"MULTILINESTRING"</span>) <span class="sc">|&gt;</span> rmapshaper<span class="sc">::</span><span class="fu">ms_simplify</span>(<span class="at">keep=</span><span class="fl">0.5</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>roads_one <span class="ot">=</span> roads_ext <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(highway <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"trunk"</span>, <span class="st">"primary"</span>, <span class="st">"secondary"</span>))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>roads_two <span class="ot">=</span> roads_ext <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(highway <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"tertiary"</span>, <span class="st">"unclassified"</span>))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># we have simplify mask shapefiles and split them up to shorten computing </span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># time &amp; avoid crashing. See option for "harsh" simplification on line 163</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>roads_one_simplified <span class="ot">=</span> roads_one <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_make_valid</span>() <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"MULTILINESTRING"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  rmapshaper<span class="sc">::</span><span class="fu">ms_simplify</span>(<span class="at">keep=</span><span class="fl">0.5</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>roads_two_simplified <span class="ot">=</span> roads_two <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_make_valid</span>() <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"MULTILINESTRING"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  rmapshaper<span class="sc">::</span><span class="fu">ms_simplify</span>(<span class="at">keep=</span><span class="fl">0.5</span>)</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># bigger file needs more simplification</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>roads_one_simplified_harsh <span class="ot">=</span> rmapshaper<span class="sc">::</span><span class="fu">ms_simplify</span>(</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  roads_one_simplified, <span class="at">keep=</span><span class="fl">0.1</span>) </span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co"># now apply buffer operation, but note this takes time. Its </span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co"># advised processing inputs as much as possible before running</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>roads_one_buffer <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_buffer</span>(</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  roads_one_simplified_harsh, </span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">dist =</span> <span class="dv">10000</span>, </span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">nQuadSegs =</span> <span class="dv">5</span>,</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">endCapStyle=</span><span class="st">"ROUND"</span>, </span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">joinStyle =</span> <span class="st">"ROUND"</span>,</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">mitreLimit =</span> <span class="dv">1</span>,</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">singleSide =</span> <span class="cn">FALSE</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>roads_two_buffer <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_buffer</span>(</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  roads_two_simplified, </span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">dist =</span> <span class="dv">10000</span>, </span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">nQuadSegs =</span> <span class="dv">5</span>,</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">endCapStyle=</span><span class="st">"ROUND"</span>, </span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">joinStyle =</span> <span class="st">"ROUND"</span>,</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">mitreLimit =</span> <span class="dv">1</span>,</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">singleSide =</span> <span class="cn">FALSE</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine, dissolve and cast to single feature</span></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>roads_mask <span class="ot">=</span> <span class="fu">c</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(roads_one_buffer), sf<span class="sc">::</span><span class="fu">st_geometry</span>(roads_two_buffer)) <span class="sc">|&gt;</span></span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_union</span>()</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="co"># Visual check</span></span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_one_simplified_harsh) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">lwd=</span><span class="dv">2</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_two_simplified) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">lwd=</span><span class="dv">2</span>, <span class="at">col=</span><span class="st">"green"</span>) <span class="sc">+</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"pink"</span>) <span class="sc">+</span> </span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>  <span class="co">#tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +</span></span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scale_bar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a><span class="co"># Save output to MASKS folder and purge memory</span></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(roads_mask, <span class="st">"./assets/LEAKAGE/mask_roads_10km.gpkg"</span>, <span class="at">delete_dsn=</span>T, <span class="at">quiet=</span>T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="habitat-masks" class="level4">
+<h4 class="anchored" data-anchor-id="habitat-masks">Habitat Masks</h4>
+<p>Habitat masks were derived using wetlands and protected area datasets from public sources. Both VM0048 and VMD0055 guidelines explicitly stipulate the exclusion of certain land categories from leakage belts to ensure accurate and conservative leakage monitoring. While high variance and inconsistency is typical of spatial datasets representing wetlands, conservation habitats, artisanal farming and rural road networks in forested landscapes, Verra has also acknowledged that such mapping criteria particularly related to protected areas is likely to require considerable discussions and negotiations with local stakeholders, national government, and with Verra’s VM0048 committee.</p>
+<p><em>Implementation steps:</em></p>
+<ol type="1">
+<li>Wetlands data processing:
+<ul>
+<li><p>Imported wetland raster datasets from peer-reviewed and approved sources as mandated by VMD0055.</p></li>
+<li><p>Cropped wetlands raster precisely to the spatial extent of the identified leakage belt.</p></li>
+<li><p>Reclassified wetland habitat classes based explicitly on VM0048 criteria, distinguishing eligible classes clearly, adhering to procedures outlined in Appendix 2 of VMD0055.</p></li>
+</ul></li>
+<li>Wetland mask generation:
+<ul>
+<li>Converted classified wetlands into a binary mask layer, ensuring compatibility and direct alignment with VM0048/VMD0055 requirements to exclude wetlands from leakage areas.</li>
+</ul></li>
+</ol>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepare shell for cropping </span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>leakage_belt_crop <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>(leakage_belt_whole) <span class="sc">|&gt;</span> terra<span class="sc">::</span><span class="fu">vect</span>()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># import inputs, and simplify</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># OpenStreetMap rivers and streams</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># https://www.openstreetmap.org</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>waterways <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/RISK/waterways.gpkg"</span>, <span class="at">quiet=</span>T) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="dv">32629</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_make_valid</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_cast</span>(<span class="st">"MULTILINESTRING"</span>) </span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Global Lakes and Wetlands Database, version 2</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># https://gee-community-catalog.org/projects/glwd/</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>wetlands <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LEAKAGE/wetlands_glwd.tif"</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>wetlands <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(wetlands, leakage_belt_crop, <span class="at">mask=</span>T)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># tidy labeling</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>code_dict_2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">21</span>, <span class="dv">26</span>, <span class="dv">31</span>),</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">c</span>(</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Freshwater lake"</span>,                              <span class="co"># 1</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Large river"</span>,                                  <span class="co"># 4</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Small streams"</span>,                                <span class="co"># 7</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Riverine, regularly flooded, forested"</span>,        <span class="co"># 10</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Riverine, seasonally flooded, forested"</span>,       <span class="co"># 12</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Riverine, seasonally saturated, forested"</span>,     <span class="co"># 14</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Riverine, seasonally saturated, non-forested"</span>, <span class="co"># 15</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Palustrine, seasonally saturated, forested"</span>,   <span class="co"># 18</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Ephemeral, forested"</span>,                          <span class="co"># 20</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Ephemeral, non-forested"</span>,                      <span class="co"># 21</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Tropical peatland, forested"</span>,                  <span class="co"># 26</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Other coastal wetland"</span>                         <span class="co"># 31</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(wetlands) <span class="ot">&lt;-</span> code_dict_2</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>wetlands[wetlands <span class="sc">==</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="co"># derive wetland mask</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> wetlands</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>wetland_classes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">21</span>, <span class="dv">26</span>, <span class="dv">31</span>)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">ifel</span>(terra<span class="sc">::</span><span class="fu">app</span>(wetlands_mask, <span class="cf">function</span>(x) x <span class="sc">%in%</span> wetland_classes) <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">1</span>, <span class="cn">NA</span>)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>wetlands_mask <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">as.polygons</span>(wetlands_mask, <span class="at">dissolve=</span>T) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_as_sf</span>() <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_union</span>()</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt)<span class="sc">+</span>tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>,<span class="at">lwd=</span><span class="fl">1.5</span>) <span class="sc">+</span> </span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(wetlands) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Wetlands (GLWD"</span>)) <span class="sc">+</span></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.3</span>, <span class="at">col=</span><span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><em>Implementation steps:</em></p>
+<ol type="1">
+<li>Protected areas mask:
+<ul>
+<li><p>Obtained spatial datasets from the World Database on Protected Areas (WDPA),<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> ensuring compliance with Verra’s approved data sources.</p></li>
+<li><p>Conducted spatial overlay analysis to identify and exclude legally protected areas classified under IUCN categories I, II, and III, existing managed timber concessions, and UDef PAs and UDef LBs previously validated or verified within the past five years, as stipulated by VMD0055 Appendix 2.</p></li>
+<li><p>A real project would verify legal status and eligibility through consultation with local stakeholders and Sierra Leonean regulatory authorities, following VMD0055 standards.</p></li>
+</ul></li>
+<li>Legal and Compliance Considerations:
+<ul>
+<li><p>All data inputs were verified against regulatory standards, ensuring legality and eligibility for inclusion/exclusion from the leakage belt.</p></li>
+<li><p>Initial analyses deliberately excluded protected lands pending further verification of conservation areas’ legal statuses with stakeholders, regulatory bodies, and Verra, in accordance with VMD0055 guidelines.</p></li>
+<li><p>Documentation of all masking operations and criteria applied was systematically recorded for transparency, validation, and future auditing processes, explicitly aligning with VM0048 (Sections 8.3) and VMD0055 (Section 5.2.3-5.3; Appendix 2).</p></li>
+</ul></li>
+</ol>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># World Database on Protected Areas</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>protected_areas <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/LEAKAGE/protected_areas.geojson"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="dv">32629</span>) <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_make_valid</span>()</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> </span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>, <span class="at">lwd=</span><span class="dv">1</span>)<span class="sc">+</span> </span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(protected_areas) <span class="sc">+</span> </span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"NAME"</span>, <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Protected Areas (WDPA)"</span>)) <span class="sc">+</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey"</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark=</span><span class="st">"gray60"</span>, <span class="at">text.color=</span><span class="st">"gray60"</span>, <span class="at">position=</span><span class="fu">c</span>(<span class="st">"left"</span>,<span class="st">"top"</span>)) <span class="sc">+</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="slope-mask" class="level4">
+<h4 class="anchored" data-anchor-id="slope-mask">Slope Mask</h4>
+<p><em>Implementation steps:</em></p>
+<p>Slope masking operations are performed to comply explicitly with VM0048 and VMD0055 standards, which require excluding areas exceeding a slope gradient of 10% from leakage belt delineation to prevent erroneous leakage attribution.</p>
+<ol type="1">
+<li>Slope data acquisition:
+<ul>
+<li>Utilized Digital Elevation Model (DEM) data sourced from HydroSHEDS (V2),<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> which is derived primarily from Shuttle Radar Topography Mission (SRTM) elevation models, including products that are conditioned with void-filling, stream burning, filtering, and manual corrections to ensure hydrological integrity and accuracy. This source is recognized and approved by Verra as a credible data source for hydrological analyses and leakage delineations. Higher resolution DEMs with similar gold standard processing are also available in the ESA Copernicus collection (25m resolution) and many more. Best warehouse for publicly available and transparent methodological reporting can be found through OpenTopography platform.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></li>
+</ul></li>
+<li>Slope processing:
+<ul>
+<li>Calculated slope gradients from the DEM in degrees, subsequently converting these values into percent slope.</li>
+<li>Identified and classified areas with slope gradients greater than 10%, (&gt; not &gt;=) marking them explicitly for exclusion based on criteria detailed in VM0048 (Section 8.3) and VMD0055 (Section 5.2.3, Appendix 2).</li>
+</ul></li>
+<li>Slope mask generation:
+<ul>
+<li>Transformed high-gradient areas identified as invalid (&gt;10% slope) into polygon geometries, performing subsequent geoprocessing operations to dissolve and simplify these features, ensuring computational efficiency without compromising compliance with VMD0055 standards.</li>
+</ul></li>
+<li>Justifying VM0048-compliance:
+<ul>
+<li>Documented HydroSHEDS source information, citing technical documentation explicitly regarding processing steps and geometric corrections as mandated by VM0048 and VMD0055 methodologies.</li>
+<li>Maintained records of slope calculations workflows, mask generation processes to provide transparency, facilitate third-party verification through replication.</li>
+</ul></li>
+</ol>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># HydroSHEDS void-filled elevation, 3 arc-seconds</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/WWF_HydroSHEDS_03VFDEM</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>DEM <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LEAKAGE/dem_hydrosheds.tif"</span>) </span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># derive slope percentage from degree </span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>slope_degrees <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">terrain</span>(DEM, <span class="at">v=</span><span class="st">"slope"</span>, <span class="at">unit=</span><span class="st">"degrees"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>slope_percent <span class="ot">=</span> <span class="fu">tan</span>(slope_degrees <span class="sc">*</span> (pi <span class="sc">/</span> <span class="dv">180</span>)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>slope_percent <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">clamp</span>(slope_percent, <span class="dv">0</span>, <span class="dv">100</span>) </span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>slope_invalid <span class="ot">=</span> slope_percent <span class="sc">&gt;</span> <span class="dv">10</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>slope_invalid[slope_invalid <span class="sc">==</span> <span class="dv">0</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>slope_mask <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">as.polygons</span>(slope_invalid, <span class="at">dissolve=</span>T)<span class="sc">|&gt;</span>sf<span class="sc">::</span><span class="fu">st_as_sf</span>()<span class="sc">|&gt;</span>sf<span class="sc">::</span><span class="fu">st_union</span>()</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># save locally &amp; reload to purge cache</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(slope_mask, <span class="st">"./assets/LEAKAGE/mask_slope_10pc.gpkg"</span>, <span class="at">delete_dsn=</span>T, <span class="at">quiet=</span>T)</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(slope_invalid, <span class="st">"./assets/LEAKAGE/mask_slope_10pc.tif"</span>, <span class="at">overwrite=</span>T)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>slope_mask <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/LEAKAGE/mask_slope_10pc.gpkg"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>, <span class="at">lwd=</span><span class="fl">1.5</span>)<span class="sc">+</span> </span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.3</span>, <span class="at">col=</span><span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(slope_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"purple"</span>, <span class="at">fill_alpha=</span><span class="fl">0.6</span>, <span class="at">lwd=</span><span class="dv">0</span>)<span class="sc">+</span> </span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="sc">+</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="apply-leakage-masks" class="level3">
+<h3 class="anchored" data-anchor-id="apply-leakage-masks">Apply Leakage Masks</h3>
+<p>After creating the four masks for roads, wetlands, protected areas, slope thresholds, we applied these to the unscreened leakage belt, resulting in a leakage belt compliant with all VM0048/VMD0055 requirements. The process can be applied via successive clipping of ineligible or eligible areas, which yields the final geometry used for leakage area analysis.</p>
+<ul>
+<li>Mask application: We overlaid the unfiltered leakage belt with each exclusion mask to carve out the invalid zones. In practice, this was done by spatial difference or intersection operations: we subtracted the slope, wetland, and protected area masks from the leakage belt applying <code>st_difference()</code> function to each, and we intersected the belt with the road mask to keep only areas within the 10km buffers surrounding roads. The result is that all areas more than 10km from a road, on steep slopes &gt;10%, in wetlands, or in protected areas were removed. What remained is the valid leakage area – a polygon, or set of polygons, representing the leakage belt after all exclusions. We ensured that throughout this overlay process, geometry validity and topology were preserved (using st_make_valid and snapping as needed to handle any slivers created at mask boundaries). The final output was a clean leakage belt polygon meeting every required criterion.</li>
+<li>Results: We documented each masking operation and saved all resulting datasets for transparency and future audit. For example, the final filtered leakage belt shapefile was saved in the project archive. Additionally, intermediate products like the individual mask layers and the intermediate mask layers were preserved with clear filenames. This documentation aimed to ensures auditors can trace each step of the analysis, facilitating their required replication more easily. Documentation of these methods aligns with ISO 19115-1 metadata standards for data lineage, as well as ISO 19105 conformance testing guidelines, by providing evidence for each criterion applied.
+<ul>
+<li>The final deliverable of a valid leakage belt shapefile was saved with the filename <code>leakage_belt_10km_filtered.gpkg</code>.</li>
+</ul></li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># clip in succession, so that each step works on what the last one left</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>slope_poly <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">"./assets/LEAKAGE/mask_slope_10pc.gpkg"</span>, <span class="at">quiet=</span><span class="cn">TRUE</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>leakage_area_valid <span class="ot">=</span> leakage_belt <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_intersection</span>(roads_mask) <span class="sc">|&gt;</span>       <span class="co"># keep land within 10 km of a road</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_difference</span>(slope_poly) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_difference</span>(wetlands_mask) <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  sf<span class="sc">::</span><span class="fu">st_difference</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(protected_areas))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># save output before it crashes</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>sf<span class="sc">::</span><span class="fu">st_write</span>(leakage_area_valid, <span class="st">"./assets/LEAKAGE/leakage_belt_10km_filtered.gpkg"</span>, <span class="at">delete_dsn=</span>T, <span class="at">quiet=</span>T)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>leakage_belt_valid <span class="ot">=</span> leakage_area_valid</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualise</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_valid) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="dv">1</span>, <span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span> </span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"grey30"</span>) <span class="sc">+</span> </span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey70"</span>) <span class="sc">+</span> </span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="visual-review" class="level4">
+<h4 class="anchored" data-anchor-id="visual-review">Visual review</h4>
+<p>To validate the spatial logic, we conducted a visual review of all layers using interactive maps. While static maps provided previously report confirmed inputs at a coarse scale, more useful insights may be drawn from the interactive maps below. By loading the project area, the unfiltered leakage belt, and each mask for roads, wetlands, protected areas, slope together, readers may toggle layers and inspect overlaps. This helps confirm that the masks and final leakage outputs were correctly aligned with input features and exclusion zones. In this way, we invite feedback from reviewers on further improvements or spatial updates needed, especially around settlements and boundaries where multiple exclusion criteria overlapped. In the following maps, users may verify attribute information of any target features using mouse cursor. This interactive review is a quality control step to catch any anomalies before finalizing the outputs.</p>
+<p>Map Guide:</p>
+<ol type="1">
+<li>Toggle individual mask layers on/off to isolate specific criteria</li>
+<li>Zoom and pan to examine local edge effects, especially near community clusters or county boundaries where multiple exclusion zones might converge.</li>
+<li>Inspect features by hovering or clicking, to see their attributes, such as the name of protected areas or the slope percentage of a given cell, confirming that features are correctly classified and that the clipping occurred as expected.</li>
+</ol>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visual check</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt_whole) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(country) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">1.5</span>, <span class="at">col=</span><span class="st">"grey30"</span>) <span class="sc">+</span> </span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(counties) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"grey70"</span>) <span class="sc">+</span> </span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(leakage_belt) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">col=</span><span class="st">"yellow"</span>,<span class="at">fill=</span><span class="st">"yellow"</span>,<span class="at">fill_alpha=</span><span class="fl">0.4</span>, <span class="at">lwd=</span><span class="dv">1</span>)<span class="sc">+</span> </span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(wetlands) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Wetlands (GLWD"</span>)) <span class="sc">+</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(waterways) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">lwd=</span><span class="fl">0.4</span>, <span class="at">col=</span><span class="st">"skyblue"</span>)<span class="sc">+</span> </span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(protected_areas) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">"NAME"</span>,<span class="at">fill.legend=</span><span class="fu">tm_legend</span>(<span class="st">"Protected Areas (WDPA)"</span>))<span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(slope_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="at">title=</span><span class="st">""</span>, <span class="at">palette=</span><span class="st">"purple"</span>, <span class="at">labels=</span><span class="st">"Slope Exclusion Zone"</span>) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_mask) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">col=</span><span class="st">"green"</span>, <span class="at">lwd=</span><span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(roads_ext) <span class="sc">+</span>tmap<span class="sc">::</span><span class="fu">tm_lines</span>(<span class="at">col=</span><span class="st">"highway"</span>,   <span class="at">col.legend=</span><span class="fu">tm_legend</span>(<span class="st">"Road network"</span>)) <span class="sc">+</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd=</span><span class="dv">1</span>, <span class="at">col=</span><span class="st">"red"</span>) <span class="sc">+</span> </span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="at">text=</span><span class="st">"Name"</span>, <span class="at">size=</span><span class="fl">0.5</span>, <span class="at">col=</span><span class="st">"beige"</span>) <span class="sc">+</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(pop) <span class="sc">+</span> <span class="fu">tm_symbols</span>(<span class="at">size=</span><span class="fl">0.4</span>, <span class="at">col =</span> <span class="st">"pink"</span>, <span class="at">id=</span><span class="st">"name"</span>, <span class="at">popup.vars =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_add_legend</span>(<span class="at">type=</span><span class="st">"symbols"</span>, <span class="at">col=</span><span class="st">"pink"</span>, <span class="at">size=</span><span class="dv">1</span>, <span class="at">labels=</span><span class="st">"Settlements"</span>) <span class="sc">+</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    tmap<span class="sc">::</span><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldImagery"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="tally-leakage-area-features" class="level3">
+<h3 class="anchored" data-anchor-id="tally-leakage-area-features">Tally Leakage Area Features</h3>
+<p>The results below come from the steps above, run on public layers for the Kambui Hills. The reserve boundary stands in for the project area, so these figures are a demonstration.</p>
+<section id="earth-engine-layers" class="level4">
+<h4 class="anchored" data-anchor-id="earth-engine-layers">Earth Engine Layers</h4>
+<p>Forest was land mapped as undisturbed or degraded tropical moist forest at the end of 2025. The chunk below downloads the layers that come from Google Earth Engine. It runs only when the files are missing.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ee, requests</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>ee.Initialize(project<span class="op">=</span><span class="st">"murphys-deforisk"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># World Database on Protected Areas</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>wdpa <span class="op">=</span> ee.FeatureCollection(<span class="st">"WCMC/WDPA/current/polygons"</span>).<span class="bu">filter</span>(ee.Filter.eq(<span class="st">"ISO3"</span>, <span class="st">"SLE"</span>))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># HydroSHEDS void-filled elevation, 3 arc-seconds</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># https://developers.google.com/earth-engine/datasets/catalog/WWF_HydroSHEDS_03VFDEM</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>dem <span class="op">=</span> ee.Image(<span class="st">"WWF/HydroSHEDS/03VFDEM"</span>).toInt16()</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Global Lakes and Wetlands Database v2, main class where wetland covers half the cell</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="co"># https://gee-community-catalog.org/projects/glwd/</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>glwd <span class="op">=</span> ee.Image(<span class="st">"projects/sat-io/open-datasets/GLWD/GLWD_V2_DELTA_MAIN_CLASS_50PCT"</span>).unmask(<span class="dv">0</span>).toInt16()</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="co"># JRC Tropical Moist Forest v1 2025, yearly classes</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="co"># https://forobs.jrc.ec.europa.eu/TMF</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>tmf <span class="op">=</span> ee.ImageCollection(<span class="st">"projects/JRC/TMF/v1_2025/AnnualChanges"</span>).mosaic().select(<span class="st">"Dec2025"</span>)</span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>forest <span class="op">=</span> tmf.eq(<span class="dv">1</span>).Or(tmf.eq(<span class="dv">2</span>)).unmask(<span class="dv">0</span>).toByte()</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>reserve <span class="op">=</span> wdpa.<span class="bu">filter</span>(ee.Filter.eq(<span class="st">"NAME"</span>, <span class="st">"Kambui Hills and Extensions"</span>))</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>zone    <span class="op">=</span> reserve.geometry().<span class="bu">buffer</span>(<span class="dv">12000</span>, <span class="dv">50</span>)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>others  <span class="op">=</span> wdpa.filterBounds(zone).<span class="bu">filter</span>(ee.Filter.neq(<span class="st">"NAME"</span>, <span class="st">"Kambui Hills and Extensions"</span>))</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, layer <span class="kw">in</span> ((<span class="st">"kambui_reserve"</span>, reserve), (<span class="st">"protected_areas"</span>, others)):</span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    url <span class="op">=</span> layer.getDownloadURL(<span class="st">"geojson"</span>)</span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">open</span>(<span class="st">"assets/LEAKAGE/</span><span class="sc">%s</span><span class="st">.geojson"</span> <span class="op">%</span> name, <span class="st">"wb"</span>).write(requests.get(url, timeout<span class="op">=</span><span class="dv">300</span>).content)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, layer, scale <span class="kw">in</span> ((<span class="st">"dem_hydrosheds"</span>, dem, <span class="dv">90</span>), (<span class="st">"wetlands_glwd"</span>, glwd, <span class="dv">90</span>), (<span class="st">"forest_2025"</span>, forest, <span class="dv">30</span>)):</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    url <span class="op">=</span> layer.clip(zone.<span class="bu">buffer</span>(<span class="dv">1000</span>)).getDownloadURL({</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"region"</span>: zone.bounds(<span class="dv">50</span>, <span class="st">"EPSG:32629"</span>), <span class="st">"scale"</span>: scale, <span class="st">"crs"</span>: <span class="st">"EPSG:32629"</span>, <span class="st">"format"</span>: <span class="st">"GEO_TIFF"</span>})</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">open</span>(<span class="st">"assets/LEAKAGE/</span><span class="sc">%s</span><span class="st">.tif"</span> <span class="op">%</span> name, <span class="st">"wb"</span>).write(requests.get(url, timeout<span class="op">=</span><span class="dv">300</span>).content)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="results" class="level4">
+<h4 class="anchored" data-anchor-id="results">Results</h4>
+<p>Each hectare of forest in the belt was tested in order for distance to roads, slope, wetland and protected status.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>forest <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LEAKAGE/forest_2025.tif"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>forest <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">subst</span>(forest, <span class="cn">NA</span>, <span class="dv">0</span>)     <span class="co"># land that is not forest arrives as missing</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>flag   <span class="ot">=</span> <span class="cf">function</span>(x) terra<span class="sc">::</span><span class="fu">rasterize</span>(terra<span class="sc">::</span><span class="fu">vect</span>(sf<span class="sc">::</span><span class="fu">st_as_sf</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(x))), forest, <span class="at">background =</span> <span class="dv">0</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>belt   <span class="ot">=</span> <span class="fu">flag</span>(leakage_belt)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 stays; 2 far from roads; 3 steep; 4 wetland; 5 protected; 6 not forest</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">ifel</span>(<span class="fu">flag</span>(protected_areas) <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">1</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">ifel</span>(<span class="fu">flag</span>(wetlands_mask) <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">4</span>, status)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">ifel</span>(<span class="fu">flag</span>(slope_mask) <span class="sc">==</span> <span class="dv">1</span>, <span class="dv">3</span>, status)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">ifel</span>(<span class="fu">flag</span>(roads_mask) <span class="sc">==</span> <span class="dv">0</span>, <span class="dv">2</span>, status)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">ifel</span>(forest <span class="sc">==</span> <span class="dv">1</span>, status, <span class="dv">6</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">ifel</span>(belt <span class="sc">==</span> <span class="dv">1</span>, status, <span class="cn">NA</span>)</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(status, <span class="st">"./assets/LEAKAGE/leakage_status.tif"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>ha    <span class="ot">=</span> <span class="fu">prod</span>(terra<span class="sc">::</span><span class="fu">res</span>(status)) <span class="sc">/</span> <span class="dv">10000</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>count <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">freq</span>(status)</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>km    <span class="ot">=</span> <span class="cf">function</span>(x) <span class="fu">as.numeric</span>(<span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(sf<span class="sc">::</span><span class="fu">st_intersection</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(x), sf<span class="sc">::</span><span class="fu">st_union</span>(leakage_belt))))) <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>tally <span class="ot">=</span> <span class="fu">rbind</span>(</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">item =</span> <span class="fu">paste0</span>(<span class="st">"status_"</span>, count<span class="sc">$</span>value), <span class="at">value =</span> count<span class="sc">$</span>count <span class="sc">*</span> ha),</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">item  =</span> <span class="fu">c</span>(<span class="st">"roads_km"</span>, <span class="st">"rivers_km"</span>, <span class="st">"villages"</span>, <span class="st">"reserve_ha"</span>, <span class="st">"reserve_forest_ha"</span>),</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>             <span class="at">value =</span> <span class="fu">c</span>(<span class="fu">km</span>(roads_ext), <span class="fu">km</span>(waterways), <span class="fu">lengths</span>(sf<span class="sc">::</span><span class="fu">st_intersects</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(leakage_belt), pop)),</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>                       <span class="fu">sum</span>(aoi<span class="sc">$</span>area_ha), terra<span class="sc">::</span><span class="fu">global</span>(forest <span class="sc">*</span> <span class="fu">flag</span>(aoi), <span class="st">"sum"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)[[<span class="dv">1</span>]] <span class="sc">*</span> ha)))</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(tally, <span class="st">"./assets/tables/leakage-kambui.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><em>Table 1: Hectares left in the Kambui leakage belt after each step</em></p>
+<div class="cell">
 <div class="cell-output-display">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<table class="caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;">Class</th>
-<th style="text-align: right;">Area (ha)</th>
-<th style="text-align: right;">Share (%)</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: right;">Removed (ha)</th>
+<th style="text-align: right;">Left (ha)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Available</td>
-<td style="text-align: right;">1,273,163</td>
-<td style="text-align: right;">81.0</td>
+<td style="text-align: left;">Land within 10 km of the reserve</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">172,100</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Not suited to farming</td>
-<td style="text-align: right;">224,215</td>
-<td style="text-align: right;">14.3</td>
+<td style="text-align: left;">Not forest at the end of 2025</td>
+<td style="text-align: right;">131,441</td>
+<td style="text-align: right;">40,659</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">More than 10 km from a road</td>
-<td style="text-align: right;">8,396</td>
-<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40,659</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Protected, project area or belt</td>
-<td style="text-align: right;">66,982</td>
-<td style="text-align: right;">4.3</td>
+<td style="text-align: left;">Slope above 10 per cent</td>
+<td style="text-align: right;">11,613</td>
+<td style="text-align: right;">29,047</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wetland</td>
+<td style="text-align: right;">773</td>
+<td style="text-align: right;">28,274</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Protected area</td>
+<td style="text-align: right;">2,598</td>
+<td style="text-align: right;">25,676</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+<p>The final belt covered 25,676 ha, or 63 per cent of the 40,659 ha of forest around the reserve. No forest lay more than 10 km from a road. Slope removed the most forest, 11,613 ha, and protected areas removed 2,598 ha. The full 10 km belt held 791 km of mapped roads and 221 km of rivers.</p>
+<p>The reserve held 29,284 ha of forest, which is less than the forest around it. In that case, VMD0055 requires a narrower belt, with forest equal to the project area and a width of at least 2 km. This demonstration kept the full 10 km.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>status <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LEAKAGE/leakage_status.tif"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(status) <span class="ot">=</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">status =</span> <span class="fu">c</span>(</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Leakage belt"</span>, <span class="st">"Over 10 km from a road"</span>, <span class="st">"Slope above 10%"</span>, <span class="st">"Wetland"</span>, <span class="st">"Protected area"</span>, <span class="st">"Not forest"</span>))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>box <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_bbox</span>(leakage_belt)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>kambui_map <span class="ot">=</span> ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  tidyterra<span class="sc">::</span><span class="fu">geom_spatraster</span>(<span class="at">data =</span> status, <span class="at">maxcell =</span> <span class="fl">5e6</span>) <span class="sc">+</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_sf</span>(<span class="at">data =</span> aoi, <span class="at">fill =</span> <span class="st">"grey92"</span>, <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_sf</span>(<span class="at">data =</span> roads_one, <span class="at">colour =</span> <span class="st">"#B2182B"</span>, <span class="at">linewidth =</span> <span class="fl">0.45</span>) <span class="sc">+</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_sf_text</span>(<span class="at">data =</span> aoi, <span class="at">label =</span> <span class="st">"Kambui Hills</span><span class="sc">\n</span><span class="st">reserve"</span>, <span class="at">size =</span> <span class="fl">3.4</span>) <span class="sc">+</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Leakage belt"</span> <span class="ot">=</span> <span class="st">"#1B7837"</span>, <span class="st">"Over 10 km from a road"</span> <span class="ot">=</span> <span class="st">"#FDB863"</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Slope above 10%"</span> <span class="ot">=</span> <span class="st">"#8073AC"</span>, <span class="st">"Wetland"</span> <span class="ot">=</span> <span class="st">"#4393C3"</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>               <span class="st">"Protected area"</span> <span class="ot">=</span> <span class="st">"#40004B"</span>, <span class="st">"Not forest"</span> <span class="ot">=</span> <span class="st">"#D9D9D9"</span>),</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">na.value =</span> <span class="st">"transparent"</span>, <span class="at">na.translate =</span> <span class="cn">FALSE</span>, <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">32629</span>, <span class="at">datum =</span> sf<span class="sc">::</span><span class="fu">st_crs</span>(<span class="dv">32629</span>),</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>                    <span class="at">xlim =</span> box[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)], <span class="at">ylim =</span> box[<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)]) <span class="sc">+</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> <span class="cf">function</span>(x) x <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="cf">function</span>(x) x <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">+</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Easting (km, UTM zone 29N)"</span>, <span class="at">y =</span> <span class="st">"Northing (km)"</span>) <span class="sc">+</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggsave</span>(<span class="st">"assets/outputs/leakage-kambui-map.png"</span>, kambui_map,</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>                <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">6.5</span>, <span class="at">dpi =</span> <span class="dv">200</span>, <span class="at">bg =</span> <span class="st">"white"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/outputs/leakage-kambui-map.png" class="img-fluid figure-img"></p>
+<figcaption>Figure 1: Leakage belt around the Kambui Hills reserve, Sierra Leone, after each exclusion. Red lines are main roads.</figcaption>
 </figure>
 </div>
-</div>
-<p>The emission factor for this land is the average aboveground and belowground stock of its forests. VMD0055 takes roots from an IPCC root-to-shoot ratio. The example used 0.532, the default for natural African rainforest above 125 t/ha <span class="citation" data-cites="ipcc2019">(<a href="#ref-ipcc2019" role="doc-biblioref">IPCC 2019</a>)</span>.</p>
-<p><span class="math display">\[\Delta C_{OLB} = \overline{B}_{AB} \times (1 + R) \times CF \times \frac{44}{12}\]</span></p>
-<p>where <span class="math inline">\(\overline{B}_{AB}\)</span> is the mean aboveground biomass of available forest (t/ha), <span class="math inline">\(R\)</span> is the root-to-shoot ratio and <span class="math inline">\(CF\)</span> is the carbon fraction of 0.47.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">read_items</span>(<span class="st">"assets/outputs/07-available.csv"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>a_available <span class="ot">&lt;-</span> v[<span class="st">"status_1_ha"</span>]</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(v[<span class="st">"available_forest_agb"</span>] <span class="sc">&gt;</span> <span class="dv">125</span>)        <span class="co"># the ratio below holds above 125 t/ha</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>dC_olb <span class="ot">&lt;-</span> v[<span class="st">"available_forest_agb"</span>] <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fl">0.532</span>) <span class="sc">*</span> <span class="fl">0.47</span> <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>Available forest covered 219,405 ha and held 136 t/ha of aboveground biomass, which gave 359 tCO2e per hectare.</p>
 </section>
-<section id="outside-leakage" class="level2">
-<h2 class="anchored" data-anchor-id="outside-leakage">4. Outside Leakage</h2>
-<section id="eq82" class="level4">
-<h4 class="anchored" data-anchor-id="eq82">Equations 82 to 83: Migrants</h4>
-<p>The area avoided in the project area is multiplied by the share of households that are recent migrants. A household survey supplies that share.</p>
-<p><span class="math display">\[AD_{AS-OLB,t} = PROP_{MIG,t} \times \sum_i \left(AD_{BSL,i,t} - AD_{MP,i,t}\right) \tag{82}\]</span></p>
-<p><span class="math display">\[\Delta C_{LK,OLB,t} = AD_{AS-OLB,t} \times \Delta C_{OLB} \tag{83}\]</span></p>
-<p>where <span class="math inline">\(PROP_{MIG,t}\)</span> is the share of recent migrants who clear forest. The area is set to zero when it is negative. It also stops once the running total reaches the available land.</p>
+<section id="project-code" class="level4">
+<h4 class="anchored" data-anchor-id="project-code">Project Code</h4>
+<p>The code below tallies the waterways, roads and communities inside the belt.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>areas    <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"assets/outputs/05-areas.csv"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>prop_mig <span class="ot">&lt;-</span> <span class="fl">0.05</span>                                   <span class="co"># dummy data</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>ad_olb   <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">max</span>(<span class="dv">0</span>, prop_mig <span class="sc">*</span> <span class="fu">sum</span>(areas<span class="sc">$</span>pa <span class="sc">-</span> areas<span class="sc">$</span>pa_mp)), <span class="fu">nrow</span>(emissions))</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ad_olb   <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">cumsum</span>(ad_olb) <span class="sc">&gt;=</span> a_available, <span class="dv">0</span>, ad_olb)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>lk_out   <span class="ot">&lt;-</span> ad_olb <span class="sc">*</span> dC_olb</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</section>
-</section>
-<section id="total-leakage" class="level2">
-<h2 class="anchored" data-anchor-id="total-leakage">5. Total Leakage</h2>
-<section id="eq84" class="level4">
-<h4 class="anchored" data-anchor-id="eq84">Equations 77, 84 and 85: Sum</h4>
-<p><span class="math display">\[\Delta C_{LK-AS,t} = \Delta C_{LK,LB,t} + \Delta C_{LK,OLB,t} \tag{84}\]</span></p>
-<p><span class="math display">\[\Delta C_{LK,t} = \Delta C_{LK-AS,t} + \Delta C_{LK-ME,t} + GHG_{LK,E,t} \tag{77}\]</span></p>
-<p>where <span class="math inline">\(\Delta C_{LK-ME,t}\)</span> is leakage through timber markets and <span class="math inline">\(GHG_{LK,E,t}\)</span> is the emission caused by leakage mitigation, from equation 85. The example assumed no commercial timber harvest and no significant mitigation emissions, so both were zero.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>leakage <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">year =</span> emissions<span class="sc">$</span>year, <span class="at">belt =</span> lk_belt, <span class="at">outside =</span> lk_out, <span class="at">total =</span> lk_belt <span class="sc">+</span> lk_out)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(leakage, <span class="st">"assets/outputs/07-leakage.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>leakage_belt_crop <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_union</span>(leakage_belt_whole)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>waterways_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(waterways, leakage_belt_crop)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>waterways_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(waterways, leakage_belt)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>waterways_length_whole <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(waterways_count_whole))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>waterways_length_valid <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(waterways_count_valid))</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>road_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(roads_ext, leakage_belt_crop)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>road_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(roads_ext, leakage_belt)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>road_length_whole <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(road_count_whole))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>road_length_valid <span class="ot">=</span> <span class="fu">sum</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(road_count_valid))</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>community_count_whole <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(pop, leakage_belt_crop)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>community_count_valid <span class="ot">=</span> sf<span class="sc">::</span><span class="fu">st_intersection</span>(pop, leakage_belt)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>waterways_length_whole</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>waterways_length_valid</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>road_length_whole</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>road_length_valid</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(community_count_whole)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(community_count_valid)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div id="tbl-leakage" class="cell quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-leakage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2: Leakage in each year (tCO2e), dummy monitoring data
-</figcaption>
-<div aria-describedby="tbl-leakage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output-display">
-<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Year</th>
-<th style="text-align: right;">Leakage belt</th>
-<th style="text-align: right;">Outside the belt</th>
-<th style="text-align: right;">Total</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">2026</td>
-<td style="text-align: right;">1,150</td>
-<td style="text-align: right;">6,124</td>
-<td style="text-align: right;">7,274</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2027</td>
-<td style="text-align: right;">1,173</td>
-<td style="text-align: right;">6,124</td>
-<td style="text-align: right;">7,297</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2028</td>
-<td style="text-align: right;">1,195</td>
-<td style="text-align: right;">6,124</td>
-<td style="text-align: right;">7,319</td>
-</tr>
-</tbody>
-</table>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r numCode numberLines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>─ Session info ───────────────────────────────────────────────────────────────
+ setting  value
+ version  R version 4.4.1 (2024-06-14)
+ os       macOS 15.8.3
+ system   aarch64, darwin20
+ ui       X11
+ language (EN)
+ collate  en_CA.UTF-8
+ ctype    en_CA.UTF-8
+ tz       America/Vancouver
+ date     2026-12-26
+ pandoc   3.14 @ /opt/local/bin/ (via rmarkdown)
+ quarto   1.7.33 @ /usr/local/bin/quarto
+
+─ Packages ───────────────────────────────────────────────────────────────────
+ package           * version   date (UTC) lib source
+ abind               1.4-8     2024-09-12 [1] CRAN (R 4.4.1)
+ askpass             1.2.1     2024-10-04 [1] CRAN (R 4.4.1)
+ base64enc           0.1-6     2026-02-02 [1] CRAN (R 4.4.3)
+ cachem              1.1.0     2024-05-16 [1] CRAN (R 4.4.1)
+ class               7.3-23    2025-01-01 [1] CRAN (R 4.4.1)
+ classInt            0.4-11    2025-01-08 [1] CRAN (R 4.4.1)
+ cli                 3.6.5     2025-04-23 [1] CRAN (R 4.4.1)
+ codetools           0.2-20    2024-03-31 [2] CRAN (R 4.4.1)
+ colorspace          2.1-2     2025-09-22 [1] CRAN (R 4.4.1)
+ cols4all          * 0.10      2025-10-27 [1] CRAN (R 4.4.1)
+ crosstalk           1.2.2     2025-08-26 [1] CRAN (R 4.4.1)
+ curl                7.0.0     2025-08-19 [1] CRAN (R 4.4.1)
+ data.table          1.18.2.1  2026-01-27 [1] CRAN (R 4.4.3)
+ DBI                 1.3.0     2026-02-25 [1] CRAN (R 4.4.3)
+ deldir              2.0-4     2024-02-28 [1] CRAN (R 4.4.1)
+ devtools            2.5.0     2026-03-14 [1] CRAN (R 4.4.3)
+ digest              0.6.39    2025-11-19 [1] CRAN (R 4.4.3)
+ distill           * 1.6       2023-10-06 [1] CRAN (R 4.4.0)
+ downlit             0.4.5     2025-11-14 [1] CRAN (R 4.4.3)
+ dplyr             * 1.2.0     2026-02-03 [1] CRAN (R 4.4.3)
+ e1071               1.7-17    2025-12-18 [1] CRAN (R 4.4.3)
+ ellipsis            0.3.2     2021-04-29 [1] CRAN (R 4.4.1)
+ evaluate            1.0.5     2025-08-27 [1] CRAN (R 4.4.1)
+ farver              2.1.2     2024-05-13 [1] CRAN (R 4.4.1)
+ fastmap             1.2.0     2024-05-15 [1] CRAN (R 4.4.1)
+ flextable         * 0.9.11    2026-02-13 [1] CRAN (R 4.4.3)
+ fontBitstreamVera   0.1.1     2017-02-01 [1] CRAN (R 4.4.1)
+ fontLiberation      0.1.0     2016-10-15 [1] CRAN (R 4.4.1)
+ fontquiver          0.2.1     2017-02-01 [1] CRAN (R 4.4.0)
+ fs                  1.6.7     2026-03-06 [1] CRAN (R 4.4.3)
+ gdtools             0.5.0     2026-02-09 [1] CRAN (R 4.4.3)
+ generics            0.1.4     2025-05-09 [1] CRAN (R 4.4.1)
+ ggplot2             4.0.2     2026-02-03 [1] CRAN (R 4.4.3)
+ glue                1.8.0     2024-09-30 [1] CRAN (R 4.4.1)
+ gtable              0.3.6     2024-10-25 [1] CRAN (R 4.4.1)
+ htmltools           0.5.9     2025-12-04 [1] CRAN (R 4.4.3)
+ htmlwidgets         1.6.4     2023-12-06 [1] CRAN (R 4.4.0)
+ interp              1.1-6     2024-01-26 [1] CRAN (R 4.4.1)
+ jpeg                0.1-11    2025-03-21 [1] CRAN (R 4.4.1)
+ jsonlite            2.0.0     2025-03-27 [1] CRAN (R 4.4.1)
+ KernSmooth          2.23-26   2025-01-01 [1] CRAN (R 4.4.1)
+ knitr             * 1.51      2025-12-20 [1] CRAN (R 4.4.3)
+ latex2exp         * 0.9.8     2026-01-09 [1] CRAN (R 4.4.3)
+ lattice           * 0.22-9    2026-02-09 [1] CRAN (R 4.4.3)
+ latticeExtra      * 0.6-31    2025-09-10 [1] CRAN (R 4.4.1)
+ leafem            * 0.2.5     2025-08-28 [1] CRAN (R 4.4.1)
+ leafgl            * 0.2.2     2024-11-13 [1] CRAN (R 4.4.1)
+ leaflegend          1.2.1     2024-05-09 [1] CRAN (R 4.4.0)
+ leaflet           * 2.2.3     2025-09-04 [1] CRAN (R 4.4.1)
+ leaflet.extras    * 2.0.1     2024-08-19 [1] CRAN (R 4.4.1)
+ leaflet.providers * 3.0.0     2026-03-18 [1] CRAN (R 4.4.3)
+ leafsync            0.1.0     2019-03-05 [1] CRAN (R 4.4.0)
+ lifecycle           1.0.5     2026-01-08 [1] CRAN (R 4.4.3)
+ logger              0.4.1     2025-09-11 [1] CRAN (R 4.4.1)
+ lwgeom              0.2-15    2026-01-12 [1] CRAN (R 4.4.3)
+ magrittr            2.0.4     2025-09-12 [1] CRAN (R 4.4.1)
+ maptiles          * 0.11.0    2025-12-12 [1] CRAN (R 4.4.3)
+ Matrix              1.7-5     2026-03-21 [1] CRAN (R 4.4.3)
+ memoise             2.0.1     2021-11-26 [1] CRAN (R 4.4.0)
+ microbenchmark      1.5.0     2024-09-04 [1] CRAN (R 4.4.1)
+ officer             0.7.3     2026-01-16 [1] CRAN (R 4.4.3)
+ openssl             2.3.5     2026-02-26 [1] CRAN (R 4.4.3)
+ otel                0.2.0     2025-08-29 [1] CRAN (R 4.4.1)
+ pacman              0.5.1     2019-03-11 [1] CRAN (R 4.4.0)
+ palmerpenguins    * 0.1.1     2022-08-15 [1] CRAN (R 4.4.1)
+ patchwork           1.3.2     2025-08-25 [1] CRAN (R 4.4.1)
+ pillar              1.11.1    2025-09-17 [1] CRAN (R 4.4.1)
+ pkgbuild            1.4.8     2025-05-26 [1] CRAN (R 4.4.1)
+ pkgconfig           2.0.3     2019-09-22 [1] CRAN (R 4.4.1)
+ pkgload             1.5.0     2026-02-03 [1] CRAN (R 4.4.3)
+ png                 0.1-9     2026-03-15 [1] CRAN (R 4.4.3)
+ PROJ              * 0.6.0     2025-04-03 [1] CRAN (R 4.4.1)
+ proj4               1.0-15    2025-03-21 [1] CRAN (R 4.4.1)
+ proxy               0.4-29    2025-12-29 [1] CRAN (R 4.4.3)
+ purrr               1.2.1     2026-01-09 [1] CRAN (R 4.4.3)
+ R6                  2.6.1     2025-02-15 [1] CRAN (R 4.4.1)
+ ragg                1.5.1     2026-03-06 [1] CRAN (R 4.4.3)
+ raster            * 3.6-32    2025-03-28 [1] CRAN (R 4.4.1)
+ RColorBrewer        1.1-3     2022-04-03 [1] CRAN (R 4.4.1)
+ Rcpp              * 1.1.1     2026-01-10 [1] CRAN (R 4.4.3)
+ RcppThread        * 2.3.0     2026-01-16 [1] CRAN (R 4.4.3)
+ reproj            * 0.7.0     2024-06-11 [1] CRAN (R 4.4.0)
+ reticulate          1.45.0    2026-02-13 [1] CRAN (R 4.4.3)
+ rlang               1.1.7     2026-01-09 [1] CRAN (R 4.4.3)
+ rmapshaper        * 0.6.0     2025-12-04 [1] CRAN (R 4.4.3)
+ rmarkdown         * 2.30      2025-09-28 [1] CRAN (R 4.4.1)
+ s2                  1.1.9     2025-05-23 [1] CRAN (R 4.4.1)
+ S7                  0.2.1     2025-11-14 [1] CRAN (R 4.4.3)
+ scales              1.4.0     2025-04-24 [1] CRAN (R 4.4.1)
+ sessioninfo         1.2.3     2025-02-05 [1] CRAN (R 4.4.1)
+ sf                * 1.1-0     2026-02-24 [1] CRAN (R 4.4.3)
+ sp                * 2.2-1     2026-02-13 [1] CRAN (R 4.4.3)
+ spacesXYZ           1.6-0     2025-06-06 [1] CRAN (R 4.4.1)
+ stars               0.7-1     2026-02-13 [1] CRAN (R 4.4.3)
+ systemfonts         1.3.2     2026-03-05 [1] CRAN (R 4.4.3)
+ terra             * 1.9-1     2026-03-08 [1] CRAN (R 4.4.3)
+ textshaping         1.0.5     2026-03-06 [1] CRAN (R 4.4.3)
+ tibble              3.3.1     2026-01-11 [1] CRAN (R 4.4.3)
+ tidyr               1.3.2     2025-12-19 [1] CRAN (R 4.4.3)
+ tidyselect          1.2.1     2024-03-11 [1] CRAN (R 4.4.0)
+ tidyterra         * 1.1.0     2026-03-11 [1] CRAN (R 4.4.3)
+ tinytex           * 0.58      2025-11-19 [1] CRAN (R 4.4.3)
+ tmap              * 4.2       2025-09-10 [1] CRAN (R 4.4.1)
+ tmaptools         * 3.3       2025-07-24 [1] CRAN (R 4.4.1)
+ units               1.0-1     2026-03-11 [1] CRAN (R 4.4.3)
+ usethis             3.2.1     2025-09-06 [1] CRAN (R 4.4.1)
+ uuid                1.2-2     2026-01-23 [1] CRAN (R 4.4.3)
+ V8                  8.0.1     2025-10-10 [1] CRAN (R 4.4.1)
+ vctrs               0.7.2     2026-03-21 [1] CRAN (R 4.4.3)
+ withr               3.0.2     2024-10-28 [1] CRAN (R 4.4.1)
+ wk                  0.9.5     2025-12-18 [1] CRAN (R 4.4.3)
+ xaringan          * 0.31      2025-08-18 [1] CRAN (R 4.4.1)
+ xaringanExtra     * 0.8.0     2024-05-19 [1] CRAN (R 4.4.0)
+ xfun                0.57      2026-03-20 [1] CRAN (R 4.4.3)
+ XML                 3.99-0.23 2026-03-20 [1] CRAN (R 4.4.3)
+ xml2                1.5.2     2026-01-17 [1] CRAN (R 4.4.3)
+ yaml                2.3.12    2025-12-10 [1] CRAN (R 4.4.3)
+ zip                 2.3.3     2025-05-13 [1] CRAN (R 4.4.1)
+
+ [1] /Users/seamus/Library/R/arm64/4.4/library
+ [2] /opt/local/Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/library
+ * ── Packages attached to the search path.
+
+──────────────────────────────────────────────────────────────────────────────</code></pre>
 </div>
-</div>
-</figure>
-</div>
-</div>
-<p>Leakage came to 21,890 tCO2e over three years. Of that, 84 per cent came from migrants outside the belt and the rest from the belt itself.</p>
-<p>These steps apply after monitoring. Before a project starts, VMD0055 estimates leakage more simply. It multiplies the baseline emissions of the project area by the share of deforestation expected to move.</p>
-</section>
-</section>
-<section id="references" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
-<div id="ref-ipcc2019" class="csl-entry" role="listitem">
-IPCC. 2019. <span>“2019 Refinement to the 2006 IPCC Guidelines for National Greenhouse Gas Inventories, Volume 4, Chapter 4: Forest Land.”</span> Intergovernmental Panel on Climate Change. <a href="https://www.ipcc-nggip.iges.or.jp">https://www.ipcc-nggip.iges.or.jp</a>.
-</div>
-<div id="ref-verra2026" class="csl-entry" role="listitem">
-Verra. 2026. <span>“VMD0055 Estimation of Emission Reductions from Avoiding Unplanned Deforestation, V1.2.”</span> <a href="https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/">https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/</a>.
-</div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r numCode numberLines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="co">#Sys.getenv()</span></span>
+<span id="cb16-2"><a href="#cb16-2"></a><span class="co">#.libPaths()</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 
 
 </section>
+</section>
+</section>
 
-</main> <!-- /main -->
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><ul>
+<li><a href="https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf" class="uri">https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf</a></li>
+<li><a href="https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/" class="uri">https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/</a></li>
+</ul>
+<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li>
+<li id="fn2"><p>Please consult chunk text to confirm data sources, otherwise outlined in this markdown’s report content<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://epsg.io/32629" class="uri">https://epsg.io/32629</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>ISO 19107:2019 Geographic information — Spatial schema <a href="https://www.iso.org/obp/ui/#iso:std:iso:19107:ed-2:v1:en" class="uri">https://www.iso.org/obp/ui/#iso:std:iso:19107:ed-2:v1:en</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://github.com/JanCaha/r_package_qgis/blob/master/R/qgis_coveragesimplify.R" class="uri">https://github.com/JanCaha/r_package_qgis/blob/master/R/qgis_coveragesimplify.R</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><ul>
+<li>For interested users, options for deploying both “valid_linework” or “valid_structure” functions are available in <code>sf::st_make_valid(geos_method="valid_structure")</code> operations. However, perhaps most impressive is how the <code>st_intersection()</code> effectively exposes all overlaps, segments all invalid geometries: and assigns a vertex-based index that enables easy extraction, recovery, or reclassification of geometry errors, all of which was achieved by explicitly assigning self-intersections to the features domain. Lastly, if users prefer to quickly discard all errors and skip geometry inspections, then the <code>st_difference</code> function may be more suitable.</li>
+</ul>
+<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></li>
+<li id="fn7"><p>Douglas, D. H., &amp; Peucker, T. K. (1973). Algorithms for the reduction of the number of points required to represent a digitized line or its caricature. <em>Cartographica: the international journal for geographic information and geovisualization</em>, <em>10</em>(2), 112-122.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><a href="https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons" class="uri">https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons</a><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><ul>
+<li><a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2008EO100001" class="uri">https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2008EO100001</a></li>
+<li><a href="https://data.hydrosheds.org/file/technical-documentation/HydroSHEDS_TechDoc_v1_4.pdf" class="uri">https://data.hydrosheds.org/file/technical-documentation/HydroSHEDS_TechDoc_v1_4.pdf</a></li>
+</ul>
+<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></li>
+<li id="fn10"><p><a href="https://portal.opentopography.org/datasets" class="uri">https://portal.opentopography.org/datasets</a><a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

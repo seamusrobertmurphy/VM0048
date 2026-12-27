@@ -9,3 +9,9 @@
 glance_training.csv
 data/leakage/
 data/kambui/
+data/
+assets/LEAKAGE/
+assets/RISK/
+assets/LULC/outputs/
+temp/
+._*

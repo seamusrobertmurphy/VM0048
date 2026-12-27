@@ -1,23 +1,19 @@
 ---
 title: "VM0048: Consolidated Methodology Guide"
-toc: false
 listing:
-  id: chapters
   contents: landing.yml
   type: default
   sort: false
-  categories: false
 ---
 
-Guide to Verra's [VM0048 (V1.0)](https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf) methodology for reducing deforestation, and its module [VMD0055 (V1.2)](https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/) for unplanned deforestation. The main equations are worked in R and Python on a demonstration project in the Kambui Hills of Sierra Leone. Maps come from public data, and dummy values are labelled.
+:::: {#my-listing}
+::: listing
+Guide to Verra's VM0048 consolidated methodology and VMD0055-compliant emissions reporting:
 
-1.  **Project Boundaries.** The province, project area and leakage belt are mapped.
+1.  Baseline Calculation: We perform comprehensive baseline emissions calculations using workflows for satellite-based forest monitoring. Our workflow uses Google Earth Engine to process Landsat Collection-2 Analysis-Ready-Data, including cloud-masking and atmospheric corrections.
 
-2.  **Baseline Deforestation.** The past deforestation of the province is estimated from a sample, then shared among its forests by risk.
+2.  Deforestation Risk & Spatial Modeling: We design and implement deforestation risk mapping and spatial covariate index development. This includes analyzing spatial data like roads, settlements, and slope to support accurate emissions accounting.
 
-3.  **Carbon Accounting.** Carbon stocks are combined with deforested areas to give baseline and project emissions, after a deduction for uncertainty.
-
-4.  **Leakage and Credits.** Displaced clearing and the buffer are subtracted, which gives the credits that a project may claim in each year.
-
-::: {#chapters}
+3.  Leakage Analysis: We delineate VMD0055-compliant leakage belts and perform masking to exclude areas ineligible for leakage accounting, such as steep slopes or protected lands.
 :::
+::::

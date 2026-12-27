@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8987a4013c7d32149bbebdfab0c5f788.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-515bece78763c7e4fbe7aeeb54ec9203.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,7 +71,7 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-chapters .list');
+    const listingTargetEl = window.document.querySelector('#listing-listing .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
@@ -84,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-chapters'] = new List('listing-chapters', options);
+    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -129,11 +129,10 @@ window.Quarto = {
 </script>
 
 <meta property="og:title" content="VM0048: Consolidated Methodology Guide – VM0048">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0048/assets/outputs/01-boundaries.png">
+<meta property="og:image" content="https://seamusrobertmurphy.github.io/VM0048/assets/outputs/baseline-icon-b.png">
 <meta property="og:site_name" content="VM0048">
-<meta property="og:image:height" content="1035">
-<meta property="og:image:width" content="1650">
+<meta property="og:image:height" content="746">
+<meta property="og:image:width" content="1448">
 </head>
 
 <body class="nav-sidebar docked nav-fixed fullcontent quarto-light">
@@ -158,10 +157,6 @@ window.Quarto = {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./boundaries.html"> 
-<span class="menu-text">Boundaries</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./baseline.html"> 
 <span class="menu-text">Baseline</span></a>
   </li>  
@@ -170,24 +165,12 @@ window.Quarto = {
 <span class="menu-text">Risk</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./stocks.html"> 
-<span class="menu-text">Stocks</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./uncertainty.html"> 
-<span class="menu-text">Uncertainty</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./emissions.html"> 
-<span class="menu-text">Emissions</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="./leakage.html"> 
 <span class="menu-text">Leakage</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./credits.html"> 
-<span class="menu-text">Credits</span></a>
+    <a class="nav-link" href="./uncertainty.html"> 
+<span class="menu-text">Uncertainty</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -241,12 +224,6 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./boundaries.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Boundaries</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./baseline.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Baseline</span></a>
   </div>
@@ -259,32 +236,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./stocks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Stocks</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./uncertainty.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Uncertainty</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./emissions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Emissions</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./leakage.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Leakage</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./credits.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Credits</span></a>
+  <a href="./uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Uncertainty</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -338,58 +297,40 @@ window.Quarto = {
 </header>
 
 
-<p>Guide to Verra’s <a href="https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf">VM0048 (V1.0)</a> methodology for reducing deforestation, and its module <a href="https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/">VMD0055 (V1.2)</a> for unplanned deforestation. The main equations are worked in R and Python on a demonstration project in the Kambui Hills of Sierra Leone. Maps come from public data, and dummy values are labelled.</p>
+<div id="my-listing">
+<div class="listing">
+<p>Guide to Verra’s VM0048 consolidated methodology and VMD0055-compliant emissions reporting:</p>
 <ol type="1">
-<li><p><strong>Project Boundaries.</strong> The province, project area and leakage belt are mapped.</p></li>
-<li><p><strong>Baseline Deforestation.</strong> The past deforestation of the province is estimated from a sample, then shared among its forests by risk.</p></li>
-<li><p><strong>Carbon Accounting.</strong> Carbon stocks are combined with deforested areas to give baseline and project emissions, after a deduction for uncertainty.</p></li>
-<li><p><strong>Leakage and Credits.</strong> Displaced clearing and the buffer are subtracted, which gives the credits that a project may claim in each year.</p></li>
+<li><p>Baseline Calculation: We perform comprehensive baseline emissions calculations using workflows for satellite-based forest monitoring. Our workflow uses Google Earth Engine to process Landsat Collection-2 Analysis-Ready-Data, including cloud-masking and atmospheric corrections.</p></li>
+<li><p>Deforestation Risk &amp; Spatial Modeling: We design and implement deforestation risk mapping and spatial covariate index development. This includes analyzing spatial data like roads, settlements, and slope to support accurate emissions accounting.</p></li>
+<li><p>Leakage Analysis: We delineate VMD0055-compliant leakage belts and perform masking to exclude areas ineligible for leakage accounting, such as steep slopes or protected lands.</p></li>
 </ol>
-<div id="listing-chapters" class="quarto-listing quarto-listing-container-default">
+</div>
+</div>
+
+
+
+
+<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798334024000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2361">
-<div class="thumbnail"><a href="./boundaries.html" class="no-external">
-
-<img loading="lazy" src="assets/outputs/01-boundaries.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./boundaries.html" class="no-external">Project Boundaries</a>
-</h3>
-<div class="delink listing-description"><a href="./boundaries.html" class="no-external">
-<p>The province, project area and leakage belt, mapped from public data.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./boundaries.html" class="no-external">
-<div class="listing-date">
-Dec 26, 2026
-</div>
-<div class="listing-author">
-Seamus Murphy
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798334023980" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1455">
+<div class="quarto-post image-right" data-index="0" data-categories="QmFzZWxpbmU=" data-listing-date-sort="1735977600000" data-listing-file-modified-sort="1798337618760" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="40" data-listing-word-count-sort="7822">
 <div class="thumbnail"><a href="./baseline.html" class="no-external">
 
-<img loading="lazy" src="assets/outputs/02-forest-change.png" class="thumbnail-image">
+<img loading="lazy" src="assets/outputs/baseline-icon-b.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./baseline.html" class="no-external">Baseline Activity Data</a>
+<a href="./baseline.html" class="no-external">Baseline Emissions</a>
 </h3>
 <div class="delink listing-description"><a href="./baseline.html" class="no-external">
-<p>Yearly deforestation of the province from a stratified sample, equations 89 to 98.</p>
+<p>A workflow for deriving baseline emissions from reference period compliant the VM0048 (V1.0) consolidated methodology.</p>
 </a></div>
 </div>
 <div class="metadata">
 <a href="./baseline.html" class="no-external">
 <div class="listing-date">
-Dec 26, 2026
+Jan 4, 2025
 </div>
 <div class="listing-author">
 Seamus Murphy
@@ -397,10 +338,10 @@ Seamus Murphy
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798334023990" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2343">
+<div class="quarto-post image-right" data-index="1" data-categories="Umlzaw==" data-listing-date-sort="1735977600000" data-listing-file-modified-sort="1798337618760" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2029">
 <div class="thumbnail"><a href="./deforisk.html" class="no-external">
 
-<img loading="lazy" src="assets/outputs/03-risk-map.png" class="thumbnail-image">
+<img loading="lazy" src="assets/outputs/deforisk-icon.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
@@ -408,13 +349,13 @@ Seamus Murphy
 <a href="./deforisk.html" class="no-external">Deforestation Risk</a>
 </h3>
 <div class="delink listing-description"><a href="./deforisk.html" class="no-external">
-<p>The provincial rate shared among forests with Verra’s allocation tool VT0007.</p>
+<p>A workflow for deriving jurisdictional allocated deforestation risk mapping compliant with Verra’s VMD0055 (V1.2) module.</p>
 </a></div>
 </div>
 <div class="metadata">
 <a href="./deforisk.html" class="no-external">
 <div class="listing-date">
-Dec 26, 2026
+Jan 4, 2025
 </div>
 <div class="listing-author">
 Seamus Murphy
@@ -422,124 +363,24 @@ Seamus Murphy
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798334023990" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="892">
-<div class="thumbnail"><a href="./stocks.html" class="no-external">
-
-<img loading="lazy" src="assets/outputs/card-stocks.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./stocks.html" class="no-external">Carbon Stocks</a>
-</h3>
-<div class="delink listing-description"><a href="./stocks.html" class="no-external">
-<p>Carbon held before and after clearing, equation 3.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./stocks.html" class="no-external">
-<div class="listing-date">
-Dec 26, 2026
-</div>
-<div class="listing-author">
-Seamus Murphy
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="4" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798334023990" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1414">
-<div class="thumbnail"><a href="./uncertainty.html" class="no-external">
-
-<img loading="lazy" src="assets/outputs/card-uncertainty.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./uncertainty.html" class="no-external">Uncertainty</a>
-</h3>
-<div class="delink listing-description"><a href="./uncertainty.html" class="no-external">
-<p>Deductions for imprecise stocks and areas, equations 4 to 11 and 42 to 52.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./uncertainty.html" class="no-external">
-<div class="listing-date">
-Dec 26, 2026
-</div>
-<div class="listing-author">
-Seamus Murphy
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="5" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798334024000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="703">
-<div class="thumbnail"><a href="./emissions.html" class="no-external">
-
-<img loading="lazy" src="assets/outputs/card-emissions.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./emissions.html" class="no-external">Emissions</a>
-</h3>
-<div class="delink listing-description"><a href="./emissions.html" class="no-external">
-<p>Baseline and project emissions in each year, equations 12 to 19, 53 and 54.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./emissions.html" class="no-external">
-<div class="listing-date">
-Dec 26, 2026
-</div>
-<div class="listing-author">
-Seamus Murphy
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="6" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798334023990" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1422">
+<div class="quarto-post image-right" data-index="2" data-categories="TGVha2FnZQ==" data-listing-date-sort="1736323200000" data-listing-file-modified-sort="1798337618780" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="29" data-listing-word-count-sort="5784">
 <div class="thumbnail"><a href="./leakage.html" class="no-external">
 
-<img loading="lazy" src="assets/outputs/07-available.png" class="thumbnail-image">
+<img loading="lazy" src="assets/outputs/leakage-icon.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./leakage.html" class="no-external">Leakage</a>
+<a href="./leakage.html" class="no-external">Leakage Belt</a>
 </h3>
 <div class="delink listing-description"><a href="./leakage.html" class="no-external">
-<p>Displaced clearing inside and outside the belt, equations 77 to 85.</p>
+<p>Geospatial methodology to delineate a VMD0055-compliant leakage belt, including procedural guidelines for meeting the VM0048 standard, an overview of data sources and their qualifying criteria, and methodological recommendations for data processing tasks and reporting accuracy metrics.</p>
 </a></div>
 </div>
 <div class="metadata">
 <a href="./leakage.html" class="no-external">
 <div class="listing-date">
-Dec 26, 2026
-</div>
-<div class="listing-author">
-Seamus Murphy
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="7" data-listing-date-sort="1798272000000" data-listing-file-modified-sort="1798334023990" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="836">
-<div class="thumbnail"><a href="./credits.html" class="no-external">
-
-<img loading="lazy" src="assets/outputs/card-credits.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./credits.html" class="no-external">Buffer and Credits</a>
-</h3>
-<div class="delink listing-description"><a href="./credits.html" class="no-external">
-<p>The risk rating, the buffer and the credits issued, equations 86 to 88.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./credits.html" class="no-external">
-<div class="listing-date">
-Dec 26, 2026
+Jan 8, 2025
 </div>
 <div class="listing-author">
 Seamus Murphy
@@ -549,12 +390,7 @@ Seamus Murphy
 </div>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
-</div>
-
-
-
-
-</main> <!-- /main -->
+</div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

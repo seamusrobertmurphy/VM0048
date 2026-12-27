@@ -1,312 +1,505 @@
 ---
 title: "VM0048: Deforestation Risk Allocation"
-date: 2026-12-26
+date: 2025-01-04
 author: 
   - name: Seamus Murphy
     orcid: 0000-0002-1792-0351 
     email: seamusrobertmurphy@gmail.com
 abstract: > 
-  Shares the baseline deforestation of Eastern Province, Sierra Leone, among its forests with Verra's allocation tool VT0007 (V1.0), as required by the [VMD0055 (V1.2)](https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/) module.
+  A workflow for deriving jurisdictional risk-allocated deforestation mapping compliant with Verra's [VMD0055 (V1.2)](https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/) module and the [VM0048 (V1.0)](https://verra.org/wp-content/uploads/2023/11/VM0048-Reducing-Emissions-from-Deforestation-and-Forest-Degradation-v1.0-1-1.pdf) consolidated methodology. This includes baseline estimates of forest change and jurisdictional allocated deforestation.
 keywords:
-  - Deforestation risk
-  - VT0007
-  - Allocation
+  - REDD+
+  - VCS
+  - Verra
+  - Carbon verification
+  - Jurisdictional
 format: 
   html:
     toc: true
     toc-location: right
     toc-title: "**Contents**"
-    toc-depth: 4
+    toc-depth: 5
     toc-expand: 4
-    theme: [cosmo, styles.scss]
+    theme: [minimal, styles.scss]
 highlight-style: github
 df-print: kable
 bibliography: references.bib
 engine: knitr
 ---
 
-{{< include _setup.qmd >}}
+```{r setup}
+#| warning: false
+#| message: false
+#| error: false
+#| include: false
+#| echo: false
+
+#devtools::install_github("r-spatial/sf", configure.args = c("--with-gdal-config=/opt/local/bin/gdal-config", "--with-proj-include=/opt/local/lib/proj9/include", "--with-proj-lib=/opt/local/lib/proj9/lib", "--with-geos-config=/opt/local/bin/geos-config"))
+
+#install.packages('terra', type="source", configure.args = c("--with-gdal-config=/opt/local/bin/gdal-config", "--with-proj-include=/opt/local/lib/proj9/include", "--with-proj-lib=/opt/local/lib/proj9/lib", "--with-geos-config=/opt/local/bin/geos-config"))
+
+
+pacman::p_load(
+  "animation",
+  "bibtex",
+  "BIOMASS",
+  "dataMaid",
+  "dplyr",
+  "extrafont",
+  "geodata",
+  "ggmap",
+  "htmltools",
+  "httr2",
+  "janitor",
+  "kableExtra",
+  "knitr",
+  "openxlsx",
+  "osmdata",
+  "PROJ",
+  "readxl", "reproj", "rtnorm", 
+  "sf",
+  "tinytex", "tune", "terra",
+  "useful", "webshot", "webshot2")
+
+knitr::opts_chunk$set(
+  echo = TRUE, 
+  message = FALSE, 
+  warning = FALSE,
+  error = TRUE, 
+  comment = NA, 
+  tidy.opts = list(
+    width.cutoff = 60)
+  ) 
+
+sf::sf_use_s2(use_s2 = FALSE)
+options(htmltools.dir.version = FALSE, 
+        htmltools.preserve.raw = FALSE)
+```
+
+```{css, echo=FALSE, class.source = 'foldable', eval=F}
+div.column {
+    display: inline-block;
+    vertical-align: top;
+    width: 50%;
+}
+```
 
 ## 1. Introduction
 
-A project receives part of the deforestation expected across its jurisdiction. VT0007 sets that part from a map of risk, in which forest near an edge is more likely to be cleared [@verraVT0007UnplannedDeforestation2021]. This chapter applies the tool's benchmark model to Eastern Province.
+This assessment develops a spatially explicit deforestation risk map and allocation framework for Kenema District, Sierra Leone, following Verra's VM0048 methodology requirements. The analysis integrates the baseline emissions estimates developed in the previous workflow with spatial risk modeling to allocate jurisdictional deforestation across the landscape based on empirically-derived risk factors.
 
-The tool runs twice. The testing stage learns from 2016 to 2020 and predicts 2021 to 2025, where the prediction can be checked. The application stage learns from all ten years and predicts 2026 to 2030, the baseline period of the project.
+This analysis focuses on Kenema District (6,221 km²), located in eastern Sierra Leone. The district encompasses diverse forest-agricultural landscapes within the Upper Guinea Forest biodiversity hotspot, representing typical West African deforestation pressures including:
 
-## 2. Risk Classes
+-   Agricultural expansion (primarily rice and cassava)
+-   Small-scale logging and charcoal production
+-   Road development and settlement expansion
+-   Mining activities (diamond and artisan mining)
 
-#### Equations 1 to 2: Class Limits {#eq1}
+## 2. Method
 
-The model needs one distance, the negligible risk threshold. It is the distance from the forest edge that contains 99.5 per cent of past deforestation. Forest beyond it forms class 1, the lowest risk. The remaining 29 classes narrow towards the edge in a geometric series.
+Four-step process:
 
-$$r = \left(\frac{LL_{max}}{LL_{min}}\right)^{1/29} \tag{1}$$
+1.  Covariate Development: Process infrastructure, demographic, and biophysical risk data layers
+2.  Statistical Evaluation: Check covariate magnitude to historical deforestation
+3.  Model Development: Empirically weighted risk model generation
+4.  Deforestation Allocation: Spatial distribution of baseline deforestation rates based on risk surfaces
 
-$$LL_c = LL_{min} \times r^{c} \tag{2}$$
+```{r}
+#| message: false
+#| warning: false
+#| error: false
+#| eval: true
+#| echo: true
+#| comment: NA
 
-where $LL_{max}$ is the pixel size of 30 m, $LL_{min}$ is the threshold and $LL_c$ is the lower limit of step $c$ (m).
-
-## 3. Expected Loss
-
-#### Equations 3 to 4: Quantity Adjustment {#eq3}
-
-Each class was combined with each of the three districts. The share of forest lost in each combination became the expected loss of every pixel in it. The total was then matched to the known quantity of deforestation.
-
-$$AR = \frac{ED}{MD} \tag{3}$$
-
-$$D_{adjusted} = AR \times D \tag{4}$$
-
-where $ED$ is the expected deforestation (ha), $MD$ is the deforestation in the model (ha) and $D$ is the expected loss in each pixel (ha). No pixel may lose more than its own 0.09 ha. The adjustment repeats until the two totals agree.
-
-```{python}
-#| label: risk
-#| eval: !expr '!file.exists("assets/outputs/03-risk.csv")'
-import numpy as np, pandas as pd, rasterio
-from scipy.ndimage import distance_transform_edt as edt
-
-def read(name):
-    with rasterio.open("data/kambui/%s.tif" % name) as d:
-        return d.read(1), d.profile
-
-fcbm, grid = read("fcbm")
-zone, _    = read("zone")
-state      = fcbm & 7
-div        = np.where(np.isin(zone % 10, [1, 2, 3]), zone % 10, 0)     # district inside the province
-land       = zone > 0
-ha         = 0.09
-
-# Forest and deforestation at the three dates, T1 = 2015, T2 = 2020, T3 = 2025
-f1, f2, f3 = state >= 4, state >= 6, state == 7
-lost_cal, lost_con, lost_hrp = f1 & ~f2, f2 & ~f3, f1 & ~f3
-
-def edge_distance(forest):                  # metres to the nearest non-forest pixel
-    return edt(forest).astype("float32") * 30
-
-d1, d2, d3 = (edge_distance(f) for f in (f1, f2, f3))
-
-# Negligible risk threshold: 99.5 per cent of the loss lies within this distance
-bins = np.arange(30, d1.max() + 60, 30)
-hist = np.histogram(d1[lost_hrp & (div > 0)], bins)[0]
-cum  = hist.cumsum() / hist.sum()
-i    = int(np.argmax(cum >= 0.995))
-nrt  = (bins[i] + bins[i + 1]) / 2
-
-# Equations 1 and 2 of VT0007: lower class limits in a geometric series from the threshold down to 30 m
-r      = (30 / nrt) ** (1 / 29)
-limits = nrt * r ** np.arange(0, 30)
-def vulnerability(dist, forest):            # 30 beside the edge, 1 beyond the threshold, 0 not forest
-    k = 30 - np.searchsorted(limits[:29][::-1], dist, side="right")
-    return np.where(forest, k, 0).astype("uint8")
-
-# Modelling regions join the class with the district, then take the share of forest that was lost
-def frequencies(v, lost):
-    region = v.astype("int32") * 1000 + div
-    use    = (v > 0) & (div > 0)
-    n      = np.bincount(region[use], minlength=31000)
-    return np.divide(np.bincount(region[use & lost], minlength=31000), n, out=np.zeros(31000), where=n > 0)
-
-def predict(v, freq):                       # hectares of expected loss per pixel, before adjustment
-    return (np.where(div > 0, freq[v.astype("int32") * 1000 + div], 0) * ha).astype("float32")
-
-def adjust(density, expected):              # equations 3 and 4, repeated until no pixel exceeds its size
-    first = None
-    while True:
-        ratio = expected / density.sum(dtype="float64")
-        first = first or ratio
-        if abs(ratio - 1) <= 1e-5:
-            return density, first
-        density = np.minimum(density * ratio, ha)
-
-# Testing stage: fit on 2015 to 2020, predict 2020 to 2025
-v1, v2, v3 = vulnerability(d1, f1), vulnerability(d2, f2), vulnerability(d3, f3)
-cal      = frequencies(v1, lost_cal)
-fit      = predict(v1, cal)
-test, ar_test = adjust(predict(v2, cal), (lost_con & (div > 0)).sum() * ha)
-
-# Coarse grid of 10 km cells lying wholly inside the province
-size = 333
-def cells(x):
-    n, m = (x.shape[0] // size) * size, (x.shape[1] // size) * size
-    return x[:n, :m].reshape(n // size, size, m // size, size).sum(axis=(1, 3), dtype="float64")
-whole = cells(div > 0) == size * size
-grid10 = pd.DataFrame({"calibration": cells(lost_cal & (div > 0))[whole] * ha, "fitted": cells(fit)[whole],
-                       "confirmation": cells(lost_con & (div > 0))[whole] * ha, "predicted": cells(test)[whole]})
-grid10.to_csv("assets/outputs/03-risk-test.csv", index=False)
-
-# Application stage: fit on 2015 to 2025, predict 2026 to 2030 and scale to the activity data
-ad     = pd.read_csv("assets/outputs/02-activity.csv").set_index("item")["value"]["ad_annual_ha"]
-hrp    = frequencies(v1, lost_hrp)
-risk, ar = adjust(predict(v3, hrp), ad * 5)
-risk   = risk / 5                           # hectares per pixel per year
-with rasterio.open("data/kambui/risk.tif", "w", **{**grid, "dtype": "float32", "predictor": 3}) as d:
-    d.write(risk.astype("float32"), 1)
-
-area, _  = read("area")
-degraded = (fcbm & 8) > 0
-rows = [("nrt_m", nrt), ("ratio", r), ("ar_test", ar_test), ("ar", ar), ("risk_total_ha", risk.sum(dtype="float64")),
-        ("forest_cells", int(whole.sum()))]
-for name, code in (("pa", 1), ("lb", 2)):
-    for stratum, mask in (("undisturbed", ~degraded), ("degraded", degraded)):
-        here = (area == code) & mask
-        rows += [("%s_%s_ha" % (name, stratum), risk[here].sum(dtype="float64"))]
-# Forest by zone, stratum and level of risk, used to sample the project later
-rate   = risk / ha * 100                    # per cent of the pixel expected to be lost in a year
-levels = {"High": rate >= 3, "Medium": (rate >= 1) & (rate < 3), "Low": rate < 1}
-strata = [(zn, fs, lv, ((area == code) & fm & lm).sum() * ha)
-          for zn, code in (("Project area", 1), ("Leakage belt", 2))
-          for fs, fm in (("Undisturbed forest", ~degraded), ("Degraded forest", degraded)) for lv, lm in levels.items()]
-pd.DataFrame(strata, columns=["zone", "forest", "risk", "area_ha"]).to_csv("assets/outputs/03-strata.csv", index=False)
-
-rows += [("lb_area_ha", (area == 2).sum() * ha), ("lb_outside_ha", ((area == 2) & (div == 0)).sum() * ha)]
-pd.DataFrame(rows, columns=["item", "value"]).to_csv("assets/outputs/03-risk.csv", index=False)
-pd.DataFrame({"class": np.arange(30, 0, -1), "lower": limits[::-1],
-              "lost": (np.bincount(v1[lost_hrp & (div > 0)], minlength=31) * ha)[30:0:-1],
-              "forest": (np.bincount(v1[f1 & (div > 0)], minlength=31) * ha)[30:0:-1]}).to_csv("assets/outputs/03-classes.csv", index=False)
+# Import & reproject to OSM grid systems
+# GADM version 4.1 administrative boundaries
+# https://gadm.org/download_country.html
+aoi_country = geodata::gadm(country="SLE", level=0, path="./assets/AOI") |> sf::st_as_sf() |> sf::st_transform("EPSG:3857")
+aoi_states_all = geodata::gadm(country="SLE", level=2, path="./assets/AOI") |> sf::st_as_sf() |>
+  dplyr::filter(NAME_1 == "Eastern") |> sf::st_transform("EPSG:3857")
+aoi_states  = aoi_states_all |> dplyr::filter(NAME_2 == "Kenema")
+crs_master = sf::st_crs(aoi_country)
+  
+# Total extent
+area_km2 = as.numeric(sf::st_area(sf::st_transform(aoi_states, 32629))) / 1e6
+cat("Study Area: Kenema District, Sierra Leone\n")
+cat("Study Area:", round(area_km2, 0), "km²\n")
 ```
 
 ```{r}
-#| include: false
-k <- read_items("assets/outputs/03-risk.csv")
-b <- read_items("assets/outputs/01-boundaries.csv")
-a <- read_items("assets/outputs/02-activity.csv")
-stopifnot(abs(k["risk_total_ha"] - a["ad_annual_ha"]) < 1)   # the map holds the whole provincial rate
-classes <- read.csv("assets/outputs/03-classes.csv")
-near <- sum(classes$lost[classes$lower < 100]) / sum(classes$lost)
+#| warning: false
+#| message: false
+#| echo: true
+#| eval: false
+#| comment: NA
+
+# Visualize AOI
+tmap::tmap_mode("view")
+tmap::tm_shape(aoi_country) + tmap::tm_borders(col="purple", lwd=2) +
+  tmap::tm_shape(aoi_states) + tmap::tm_borders(col="red", lwd=1) +
+  tmap::tm_scalebar(position=c("RIGHT", "BOTTOM"), text.size = .5) +
+  tmap::tm_title("AOI Jurisdictional Boundaries", size=.8) + 
+  tmap::tm_basemap("OpenTopoMap") 
 ```
 
-The threshold was `r num(k["nrt_m"])` m. Of all mapped loss, `r num(100 * near)` per cent began within 100 m of the forest edge in 2015.
-
 ```{r}
-#| label: fig-classes
-#| fig-cap: "Share of the 2015 forest lost by 2025, by distance to the forest edge"
 #| echo: false
-#| fig-height: 3.8
-d <- subset(classes, forest > 0)
-d$share <- 100 * d$lost / d$forest
-ggplot(d, aes(lower, share)) +
-  geom_line(colour = green, linewidth = 0.8) + geom_point(colour = green, size = 2) +
-  scale_y_continuous(limits = c(0, NA)) +
-  labs(x = "Lower limit of the distance class (m)", y = "Forest lost (%)") + theme_guide()
+
+knitr::include_graphics("./assets/MAPS/deforisk-aoi-map.png")
 ```
 
-```{python}
-#| label: map-risk
-#| eval: !expr '!file.exists("assets/outputs/03-risk-map.png")'
-#| code-fold: true
-#| code-summary: "Draw the maps"
-import json
-import matplotlib.pyplot as plt
-import numpy as np
-import rasterio
-from matplotlib.colors import ListedColormap
-from matplotlib.patches import Patch
+#### Area check
 
-def read(name):
-    with rasterio.open("data/kambui/%s.tif" % name) as d:
-        return d.read(1), d.transform
+The Food and Agriculture Organization defines forest as "land spanning more than 0.5 hectares with trees higher than 5 meters and a canopy cover of more than 10 percent, or trees able to reach these thresholds in situ" [@fao2018]. A real project would use the official national definition, with limits such as:
 
-def draw(ax, data, t, colours, window, step):      # map with coordinates in km, UTM zone 29N
-    r0, r1, c0, c1 = window
-    part = data[r0:r1:step, c0:c1:step]
-    box  = [(t.c + c0 * 30) / 1000, (t.c + c1 * 30) / 1000, (t.f - r1 * 30) / 1000, (t.f - r0 * 30) / 1000]
-    ax.imshow(part, cmap=ListedColormap(colours), vmin=0, vmax=len(colours) - 1, extent=box, interpolation="nearest")
-    ax.set_xlabel("Easting (km)"); ax.set_ylabel("Northing (km)")
-    return box
-
-def outline(ax, mask, box, window, step, colour, width=0.8):
-    r0, r1, c0, c1 = window
-    part = mask[r0:r1:step, c0:c1:step].astype(float)
-    x = np.linspace(box[0], box[1], part.shape[1]); y = np.linspace(box[3], box[2], part.shape[0])
-    ax.contour(x, y, part, [0.5], colors=colour, linewidths=width)
-
-fcbm, t = read("fcbm"); zone, _ = read("zone"); area, _ = read("area")
-state, nation = fcbm & 7, zone > 0
-province = np.isin(zone % 10, [1, 2, 3])
-i, j  = np.where(province); whole = (i.min() - 100, i.max() + 100, j.min() - 100, j.max() + 100)
-i, j  = np.where(area > 0); close = (i.min() - 60, i.max() + 60, j.min() - 60, j.max() + 60)
-
-risk, _ = read("risk")
-rate    = risk / 0.09 * 100                        # per cent of the pixel expected to be lost in a year
-levels  = np.where(~nation, 0, np.where(rate == 0, 1, np.digitize(rate, [1, 2, 3, 4]) + 2))
-colours = ["white", "#EFEDE6", "#4C7A5D", "#A9C08F", "#F0D58C", "#D9893B", "#B5533C"]
-fig, ax = plt.subplots(1, 2, figsize=(11, 6.2), layout="constrained")
-box = draw(ax[0], np.where(province, levels, np.where(nation, 1, 0)), t, colours, whole, 4)
-outline(ax[0], zone >= 10, box, whole, 4, "black", 1)
-box = draw(ax[1], np.where(area > 0, levels, np.where(nation, 1, 0)), t, colours, close, 2)
-outline(ax[1], zone >= 10, box, close, 2, "black", 1)
-names = ["Below 1", "1 to 2", "2 to 3", "3 to 4", "4 and above"]
-fig.legend(ncols=5, handles=[Patch(color=c, label=n) for c, n in zip(colours[2:], names)], title="Expected loss (% a year)",
-             loc="outside lower center", fontsize=9, title_fontsize=9)
-fig.savefig("assets/outputs/03-risk-map.png", dpi=150)
-```
-
-![Expected yearly forest loss from 2026 to 2030 in the province (left), and in the project area and leakage belt (right). Coordinates are in UTM zone 29N.](assets/outputs/03-risk-map.png){#fig-risk}
-
-## 4. Model Test
-
-VT0007 compares observed and modelled loss in large grid cells and reports the median absolute error, the middle value of the differences. The tool sets the size of a grid cell from the median project in the jurisdiction. This example used 10 km cells, because the province has too few large cells for a test.
+-   Canopy cover of minimum 30%, the limit of the GLanCE tree class used here;
+-   Canopy height of minimum 5m or the capacity to reach it;
+-   Covering a minimum of 1 hectare of land.
 
 ```{r}
-#| label: test
-test <- read.csv("assets/outputs/03-risk-test.csv")
-medae_fit  <- median(abs(test$calibration - test$fitted))
-medae_pred <- median(abs(test$confirmation - test$predicted))
+#| warning: false
+#| message: false
+#| echo: true
+#| eval: false
+#| comment: NA
+
+forest_2024=terra::rast("./assets/LULC/outputs/forest_2024.tif") |>
+  terra::crop(terra::vect(sf::st_transform(aoi_states, 32629)), mask=T)
+forest_2024_poly=terra::as.polygons(forest_2024) |> sf::st_as_sf()
+names(forest_2024_poly)[1] = "label"
+forest_2024_poly$area_ha = round(as.numeric(sf::st_area(forest_2024_poly) * 0.0001, 4))
+forest_2024_poly |> sf::st_drop_geometry() |> janitor::adorn_totals() 
+slivers = forest_2024_poly |> dplyr::filter(as.numeric(area_ha) < 1)  
+slivers 
+# no artefacts found??
 ```
 
 ```{r}
-#| label: fig-test
-#| fig-cap: "Observed and modelled deforestation in 10 km cells. The line marks perfect agreement."
 #| echo: false
-#| fig-height: 4
-d <- rbind(data.frame(stage = "Fit, 2016 to 2020", x = test$calibration, y = test$fitted),
-           data.frame(stage = "Prediction, 2021 to 2025", x = test$confirmation, y = test$predicted))
-ggplot(d, aes(x, y)) +
-  geom_abline(colour = grey) + geom_point(colour = green, alpha = 0.7) +
-  facet_wrap(~stage, scales = "free") +
-  labs(x = "Observed loss (ha)", y = "Modelled loss (ha)") + theme_guide()
+
+knitr::kable(read.csv("./assets/tables/forest-area-check.csv", check.names = FALSE, colClasses = "character"))
 ```
 
-Across `r nrow(test)` cells, the median absolute error was `r num(medae_fit)` ha for the fit and `r num(medae_pred)` ha for the prediction. An alternative model would replace the benchmark only if it scored lower on both.
+------------------------------------------------------------------------
 
-## 5. Allocated Deforestation
+#### Spatial Covariates
 
-#### Equations 1 to 2: Allocation {#vmd1}
-
-VMD0055 has its own equations 1 and 2, which add up the risk of every pixel in each forest stratum. Equation 1 covers the project area and equation 2 covers the leakage belt.
-
-$$AD_{BSL,i,t} = \sum_{x \in i} r_{x,t} \tag{1, 2}$$
-
-where $r_{x,t}$ is the expected loss in pixel $x$ in year $t$ (ha) and $i$ is the forest stratum.
-
-#### Equation 99: Outside Areas {#eq99}
-
-The risk map stops at the edge of the province. Belt forest beyond that edge received the average rate of the belt inside it.
-
-$$AD_{LB,exJ} = \frac{A_{LB,exJ}}{A_{LB} - A_{LB,exJ}} \times AD_{LB} \tag{99}$$
-
-where $A_{LB}$ is the area of the leakage belt and $A_{LB,exJ}$ is the part outside the jurisdiction (ha).
+The following spatial covariates were processed as potential drivers of deforestation risk. Covariates were merged between sociodemographic and geographic datasets surrounding the project area and national level datasets beyond the project area in order to enable jurisdictions analysis.
 
 ```{r}
-#| label: eq99
-k <- read_items("assets/outputs/03-risk.csv")
-outside <- k["lb_outside_ha"] / (k["lb_area_ha"] - k["lb_outside_ha"])
-ad_bsl <- data.frame(
-  forest = c("Undisturbed forest", "Degraded forest"),
-  pa = c(k["pa_undisturbed_ha"], k["pa_degraded_ha"]),
-  lb = c(k["lb_undisturbed_ha"], k["lb_degraded_ha"]) * (1 + outside))
-write.csv(ad_bsl, "assets/outputs/03-baseline.csv", row.names = FALSE)
+#| message: false
+#| warning: false
+#| error: false
+#| eval: false
+#| echo: true
+#| comment: NA
+
+# Forest edge
+forest_2024 = terra::rast("./assets/LULC/outputs/forest_2024.tif")
+forest = terra::aggregate(forest_2024, fact=3, fun="modal", na.rm=T)   # 90 m grid
+template = forest
+non_forest = terra::ifel(forest == 0, 1, NA)
+distance_to_forest = terra::distance(non_forest) / 1000
+names(distance_to_forest) = "edge_distance_km"
+writeRaster(distance_to_forest, "./assets/RISK/distance_to_edge.tif", overwrite=T)
+
+# OpenStreetMap roads, places and waterways
+# https://www.openstreetmap.org
+osmdata::available_features()  
+osmdata::available_tags("highway") # "trunk", "primary", "secondary", "tertiary", "unclassified"
+osm_bbox = sf::st_bbox(sf::st_transform(aoi_states_all, 4326))
+
+# Roads
+roads_osm = osm_bbox |> osmdata::opq(timeout = 300) |>
+  osmdata::add_osm_feature(key = "highway", 
+    value = c("trunk", "primary", "secondary", "tertiary", "unclassified")) |>
+  osmdata::osmdata_sf()
+sf::st_write(roads_osm$osm_lines[, "highway"], "./assets/RISK/roads.gpkg", delete_dsn=T)
+
+# Towns 
+townnames = osm_bbox |> osmdata::opq() |>
+  osmdata::add_osm_feature(key = "place", value = c("city", "town")) |>
+  osmdata::osmdata_sf()
+sf::st_write(townnames$osm_points[, "place"], "./assets/RISK/towns.gpkg", delete_dsn=T)
+
+# Villages
+villages = osm_bbox |> osmdata::opq() |>
+  osmdata::add_osm_feature(key = "place", value = c("village", "hamlet")) |>
+  osmdata::osmdata_sf()
+sf::st_write(villages$osm_points[, "place"], "./assets/RISK/villages.gpkg", delete_dsn=T)
+
+# Waterways
+waterways_osm = osm_bbox |> osmdata::opq(timeout = 300) |>
+  osmdata::add_osm_feature(key = "waterway", value = c("river", "stream", "canal")) |>
+  osmdata::osmdata_sf()
+sf::st_write(waterways_osm$osm_lines[, "waterway"], "./assets/RISK/waterways.gpkg", delete_dsn=T)
 ```
 
 ```{r}
-#| label: tbl-allocation
-#| tbl-cap: "Baseline deforestation allocated to the project area and leakage belt (ha per year)"
+#| message: false
+#| warning: false
+#| error: false
+#| eval: false
+#| echo: true
+#| comment: NA
+
+# Distance from every cell to the nearest feature
+read_layer <- function(name) sf::st_read(paste0("./assets/RISK/", name, ".gpkg"), quiet=T) |> 
+  sf::st_transform("EPSG:32629")
+places_merged <- rbind(read_layer("towns")["place"], read_layer("villages")["place"])
+distance_to <- function(layer) {
+  layer_rast <- terra::rasterize(terra::vect(layer), template, field=1)
+  terra::distance(layer_rast)
+}
+distance_to_roads     <- distance_to(read_layer("roads"))
+distance_to_places    <- distance_to(places_merged)
+distance_to_urban     <- distance_to(read_layer("towns"))
+distance_to_waterways <- distance_to(read_layer("waterways"))
+writeRaster(distance_to_roads, "./assets/RISK/distance_to_roads.tif", overwrite=T)
+writeRaster(distance_to_places, "./assets/RISK/distance_to_places.tif", overwrite=T)
+writeRaster(distance_to_urban, "./assets/RISK/distance_to_urban.tif", overwrite=T)
+writeRaster(distance_to_waterways, "./assets/RISK/distance_to_waterways.tif", overwrite=T)
+
+# Slope
+STACK = terra::rast("./assets/LULC/inputs/LANDSAT_OLI_EASTERN_STACK-&-DEM_2014_2024.tif")
+dem   = STACK[[22]] |> terra::aggregate(fact=3, na.rm=T) |> terra::project(template)
+slope_tangent = tan(terra::terrain(dem, v="slope", unit="radians", neighbors=8))
+slope_percent = slope_tangent * 100
+slope_percent = terra::clamp(slope_percent, 0, 100) 
+
+# Normalize covariates inside the jurisdiction
+jurisdiction = terra::vect(sf::st_transform(aoi_states_all, 32629))
+normalize <- function(x){
+  x = terra::mask(x, jurisdiction)
+  (x-global(x,"min",na.rm=T)[[1]])/
+    (global(x,"max",na.rm=T)[[1]] -
+       global(x, "min",na.rm=T)[[1]])}
+
+slope_norm          = normalize(slope_percent)
+distance_to_forest  = normalize(distance_to_forest)
+distance_to_roads   = normalize(distance_to_roads)
+distance_to_places  = normalize(distance_to_places)
+distance_to_urban   = normalize(distance_to_urban)
+distance_to_water   = normalize(distance_to_waterways)
+
+# invert all risk-producing covariates
+distance_to_edge_inv   <- 1 - distance_to_forest
+distance_to_roads_inv  <- 1 - distance_to_roads
+distance_to_places_inv <- 1 - distance_to_places
+distance_to_urban_inv  <- 1 - distance_to_urban
+distance_to_water_inv  <- 1 - distance_to_water
+
+writeRaster(distance_to_edge_inv, "./assets/RISK/distance_to_edge_inverted.tif", overwrite=T)
+writeRaster(distance_to_roads_inv, "./assets/RISK/distance_to_roads_inverted.tif", overwrite=T)
+writeRaster(distance_to_places_inv, "./assets/RISK/distance_to_places_inverted.tif", overwrite=T)
+writeRaster(distance_to_urban_inv, "./assets/RISK/distance_to_urban_inverted.tif", overwrite=T)
+writeRaster(distance_to_water_inv, "./assets/RISK/distance_to_water_inverted.tif", overwrite=T)
+writeRaster(slope_norm, "./assets/RISK/slope_norm.tif", overwrite=T)
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| error: false
+#| eval: false
 #| echo: false
-show_table(rbind(ad_bsl, data.frame(forest = "**Total**", pa = sum(ad_bsl$pa), lb = sum(ad_bsl$lb))),
-           digits = 1, names = c("Forest stratum", "Project area", "Leakage belt"))
+#| comment: NA
+
+deforestation_yr_zone <- stars::read_stars("./assets/LULC/outputs/annual_loss_2014_2024_zonal.tif")
+distance_to_edge   <- stars::read_stars("./assets/RISK/distance_to_edge_inverted.tif")
+distance_to_places <- stars::read_stars("./assets/RISK/distance_to_places_inverted.tif")
+distance_to_roads  <- stars::read_stars("./assets/RISK/distance_to_roads_inverted.tif")
+distance_to_urban  <- stars::read_stars("./assets/RISK/distance_to_urban_inverted.tif")
+distance_to_water  <- stars::read_stars("./assets/RISK/distance_to_water_inverted.tif")
+slope              <- stars::read_stars("./assets/RISK/slope_norm.tif")
+
+tmap::tmap_mode("plot")
+tmap::tm_shape(deforestation_yr_zone) + 
+  tmap::tm_raster("annual_loss_2014_2024_zonal.tif",title="Annual zonal deforestation (ha)", palette = "YlOrBr") +
+  tmap::tm_shape(aoi_states_all) + tmap::tm_borders(lwd = 1.2, col="black") +
+  tmap::tm_text("NAME_2", just = "center", col="black", size=0.9) +
+  tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
+  tmap::tm_scale_bar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
+  tmap::tm_layout(legend.position = tmap::tm_pos_in("right", "bottom"), legend.frame = F) -> tm11
+
+tmap::tm_shape(distance_to_edge) + tmap::tm_raster("distance_to_edge_inverted.tif", title="Normalized distance to forest edge", palette = "YlOrBr") +
+  tmap::tm_shape(aoi_states_all) + tmap::tm_borders(lwd = 1.2, col="black") +
+  tmap::tm_text("NAME_2", just = "center", col="black", size=0.9) +
+  tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
+  tmap::tm_scale_bar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
+  tmap::tm_layout(legend.position = tmap::tm_pos_in("right", "bottom"), legend.frame = F) -> tm12
+
+tmap::tm_shape(distance_to_places) + tmap::tm_raster("distance_to_places_inverted.tif", title="Normalized distance to community", palette = "YlOrBr") +
+  tmap::tm_shape(aoi_states_all) + tmap::tm_borders(lwd = 1.2, col="black") +
+  tmap::tm_text("NAME_2", just = "center", col="black", size=0.9) +
+  tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
+  tmap::tm_scale_bar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
+  tmap::tm_layout(legend.position = tmap::tm_pos_in("right", "bottom"), legend.frame = F) -> tm13
+
+tmap::tm_shape(distance_to_roads) + tmap::tm_raster("distance_to_roads_inverted.tif", title="Normalized distance to roads", palette = "YlOrBr") +
+  tmap::tm_shape(aoi_states_all) + tmap::tm_borders(lwd = 1.2, col="black") +
+  tmap::tm_text("NAME_2", just = "center", col="black", size=0.9) +
+  tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
+  tmap::tm_scale_bar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
+  tmap::tm_layout(legend.position = tmap::tm_pos_in("right", "bottom"), legend.frame = F) -> tm14
+
+tmap::tm_shape(distance_to_water) + 
+  tmap::tm_raster("distance_to_water_inverted.tif",title="Normalized distance to water", palette="YlOrBr") +
+  tmap::tm_shape(aoi_states_all) + tmap::tm_borders(lwd = 1.2, col="black") +
+  tmap::tm_text("NAME_2", just = "center", col="black", size=0.9) +
+  tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
+  tmap::tm_scale_bar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
+  tmap::tm_layout(legend.position = tmap::tm_pos_in("right", "bottom"), legend.frame = F) -> tm16
+
+tmap::tm_shape(slope) + 
+  tmap::tm_raster("slope_norm.tif", title="Normalized slope percent", palette = "YlOrBr") +
+  tmap::tm_shape(aoi_states_all) + tmap::tm_borders(lwd = 1.2, col="black") +
+  tmap::tm_text("NAME_2", just = "center", col="black", size=0.9) +
+  tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
+  tmap::tm_scale_bar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
+  tmap::tm_layout(legend.position = tmap::tm_pos_in("right", "bottom"), legend.frame = F) -> tm17
+
+tmap::tmap_save(tm11, "./assets/MAPS/annual_zonal_deforestation.png", height=2000, asp=0, dpi=240)
+tmap::tmap_save(tm12, "./assets/MAPS/distance_to_forest_edge.png", height=2000, asp=0, dpi=240)
+tmap::tmap_save(tm13, "./assets/MAPS/distance_to_community.png", height=2000, asp=0, dpi=240)
+tmap::tmap_save(tm14, "./assets/MAPS/distance_to_road.png", height=2000, asp=0, dpi=240)
+tmap::tmap_save(tm16, "./assets/MAPS/distance_to_water.png", height=2000, asp=0, dpi=240)
+tmap::tmap_save(tm17, "./assets/MAPS/slope_normalized.png", height=2000, asp=0, dpi=240)
 ```
 
-The project area was expected to lose `r num(sum(ad_bsl$pa))` ha per year without the project, or `r num(100 * sum(ad_bsl$pa) / b["pa_ha"], 1)` per cent of its forest. The leakage belt was expected to lose `r num(sum(ad_bsl$lb))` ha per year, because more of its forest lay near an edge. VMD0055 also caps the total allocated to a stratum over the project's life at the area of that stratum.
+```{r}
+#| layout-ncol: 3
+#| warning: false
+#| message: false
+#| echo: false
+#| eval: true
+#| comment: NA
 
-## References {.unnumbered}
+knitr::include_graphics(c("./assets/MAPS/annual_zonal_deforestation.png",
+                          "./assets/MAPS/distance_to_forest_edge.png",
+                          "./assets/MAPS/distance_to_community.png",
+                          "./assets/MAPS/distance_to_road.png",
+                          "./assets/MAPS/distance_to_water.png",
+                          "./assets/MAPS/slope_normalized.png"))
+```
 
-::: {#refs}
-:::
+```{r}
+#| echo: false
+#| eval: false
+
+deforestation_yr_zone <- terra::rast("./assets/LULC/outputs/annual_loss_2014_2024_zonal.tif")
+distance_to_edge   <- terra::rast("./assets/RISK/distance_to_edge_inverted.tif")
+distance_to_places <- terra::rast("./assets/RISK/distance_to_places_inverted.tif")
+distance_to_roads  <- terra::rast("./assets/RISK/distance_to_roads_inverted.tif")
+distance_to_urban  <- terra::rast("./assets/RISK/distance_to_urban_inverted.tif")
+distance_to_water  <- terra::rast("./assets/RISK/distance_to_water_inverted.tif")
+slope              <- terra::rast("./assets/RISK/slope_norm.tif")
+```
+
+#### Deforestation risk
+
+Two methods were explored for weighting variables and creating a generalized deforestation risk index. We could consider developing a spatial risk model using the `spatstat` package or logistic regression, as has been cited in recent Verra guides. In addition, some of the heavy lifting with input formatting and data wrangling has already been completed.
+
+However, spatial modelling has tended to produce challenges when fitting such large country-wide covariates. Moreover, these kinds of spatially driven models tend to require longer training procedures due to their intercept-based spatial kernels and slower resampling patterns.
+
+Alternatively, we have drafted a tentative risk indexing approach based on a weighted sum of subjectively scored covariate effects. While each variable would still need a carefully reasoned score, this option offers a more streamlined method that is easier to adjust. We applied this risk index to inform a risk weighted allocation of the 10-year deforestation rate, first by multiplying the fraction of pixel risk by zonal forest loss, and second by factoring out annual zonal loss by multiplying by pixel risk values, as shown below
+
+$$
+\mathrm{AllocatedLoss}_{\mathrm{pixel}}
+=
+\left(
+  \frac{\mathrm{risk}_{\mathrm{pixel}}}{\sum \mathrm{risk}_{\mathrm{zone}}}
+\right)
+\times
+\mathrm{annual\_loss\_10yr}_{\mathrm{zone}}
+$$
+
+$$
+\mathrm{allocated\_loss}_{\mathrm{pixel}}
+=
+\mathrm{risk}_{\mathrm{pixel}}
+\times
+\left(
+  \frac{\mathrm{annual\_loss\_10yr}_{\mathrm{zone}}}{\sum \mathrm{risk}_{\mathrm{zone}}}
+\right)
+$$
+
+Both formulas describe the same operation in different orders of multiplication: each pixel in a given zone Z receives a share of annual_loss_10yr~Z~ based on its proportional risk (the pixel's risk relative to the sum of all pixel risks in that zone). This ensures that higher-risk pixels are allocated more deforestation, in line with the Verra guidance for an allocated deforestation risk map.
+
+```{r}
+#| layout-ncol: 3
+#| warning: false
+#| message: false
+#| echo: true
+#| eval: false
+#| comment: NA
+
+risk_index <- (0.2 * distance_to_edge) +
+              (0.2 * distance_to_roads) +
+              (0.2 * distance_to_places) +
+              (0.1 * distance_to_urban) +
+              (0.1 * distance_to_water) +
+              (0.1 * slope)
+
+# Re-normalize the index to between 0 and 1
+rmin <- global(risk_index, "min", na.rm=TRUE)[[1]]
+rmax <- global(risk_index, "max", na.rm=TRUE)[[1]]
+risk_index_norm <- (risk_index - rmin) / (rmax - rmin)
+writeRaster(risk_index_norm, "./assets/RISK/deforestation_risk_index.tif",overwrite=T)
+
+# Zones carry the annual loss computed in the baseline chapter
+zones_sf = sf::st_transform(aoi_states_all, 32629)
+zones_sf$zone_id = 1:nrow(zones_sf)
+zones_sv = terra::vect(zones_sf)
+zones_sf$annual_loss_10yr = terra::extract(deforestation_yr_zone, zones_sv, fun=max, na.rm=T)[,2]
+
+# Returns a data.frame with columns: ID, risk_index_norm_sum
+risk_sum <- extract(risk_index_norm, zones_sv, fun = sum, na.rm=TRUE)
+colnames(risk_sum) <- c("zone_id","sum_risk")
+zones_stats <- merge(zones_sf, risk_sum, by="zone_id", all.x=TRUE)
+zones_rast <- rasterize(vect(zones_stats), risk_index_norm, field="zone_id")
+zones_stats$loss_factor <- zones_stats$annual_loss_10yr / zones_stats$sum_risk
+loss_factor_rast <- rasterize(vect(zones_stats), risk_index_norm, field="loss_factor")
+allocated_loss <- risk_index_norm * loss_factor_rast
+writeRaster(allocated_loss, "./assets/RISK/allocated_deforestation.tif", overwrite=T)
+
+# Visualize
+terra::plot(risk_index_norm, main="Deforestation risk map")
+terra::plot(allocated_loss, main="Allocated deforestation map")
+```
+
+```{r}
+#| layout-ncol: 3
+#| warning: false
+#| message: false
+#| echo: false
+#| eval: false
+#| comment: NA
+
+risk_index_norm <- terra::rast("./assets/RISK/deforestation_risk_index.tif")
+allocated_loss <- terra::rast("./assets/RISK/allocated_deforestation.tif")
+terra::plot(risk_index_norm, main="Deforestation risk map")
+terra::plot(allocated_loss, main="Allocated deforestation map")
+```
+
+```{r}
+#| layout-ncol: 3
+#| echo: false
+
+knitr::include_graphics(c(
+  "./assets/MAPS/deforestation-risk.png",
+  "./assets/MAPS/allocated-deforestation.png"))
+```
+
+###### Runtime log
+
+```{r, eval=F}
+devtools::session_info()
+```

@@ -1,55 +1,23 @@
-- title: "Project Boundaries"
-  path: ./boundaries.qmd
-  image: assets/outputs/01-boundaries.png
-  description: "The province, project area and leakage belt, mapped from public data."
-  author: Seamus Murphy
-  date: 2026-12-26
-
-- title: "Baseline Activity Data"
+- title: Baseline Emissions
   path: ./baseline.qmd
-  image: assets/outputs/02-forest-change.png
-  description: "Yearly deforestation of the province from a stratified sample, equations 89 to 98."
-  author: Seamus Murphy
-  date: 2026-12-26
+  image: assets/outputs/baseline-icon-b.png
+  description: >
+    A workflow for deriving baseline emissions from reference period compliant the VM0048 (V1.0) consolidated methodology.
+  categories: [Baseline]
+  date: 2025-01-04
 
-- title: "Deforestation Risk"
+- title: Deforestation Risk
   path: ./deforisk.qmd
-  image: assets/outputs/03-risk-map.png
-  description: "The provincial rate shared among forests with Verra’s allocation tool VT0007."
-  author: Seamus Murphy
-  date: 2026-12-26
-
-- title: "Carbon Stocks"
-  path: ./stocks.qmd
-  image: assets/outputs/card-stocks.png
-  description: "Carbon held before and after clearing, equation 3."
-  author: Seamus Murphy
-  date: 2026-12-26
-
-- title: "Uncertainty"
-  path: ./uncertainty.qmd
-  image: assets/outputs/card-uncertainty.png
-  description: "Deductions for imprecise stocks and areas, equations 4 to 11 and 42 to 52."
-  author: Seamus Murphy
-  date: 2026-12-26
-
-- title: "Emissions"
-  path: ./emissions.qmd
-  image: assets/outputs/card-emissions.png
-  description: "Baseline and project emissions in each year, equations 12 to 19, 53 and 54."
-  author: Seamus Murphy
-  date: 2026-12-26
-
-- title: "Leakage"
+  image: assets/outputs/deforisk-icon.png
+  description: >
+    A workflow for deriving jurisdictional allocated deforestation risk mapping compliant with Verra’s VMD0055 (V1.2) module.
+  categories: [Risk]
+  date: 2025-01-04
+  
+- title: Leakage Belt
   path: ./leakage.qmd
-  image: assets/outputs/07-available.png
-  description: "Displaced clearing inside and outside the belt, equations 77 to 85."
-  author: Seamus Murphy
-  date: 2026-12-26
-
-- title: "Buffer and Credits"
-  path: ./credits.qmd
-  image: assets/outputs/card-credits.png
-  description: "The risk rating, the buffer and the credits issued, equations 86 to 88."
-  author: Seamus Murphy
-  date: 2026-12-26
+  image: assets/outputs/leakage-icon.png
+  description: >
+    Geospatial methodology to delineate a VMD0055-compliant leakage belt, including procedural guidelines for meeting the VM0048 standard, an overview of data sources and their qualifying criteria, and methodological recommendations for data processing tasks and reporting accuracy metrics.
+  categories: [Leakage]
+  date: 2025-01-08
