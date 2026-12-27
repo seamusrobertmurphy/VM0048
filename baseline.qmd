@@ -281,7 +281,7 @@ samples_sf       = sf::st_as_sf(samples_clean, crs = 4326, coords = c("longitude
 samples_clipped  = sf::st_intersection(samples_sf, aoi_country) 
 samples_country  = samples_sf[samples_clipped, ] |> sf::st_transform(4326)
 samples          = sf::st_crop(samples_country, st_bbox(aoi_country))
-write.csv(samples, "./assets/LULC/inputs/training_samples/glance_spatial_clip.csv", row.names = F)
+write.csv(sf::st_drop_geometry(samples), "./assets/LULC/inputs/training_samples/glance_spatial_clip.csv", row.names = F)
 st_write(samples, "./assets/LULC/inputs/training_samples/glance_spatial_clip.shp", delete_dsn = T)
 dplyr::count(samples, label)
 ```
