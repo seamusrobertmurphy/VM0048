@@ -1,0 +1,152 @@
+---
+title: "VM0048: Buffer and Credits"
+date: 2026-12-26
+author: 
+  - name: Seamus Murphy
+    orcid: 0000-0002-1792-0351 
+    email: seamusrobertmurphy@gmail.com
+abstract: > 
+  A worked example of the risk rating, buffer contribution and credit calculation in Verra's [VMD0055 (V1.2)](https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/) module, for the Kambui Hills of Sierra Leone.
+keywords:
+  - Buffer pool
+  - Non-permanence risk
+  - Carbon credits
+format: 
+  html:
+    toc: true
+    toc-location: right
+    toc-title: "**Contents**"
+    toc-depth: 4
+    toc-expand: 4
+    theme: [cosmo, styles.scss]
+highlight-style: github
+df-print: kable
+bibliography: references.bib
+engine: knitr
+---
+
+{{< include _setup.qmd >}}
+
+## 1. Introduction
+
+The last step turns the emissions and leakage of the Kambui Hills example into credits for 2026 to 2028. The buffer contribution withholds some credits against the risk that stored carbon is later lost [@verra2026]. This chapter sets the risk rating, calculates the buffer and ends with the credits issued.
+
+The risk ratings and the monitored deforestation are dummy data, so no result describes a real project.
+
+## 2. Risk Rating
+
+The buffer percentage comes from the AFOLU Non-Permanence Risk Tool, which projects complete online in the Verra Project Hub. Version 5.0 of its procedure sets the rules [@verra2025risk]. The tool scores internal, external and natural risks, adds the three scores and rounds the total up to a whole number. A total below 12 is raised to 12. A project fails if its total exceeds 60, or if a category exceeds its own limit.
+
+```{r}
+#| label: risk
+risk <- data.frame(
+  category = c("Internal", "External", "Natural"),
+  rating   = c(8, 2, 3.75),   # dummy data
+  limit    = c(35, 20, 35))
+
+buffer_rating <- function(rating, limit) {
+  total <- ceiling(sum(rating))
+  if (any(rating > limit) || total > 60) stop("Project fails the risk analysis")
+  max(total, 12)
+}
+buffer_pct <- buffer_rating(risk$rating, risk$limit)
+```
+
+```{r}
+#| label: tbl-risk
+#| tbl-cap: "Non-permanence risk ratings, dummy data"
+#| echo: false
+knitr::kable(
+  rbind(risk, data.frame(category = "**Overall, rounded up**", rating = buffer_pct, limit = 60)),
+  col.names = c("Risk category", "Rating", "Highest allowed"))
+```
+
+The ratings summed to `r sum(risk$rating)`, which rounded up to a buffer of `r buffer_pct` per cent.
+
+## 3. Buffer Contribution
+
+#### Equation 87: Buffer {#eq87}
+
+The buffer is a share of the carbon benefit inside the project area, which is baseline emissions minus project emissions. Other greenhouse gas emissions, such as methane from fire, are removed first. VMD0055 states that "Leakage emissions do not factor into the buffer calculations."
+
+$$Buffer_{Total,t} = \left((\Delta C_{BSL,t} - GHG_{BSL,t}) - (\Delta C_{MP,t} - GHG_{MP,t})\right) \times \frac{Buffer_\%}{100} \tag{87}$$
+
+where $\Delta C_{BSL,t}$ and $\Delta C_{MP,t}$ are the baseline and project emissions in year $t$, and $GHG$ is the part that comes from other greenhouse gas sources (tCO2e). Both $GHG$ terms were zero in the example.
+
+```{r}
+#| label: eq87
+emissions <- read.csv("assets/outputs/06-emissions.csv")
+leakage   <- read.csv("assets/outputs/07-leakage.csv")
+benefit   <- emissions$bsl_pa - emissions$mp_pa
+buffer    <- benefit * buffer_pct / 100
+```
+
+Over three years, the benefit was `r num(sum(benefit))` tCO2e and the buffer held `r num(sum(buffer))` tCO2e of it.
+
+## 4. Final Credits
+
+#### Equations 86 and 88: Credits {#eq88}
+
+Leakage is subtracted at this last stage. Equation 86 gives the net emission reductions, and equation 88 gives the credits for each year after the buffer is withheld. Credits are rounded down to whole units. Net reductions are set to zero in any year when leakage exceeds the carbon benefit.
+
+$$NER_t = \Delta C_{BSL,t} - \Delta C_{MP,t} - \Delta C_{LK,t} \tag{86}$$
+
+$$VCU_t = NER_t - Buffer_{Total,t} \tag{88}$$
+
+where $NER_t$ is the net emission reduction and $\Delta C_{LK,t}$ is the leakage in year $t$ (tCO2e). Verified Carbon Units, $VCU_t$, are the credits issued for the year.
+
+```{r}
+#| label: eq86-88
+ner <- benefit - leakage$total
+ner <- ifelse(benefit > 0 & ner < 0, 0, ner)
+vcu <- floor(ner - buffer)
+```
+
+```{r}
+#| label: tbl-credits
+#| tbl-cap: "Credits issued in each year (tCO2e), dummy monitoring data"
+#| echo: false
+credits <- data.frame(Year = as.character(emissions$year), Benefit = benefit, Leakage = leakage$total, Buffer = buffer, Credits = vcu)
+credits <- rbind(credits, data.frame(Year = "**Total**", t(colSums(credits[-1]))))
+show_table(credits)
+```
+
+```{r}
+#| label: fig-credits
+#| fig-cap: "Where the carbon benefit went over three years, dummy monitoring data"
+#| echo: false
+#| fig-height: 2.8
+d <- data.frame(part = factor(c("Leakage", "Buffer", "Credits"), c("Leakage", "Buffer", "Credits")),
+                value = c(sum(leakage$total), sum(buffer), sum(vcu)) / 1000)
+ggplot(d, aes(value, "", fill = part)) +
+  geom_col(width = 0.5, position = position_stack(reverse = TRUE)) +
+  geom_text(aes(label = num(value, 1)), position = position_stack(vjust = 0.5, reverse = TRUE), colour = "white") +
+  scale_fill_manual(values = c(Leakage = red, Buffer = "#8A6A1F", Credits = green)) +
+  labs(x = "Thousand tCO2e", y = NULL, fill = NULL) + theme_guide()
+```
+
+```{r}
+#| label: no-uncertainty
+#| echo: false
+# Same project with both uncertainty adjustments set to zero
+stocks <- read.csv("assets/outputs/04-stocks.csv")
+areas  <- read.csv("assets/outputs/05-areas.csv")
+adj    <- read_items("assets/outputs/05-uncertainty.csv")
+v      <- read_items("assets/outputs/07-available.csv")
+dC     <- tapply(stocks$dC, list(stocks$stratum, stocks$pool), sum)[areas$forest, ]
+flow   <- function(ad) sapply(1:adj["years"], function(t) sum(ad * dC[, "Aboveground"]) + t * sum(ad * dC[, "Belowground"]) / 10)
+gain_0 <- flow(areas$pa) - flow(areas$pa_measured)
+belt_0 <- pmax(0, flow(areas$lb_mp / (1 + adj["if_area"])) - flow(areas$lb))
+out_0  <- 0.05 * sum(areas$pa - areas$pa_measured) * v["available_forest_agb"] * 1.532 * 0.47 * 44 / 12
+vcu_0  <- sum(floor(gain_0 * (1 - buffer_pct / 100) - belt_0 - out_0))
+lost   <- vcu_0 - sum(vcu)
+```
+
+The project earned `r num(sum(vcu))` credits over three years. With uncertainty at or below 10 per cent for both stocks and area, it would have earned `r num(vcu_0)`. The two uncertainty adjustments therefore cost `r num(lost)` credits, or `r num(100 * lost / vcu_0, 1)` per cent.
+
+The formulas follow VMD0055 V1.2 and version 5.0 of the risk tool procedure. Projects should check them against the versions in force at the time of verification.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

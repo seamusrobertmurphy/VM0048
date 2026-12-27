@@ -1,0 +1,13 @@
+zone,forest,risk,area_ha
+Project area,Undisturbed forest,High,799.38
+Project area,Undisturbed forest,Medium,7072.0199999999995
+Project area,Undisturbed forest,Low,9777.51
+Project area,Degraded forest,High,7050.42
+Project area,Degraded forest,Medium,4356.54
+Project area,Degraded forest,Low,227.79
+Leakage belt,Undisturbed forest,High,2071.08
+Leakage belt,Undisturbed forest,Medium,5960.429999999999
+Leakage belt,Undisturbed forest,Low,1479.1499999999999
+Leakage belt,Degraded forest,High,13517.46
+Leakage belt,Degraded forest,Medium,5599.349999999999
+Leakage belt,Degraded forest,Low,656.73

@@ -1,5 +1,17 @@
 project:
   type: website
+  render:              # chapters pass results to the next one, so the order matters
+    - boundaries.qmd
+    - baseline.qmd
+    - deforisk.qmd
+    - stocks.qmd
+    - uncertainty.qmd
+    - emissions.qmd
+    - leakage.qmd
+    - credits.qmd
+    - index.qmd
+    - about.qmd
+    - teaching/
 
 website:
   title: "VM0048"
@@ -13,14 +25,22 @@ website:
     right:
       - text: "Home"
         href: index.qmd
+      - text: "Boundaries"
+        href: boundaries.qmd
       - text: "Baseline"
         href: baseline.qmd
       - text: "Risk"
         href: deforisk.qmd
-      - text: "Leakage"
-        href: leakage.qmd
+      - text: "Stocks"
+        href: stocks.qmd
       - text: "Uncertainty"
         href: uncertainty.qmd
+      - text: "Emissions"
+        href: emissions.qmd
+      - text: "Leakage"
+        href: leakage.qmd
+      - text: "Credits"
+        href: credits.qmd
     tools:
       - icon: github
         menu:
@@ -40,14 +60,22 @@ website:
       contents:
       - text: "Home"
         href: index.qmd
+      - text: "Boundaries"
+        href: boundaries.qmd
       - text: "Baseline"
         href: baseline.qmd
       - text: "Risk"
         href: deforisk.qmd
-      - text: "Leakage"
-        href: leakage.qmd
+      - text: "Stocks"
+        href: stocks.qmd
       - text: "Uncertainty"
         href: uncertainty.qmd
+      - text: "Emissions"
+        href: emissions.qmd
+      - text: "Leakage"
+        href: leakage.qmd
+      - text: "Credits"
+        href: credits.qmd
       - section: "About"
         contents:
           - text: "Resume"

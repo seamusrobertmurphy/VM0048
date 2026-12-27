@@ -1,15 +1,15 @@
 ---
-title: "VM0048: Uncertainty and Buffer"
+title: "VM0048: Uncertainty"
 date: 2026-12-26
 author: 
   - name: Seamus Murphy
     orcid: 0000-0002-1792-0351 
     email: seamusrobertmurphy@gmail.com
 abstract: > 
-  A worked example of the uncertainty deductions, buffer contribution and credit calculation in Verra's [VMD0055 (V1.2)](https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/) module. The example runs on dummy data.
+  A worked example of the uncertainty deductions for carbon stocks and deforested areas in Verra's [VMD0055 (V1.2)](https://verra.org/methodologies/vmd0055-estimation-of-emission-reductions-from-avoiding-unplanned-deforestation-v1-2/) module, for the Kambui Hills of Sierra Leone.
 keywords:
   - Uncertainty
-  - Buffer pool
+  - Monitoring
   - Carbon verification
 format: 
   html:
@@ -18,37 +18,30 @@ format:
     toc-title: "**Contents**"
     toc-depth: 4
     toc-expand: 4
-    theme: [minimal, styles.scss]
+    theme: [cosmo, styles.scss]
 highlight-style: github
 df-print: kable
 bibliography: references.bib
 engine: knitr
 ---
 
-```{r setup}
-#| include: false
-
-knitr::opts_chunk$set(
-  echo = TRUE, message = FALSE, warning = FALSE,
-  error = FALSE, comment = NA)
-```
+{{< include _setup.qmd >}}
 
 ## 1. Introduction
 
 VMD0055 makes two separate deductions before credits are issued [@verra2026]. The uncertainty deduction adjusts carbon stocks and deforested areas that were measured imprecisely. The buffer contribution withholds credits against the risk that stored carbon is later lost.
 
-This chapter works through both deductions in five steps. It estimates the uncertainty of the carbon stocks, then the uncertainty of the deforested area. It then sets the risk rating, calculates the buffer contribution and ends with the credits issued.
-
-The example covers a dummy project with two forest strata and three years of monitoring. The mean stocks of the community forest come from Table 3 of the [Baseline](baseline.qmd) chapter. Every other input is a dummy value, including all standard errors, so no result describes a real project.
+This chapter works through the first deduction for the Kambui Hills. It estimates the uncertainty of the [carbon stocks](stocks.qmd), then the uncertainty of the area deforested from 2026 to 2028. The [Credits](credits.qmd) chapter covers the buffer. The monitoring counts in section 3 are dummy data, because the example project has not been monitored.
 
 Uncertainty is the half-width of the two-sided 90 per cent confidence interval, given as a percentage of the estimate. VMD0055 allows a t value of 1.6449 for that interval when areas are estimated. It allows 0.4307 for the one-sided 66.67 per cent interval used in the deductions. The example used both values throughout.
 
-```{r constants}
-t_90 = 1.6449   # two-sided 90 percent confidence interval
-t_67 = 0.4307   # one-sided 66.67 percent confidence interval
+```{r}
+#| label: constants
+t_90 <- 1.6449   # two-sided 90 percent confidence interval
+t_67 <- 0.4307   # one-sided 66.67 percent confidence interval
 
 # Equations 10, 11 and 48: no adjustment up to 10 percent uncertainty
-adjustment = function(u_pct) {
+adjustment <- function(u_pct) {
   stopifnot(u_pct < 100)
   ifelse(u_pct <= 10, 0, u_pct * t_67 / (100 * t_90))
 }
@@ -58,19 +51,7 @@ adjustment = function(u_pct) {
 
 Each carbon pool needs a mean and a standard error for every stratum, before and after deforestation. The standard errors must cover plot sampling and parameters such as the carbon fraction and root-to-shoot ratio. VMD0055 leaves out the error of allometric equations and does not require measurement error.
 
-```{r stocks}
-# Dummy data, except the community forest means (Baseline chapter, Table 3)
-stocks = data.frame(
-  stratum = rep(c("Community forest", "Degraded forest"), each = 3),
-  pool    = rep(c("Aboveground", "Belowground", "Soil"), 2),
-  pre     = c(452.74, 108.64, 167.33, 260.00, 62.00, 150.00),
-  se_pre  = c( 40.00,  14.00,  15.00,  28.00,  9.00,  14.00),
-  post    = c( 95.25,  25.73, 130.55,  95.25, 25.73, 117.03),
-  se_post = c( 12.00,   5.00,  13.00,  12.00,  5.00,  12.00))
-
-# Baseline deforestation allocated to each stratum (ha per year), dummy data
-ad_bsl = c("Community forest" = 300, "Degraded forest" = 200)
-```
+#### Equation 4: Half-width {#eq4}
 
 The emission from each pool is the stock before deforestation minus the stock after it. Equation 4 combines the two half-widths as the root of their summed squares.
 
@@ -78,24 +59,25 @@ $$U(\Delta C_{p,i}) = \sqrt{U(C_{p,i})^2 + U(C_{p,post,i})^2} \tag{4}$$
 
 where $U$ is the half-width of the 90 per cent confidence interval, $p$ is the carbon pool and $i$ is the forest stratum.
 
-```{r eq4}
-stocks$dC   = stocks$pre - stocks$post
-stocks$u_dC = sqrt((t_90 * stocks$se_pre)^2 + (t_90 * stocks$se_post)^2)
+```{r}
+#| label: eq4
+stocks <- read.csv("assets/outputs/04-stocks.csv")
+ad_bsl <- read.csv("assets/outputs/03-baseline.csv")
+stocks$u_dC <- sqrt((t_90 * stocks$se_pre)^2 + (t_90 * stocks$se_post)^2)
 ```
 
-*Table 1: Carbon stocks and half-widths of the 90% confidence interval (tCO2e ha-1), dummy data*
-
-```{r table1}
+```{r}
+#| label: tbl-stocks
+#| tbl-cap: "Carbon stocks and half-widths of the 90% confidence interval (tCO2e per ha)"
 #| echo: false
+s <- stocks[order(stocks$stratum, decreasing = TRUE), ]
+pm <- function(x, u) sprintf("%.1f ± %.1f", x, u)
 knitr::kable(
-  data.frame(
-    stocks$stratum, stocks$pool,
-    sprintf("%.2f ± %.2f", stocks$pre, t_90 * stocks$se_pre),
-    sprintf("%.2f ± %.2f", stocks$post, t_90 * stocks$se_post),
-    sprintf("%.2f ± %.2f", stocks$dC, stocks$u_dC)),
-  col.names = c("Stratum", "Pool", "Before", "After", "Emission"),
-  align = "llrrr")
+  data.frame(s$stratum, s$pool, pm(s$pre, t_90 * s$se_pre), pm(s$post, t_90 * s$se_post), pm(s$dC, s$u_dC)),
+  col.names = c("Stratum", "Pool", "Before", "After", "Emission"), align = "llrrr")
 ```
+
+#### Equations 5 to 11: Discount {#eq5}
 
 Equations 5 and 7 average each pool over the strata, weighted by the baseline deforestation in each. The areas are treated as exact. Equations 6, 8 and 9 then add the pools together and express the combined half-width as a percentage.
 
@@ -105,61 +87,58 @@ $$U(W\Delta C_p) = \frac{\sqrt{\sum_i \left(AD_{BSL,i} \times U(\Delta C_{p,i})\
 
 $$U_\%(W\Delta C) = 100 \times \frac{\sqrt{\sum_p U(W\Delta C_p)^2}}{\sum_p W\Delta C_p} \tag{8, 9}$$
 
-where $AD_{BSL,i}$ is the baseline deforestation in stratum $i$ (ha per year). Equation 11 sets the discount when uncertainty exceeds 10 per cent. At or below 10 per cent, the discount is zero.
+where $AD_{BSL,i}$ is the baseline deforestation of the project area in stratum $i$ (ha per year). Equation 11 sets the discount when uncertainty exceeds 10 per cent. At or below 10 per cent, the discount is zero.
 
 $$DF_{W\Delta C} = \frac{U_\%(W\Delta C) \times t_{66.67\%}}{100 \times t_{10\%}} \tag{11}$$
 
-```{r eq5-11}
-ad       = ad_bsl[stocks$stratum]
-w_dC     = tapply(ad * stocks$dC, stocks$pool, sum) / sum(ad_bsl)
-u_w_dC   = sqrt(tapply((ad * stocks$u_dC)^2, stocks$pool, sum)) / sum(ad_bsl)
+```{r}
+#| label: eq5-11
+ad     <- ad_bsl$pa[match(stocks$stratum, ad_bsl$forest)]
+total  <- sum(ad_bsl$pa)
+w_dC   <- tapply(ad * stocks$dC, stocks$pool, sum) / total
+u_w_dC <- sqrt(tapply((ad * stocks$u_dC)^2, stocks$pool, sum)) / total
 
-wdc      = sum(w_dC)
-u_wdc    = sqrt(sum(u_w_dC^2))
-u_pct_dC = 100 * u_wdc / wdc
-df_dC    = adjustment(u_pct_dC)
+wdc      <- sum(w_dC)
+u_wdc    <- sqrt(sum(u_w_dC^2))
+u_pct_dC <- 100 * u_wdc / wdc
+df_dC    <- adjustment(u_pct_dC)
 ```
 
-The weighted emission was `r sprintf("%.2f ± %.2f", wdc, u_wdc)` tCO2e per hectare, an uncertainty of `r sprintf("%.2f", u_pct_dC)` per cent. That exceeded 10 per cent, so every pool was discounted by `r sprintf("%.2f", 100 * df_dC)` per cent. The discounted emissions apply to both baseline and project deforestation inside the project area. Emissions in the leakage belt are not discounted.
+The weighted emission was `r sprintf("%.1f ± %.1f", wdc, u_wdc)` tCO2e per hectare, an uncertainty of `r num(u_pct_dC, 2)` per cent. That exceeded 10 per cent, so every pool was discounted by `r num(100 * df_dC, 2)` per cent. The discounted emissions apply to both baseline and project deforestation inside the project area. Emissions in the leakage belt are not discounted.
 
-*Table 2: Discount at different levels of uncertainty*
-
-```{r table2}
+```{r}
+#| label: tbl-discount
+#| tbl-cap: "Discount at different levels of uncertainty"
 #| echo: false
-u = c(8, 10, 12, 15, 20, 30)
+u <- c(8, 10, 12, 15, 20, 30)
 knitr::kable(
-  data.frame(u, sprintf("%.2f", 100 * adjustment(u)),
-             format(round(1e5 * (1 - adjustment(u))), big.mark = ",")),
-  col.names = c("Uncertainty (%)", "Discount (%)", "Left from 100,000 tCO2e"),
-  align = "rrr")
+  data.frame(u, sprintf("%.2f", 100 * adjustment(u)), num(1e5 * (1 - adjustment(u)))),
+  col.names = c("Uncertainty (%)", "Discount (%)", "Left from 100,000 tCO2e"), align = "rrr")
 ```
 
 ## 3. Area Uncertainty
 
-Deforestation during the monitoring period is estimated from sample points interpreted on high-resolution imagery. VMD0055 requires the project area, the leakage belt and each forest stratum to be sampled as separate strata. It also advises at least three strata that differ in their likelihood of deforestation. A map accuracy table, such as the one in the Baseline chapter, does not replace this sample.
+Deforestation during the monitoring period is estimated from sample points interpreted on high-resolution imagery. VMD0055 requires the project area, the leakage belt and each forest stratum to be sampled as separate strata. It also advises at least three strata that differ in their likelihood of deforestation.
 
-```{r samples}
-# Dummy data: sample points, and those that changed from forest to non-forest.
-# The dummy leakage belt holds degraded forest only.
-samples = data.frame(
-  zone   = rep(c("Project area", "Project area", "Leakage belt"), each = 3),
-  forest = rep(c("Community forest", "Degraded forest", "Degraded forest"), each = 3),
-  risk   = rep(c("High", "Medium", "Low"), 3),
-  area   = c(3000, 4000, 6000, 2000, 3000, 4000, 7000, 11000, 20000),   # ha
-  points = c(300, 200, 180, 200, 150, 120, 700, 550, 600),
-  lost   = c(14, 4, 0, 10, 3, 0, 48, 17, 3))
-years = 3   # length of the monitoring period
+The sampling areas came from the [Risk](deforisk.qmd) chapter. High risk meant an expected loss of 3 per cent or more a year, and low risk meant less than 1 per cent. The point counts are dummy data for the three years from 2026 to 2028.
+
+```{r}
+#| label: samples
+samples <- read.csv("assets/outputs/03-strata.csv")
+# Dummy data: sample points, and those that changed from forest to non-forest
+samples$points <- c(150, 300, 300, 500, 300, 60,   200, 250, 100, 600, 300, 60)
+samples$lost   <- c(  6,   5,   1,  30,  10,  0,    22,  17,   1,  84,  21,  1)
+years <- 3   # length of the monitoring period
 ```
 
-*Table 3: Sample points by sampling stratum, dummy data*
-
-```{r table3}
+```{r}
+#| label: tbl-samples
+#| tbl-cap: "Sample points by sampling stratum, dummy data"
 #| echo: false
-knitr::kable(
-  samples, format.args = list(big.mark = ","),
-  col.names = c("Zone", "Forest stratum", "Deforestation risk",
-                "Area (ha)", "Points", "Deforested points"))
+show_table(samples, names = c("Zone", "Forest stratum", "Risk", "Area (ha)", "Points", "Deforested points"))
 ```
+
+#### Equations 42 to 47: Sampled Area {#eq42}
 
 Equations 42 to 44 turn the counts into areas. Equations 45 to 47 give the uncertainty of all deforestation in the sampling frame, which covers the project area and the leakage belt.
 
@@ -169,154 +148,70 @@ $$U_\%(A_{UDef}) = 100 \times t_{10\%} \times \frac{S(Prop_{UDef}) \times A_{PSF
 
 where $ws_{ss}$ is the share of the sampling frame in sampling stratum $ss$, $Count$ is the number of sample points and $A_{PSF}$ is the area of the sampling frame (ha).
 
-```{r eq42-47}
-a_psf  = sum(samples$area)
-ws     = samples$area / a_psf
-prop   = samples$lost / samples$points
-a_lost = a_psf * ws * prop              # deforested area in each stratum (ha)
+```{r}
+#| label: eq42-47
+a_psf  <- sum(samples$area_ha)
+ws     <- samples$area_ha / a_psf
+prop   <- samples$lost / samples$points
+a_lost <- a_psf * ws * prop              # deforested area in each stratum (ha)
 
-in_pa  = samples$zone == "Project area"
-a_pa   = tapply(a_lost[in_pa], samples$forest[in_pa], sum)
-a_lb   = sum(a_lost[!in_pa])
+in_pa  <- samples$zone == "Project area"
+a_pa   <- tapply(a_lost[in_pa], samples$forest[in_pa], sum)[ad_bsl$forest]
+a_lb   <- tapply(a_lost[!in_pa], samples$forest[!in_pa], sum)[ad_bsl$forest]
 
-s_prop = sqrt(sum(ws^2 * prop * (1 - prop) / (samples$points - 1)))
-u_pct_area = 100 * t_90 * s_prop * a_psf / (sum(a_pa) + a_lb)
+s_prop <- sqrt(sum(ws^2 * prop * (1 - prop) / (samples$points - 1)))
+u_pct_area <- 100 * t_90 * s_prop * a_psf / (sum(a_pa) + sum(a_lb))
 ```
 
-Equation 48 uses the same formula as the stock discount, with one difference. The measured area is scaled up, because more project deforestation means fewer credits. Equations 49 and 51 apply the factor and divide by the years monitored.
+#### Equations 48 to 52: Inflation {#eq48}
 
-$$AD_{MP,i} = \frac{A_{PA,UDef,i} \times (1 + IF_{UDef})}{MPL} \tag{49, 51}$$
+Equation 48 uses the same formula as the stock discount, with one difference. The measured area is scaled up, because more project deforestation means fewer credits. Equations 49 to 52 apply the factor to both zones and divide by the years monitored.
+
+$$AD_{MP,i} = \frac{A_{UDef,i} \times (1 + IF_{UDef})}{MPL} \tag{49 to 52}$$
 
 where $IF_{UDef}$ is the inflation factor and $MPL$ is the length of the monitoring period (years).
 
-```{r eq48-51}
-if_area = adjustment(u_pct_area)
-ad_mp   = a_pa * (1 + if_area) / years
+```{r}
+#| label: eq48-52
+if_area <- adjustment(u_pct_area)
+areas <- data.frame(ad_bsl, pa_measured = as.numeric(a_pa) / years,
+                    pa_mp = as.numeric(a_pa) * (1 + if_area) / years, lb_mp = as.numeric(a_lb) * (1 + if_area) / years)
+write.csv(areas, "assets/outputs/05-areas.csv", row.names = FALSE)
+write.csv(data.frame(item = c("df_dC", "if_area", "years"), value = c(df_dC, if_area, years)),
+          "assets/outputs/05-uncertainty.csv", row.names = FALSE)
 ```
-
-The sample gave `r round(sum(a_pa))` ha of deforestation in the project area over three years. Uncertainty for the whole sampling frame was `r sprintf("%.2f", u_pct_area)` per cent, so the area was raised by `r sprintf("%.2f", 100 * if_area)` per cent. The result was `r sprintf("%.1f", sum(ad_mp))` ha per year, against `r sum(ad_bsl)` ha per year in the baseline.
-
-The baseline rate carries its own deduction, made when the jurisdictional data are prepared. Uncertainty between 10 and 20 per cent scales the historical area down, and data above 20 per cent are not admissible.
-
-## 4. Risk Rating
-
-The buffer percentage comes from the AFOLU Non-Permanence Risk Tool, which projects complete online in the Verra Project Hub. Version 5.0 of its procedure sets the rules [@verra2025risk]. The tool scores internal, external and natural risks, adds the three scores and rounds the total up to a whole number. A total below 12 is raised to 12. A project fails if its total exceeds 60, or if a category exceeds its own limit.
-
-```{r risk}
-risk = data.frame(
-  category = c("Internal", "External", "Natural"),
-  rating   = c(8, 2, 3.75),   # dummy data
-  limit    = c(35, 20, 35))
-
-buffer_rating = function(rating, limit) {
-  total = ceiling(sum(rating))
-  if (any(rating > limit) || total > 60) stop("Project fails the risk analysis")
-  max(total, 12)
-}
-buffer_pct = buffer_rating(risk$rating, risk$limit)
-```
-
-*Table 4: Non-permanence risk ratings, dummy data*
-
-```{r table4}
-#| echo: false
-knitr::kable(
-  rbind(risk, data.frame(category = "**Overall, rounded up**",
-                         rating = buffer_pct, limit = 60)),
-  col.names = c("Risk category", "Rating", "Highest allowed"))
-```
-
-The ratings summed to `r sum(risk$rating)`, which rounded up to a buffer of `r buffer_pct` per cent.
-
-## 5. Buffer Contribution
-
-The buffer is a share of the carbon benefit inside the project area, which is baseline emissions minus project emissions. Other greenhouse gas emissions, such as methane from fire, are removed first. VMD0055 states that "Leakage emissions do not factor into the buffer calculations."
-
-$$Buffer_{Total,t} = \left((\Delta C_{BSL,t} - GHG_{BSL,t}) - (\Delta C_{MP,t} - GHG_{MP,t})\right) \times \frac{Buffer_\%}{100} \tag{87}$$
-
-where $\Delta C_{BSL,t}$ and $\Delta C_{MP,t}$ are the baseline and project emissions in year $t$, and $GHG$ is the part that comes from other greenhouse gas sources (tCO2e). Version 1.2 calculates each year separately, where version 1.1 used running totals.
-
-Equations 18 and 53 set the timing of those emissions. Aboveground carbon is emitted in the year of clearing. Belowground carbon is emitted over 10 years and soil carbon over 20 years. The example left out tree harvesting, wood products, dead wood, litter, fire and fertiliser emissions, so both $GHG$ terms are zero.
-
-```{r eq87}
-# Equations 12 to 14: discounted emission per hectare, by pool and stratum
-dCc = tapply(stocks$dC * (1 - df_dC), list(stocks$stratum, stocks$pool), sum)
-
-# Equations 18 and 53: annual emissions under constant yearly deforestation.
-# Valid for the first 10 years, before the belowground emissions run out.
-annual = function(ad, t) {
-  stopifnot(t <= 10)
-  sum(ad * (dCc[names(ad), "Aboveground"] +
-            t * dCc[names(ad), "Belowground"] / 10 +
-            t * dCc[names(ad), "Soil"] / 20))
-}
-year = 1:years
-bsl  = sapply(year, function(t) annual(ad_bsl, t))
-mp   = sapply(year, function(t) annual(ad_mp, t))
-
-buffer = (bsl - mp) * buffer_pct / 100
-```
-
-*Table 5: Yearly emissions and buffer contribution (tCO2e), dummy data*
-
-```{r table5}
-#| echo: false
-knitr::kable(
-  data.frame(year, round(bsl), round(mp), round(bsl - mp), round(buffer)),
-  format.args = list(big.mark = ","),
-  col.names = c("Year", "Baseline", "Project", "Benefit", "Buffer"))
-```
-
-Over three years, the benefit was `r format(round(sum(bsl - mp)), big.mark = ",")` tCO2e and the buffer held `r format(round(sum(buffer)), big.mark = ",")` tCO2e of it.
-
-## 6. Final Credits
-
-Leakage is subtracted at this last stage. Equation 86 gives the net emission reductions, and equation 88 gives the credits for each year after the buffer is withheld. Credits are rounded down to whole units. Net reductions are set to zero in any year when leakage exceeds the carbon benefit.
-
-$$NER_t = \Delta C_{BSL,t} - \Delta C_{MP,t} - \Delta C_{LK,t} \tag{86}$$
-
-$$VCU_t = NER_t - Buffer_{Total,t} \tag{88}$$
-
-where $NER_t$ is the net emission reduction and $\Delta C_{LK,t}$ is the leakage in year $t$ (tCO2e). Verified Carbon Units, $VCU_t$, are the credits issued for the year.
-
-```{r eq86-88}
-leakage = rep(5000, years)   # dummy data (tCO2e per year)
-ner     = bsl - mp - leakage
-ner     = ifelse(bsl - mp > 0 & ner < 0, 0, ner)
-vcu     = floor(ner - buffer)
-```
-
-*Table 6: Credits issued in each year (tCO2e), dummy data*
-
-```{r table6}
-#| echo: false
-credits = data.frame(
-  Year     = as.character(year),
-  Benefit  = bsl - mp,
-  Leakage  = leakage,
-  Buffer   = buffer,
-  Credits  = vcu)
-credits = rbind(credits, data.frame(Year = "**Total**", t(colSums(credits[-1]))))
-knitr::kable(credits, digits = 0, format.args = list(big.mark = ","), align = "lrrrr")
-```
-
-```{r no-uncertainty}
-#| echo: false
-# Same project with both uncertainty adjustments set to zero
-dCc_adj = dCc
-dCc     = dCc / (1 - df_dC)
-benefit = sapply(year, function(t) annual(ad_bsl, t) - annual(a_pa / years, t))
-vcu_0   = sum(floor(benefit * (1 - buffer_pct / 100) - leakage))
-dCc     = dCc_adj
-lost    = vcu_0 - sum(vcu)
-```
-
-The project earned `r format(sum(vcu), big.mark = ",")` credits over three years. With uncertainty at or below 10 per cent for both stocks and area, it would have earned `r format(vcu_0, big.mark = ",")`. The two uncertainty adjustments therefore cost `r format(round(lost), big.mark = ",")` credits, or `r sprintf("%.1f", 100 * lost / vcu_0)` per cent.
-
-The formulas follow VMD0055 V1.2 and version 5.0 of the risk tool procedure. Projects should check them against the versions in force at the time of verification.
-
-#### Runtime Info
 
 ```{r}
-devtools::session_info()
+#| label: tbl-areas
+#| tbl-cap: "Baseline and monitored deforestation (ha per year), dummy monitoring data"
+#| echo: false
+show_table(data.frame(Zone = c("Project area", "Leakage belt"), Baseline = c(sum(areas$pa), sum(areas$lb)),
+                      Monitored = c(sum(areas$pa_mp), sum(areas$lb_mp))), digits = 1)
 ```
+
+The sample gave `r num(sum(a_pa))` ha of deforestation in the project area over three years. Uncertainty for the whole sampling frame was `r num(u_pct_area, 2)` per cent, so the area was `r ifelse(if_area > 0, paste("raised by", num(100 * if_area, 2), "per cent"), "left unchanged")`. The result was `r num(sum(areas$pa_mp), 1)` ha per year, against `r num(sum(areas$pa), 1)` ha per year in the baseline.
+
+```{r}
+#| label: fig-adjustment
+#| fig-cap: "Adjustment by level of uncertainty. The points mark the stocks and areas of the example."
+#| echo: false
+#| fig-height: 3.4
+curve <- data.frame(u = seq(0, 30, 0.01)); curve$a <- 100 * adjustment(curve$u)
+marks <- data.frame(u = c(u_pct_dC, u_pct_area), what = c("Carbon stocks", "Deforested area"))
+marks$a <- 100 * adjustment(marks$u)
+ggplot(curve, aes(u, a)) +
+  geom_line(data = subset(curve, u <= 10), colour = grey, linewidth = 1) +
+  geom_line(data = subset(curve, u > 10), colour = grey, linewidth = 1) +
+  geom_point(data = marks, aes(colour = what, shape = what, size = what), stroke = 1.3) +
+  scale_shape_manual(values = c("Carbon stocks" = 1, "Deforested area" = 16), name = NULL) +
+  scale_size_manual(values = c("Carbon stocks" = 6, "Deforested area" = 2.5), name = NULL) +
+  scale_colour_manual(values = c("Carbon stocks" = green, "Deforested area" = red)) +
+  labs(x = "Uncertainty (%)", y = "Adjustment (%)", colour = NULL) + theme_guide()
+```
+
+The baseline rate carries its own deduction, made when the jurisdictional data are prepared. The [Baseline](baseline.qmd) chapter shows that step.
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

@@ -11,8 +11,6 @@ $link-color: #75AADB;
 
 /* Fonts */
 $font-family-sans-serif: "Source Sans Pro", -apple-system, "system-ui", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-$font-size-root: 17px;
-$toc-font-size: 12px;
 
 /* Code Chunk */
 $code-block-bg-alpha: -.8;
@@ -25,12 +23,7 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 40px;
 }
 
-/* One size for every table */
-main table.table {
-  font-size: 0.875em;
-}
-
-/* Verra logo above the table of contents, as in VM0010.
+/* Verra logo above the table of contents, the same in every guide.
    Source: https://verra.org/wp-content/uploads/2024/11/VCS-overview-300x254-1.webp */
 #TOC::before {
   content: "";
@@ -42,4 +35,72 @@ main table.table {
   background-position: 50% 50%;
   padding-top: 5px !important;
   background-repeat: no-repeat;
+}
+
+/* Table and figure captions, italic and aligned left */
+main figcaption,
+main caption,
+main .quarto-float-caption {
+  font-style: italic;
+  text-align: left !important;
+}
+
+/* Keep every heading in the table of contents visible */
+#TOC ul.collapse {
+  display: block;
+}
+
+/* Verra logo at the right of the home page title */
+body:has(.quarto-listing) #title-block-header {
+  background: url(assets/verra-logo.webp) right center / auto 50px no-repeat;
+}
+
+/* Page text fills the window, between the menu and the contents */
+@media (min-width: 992px) {
+  body.docked #quarto-content {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 260px;
+    column-gap: 2rem;
+    padding-right: 2rem;
+  }
+  body.docked #quarto-content > #quarto-sidebar {
+    grid-column: 1;
+  }
+  body.docked #quarto-content > main {
+    display: block;
+    grid-column: 2;
+  }
+  body.docked #quarto-content > #quarto-margin-sidebar {
+    grid-column: 3;
+  }
+  body.docked.fullcontent #quarto-content > main {
+    grid-column: 2 / -1;
+  }
+  body.docked.fullcontent #quarto-content > #quarto-margin-sidebar {
+    display: none;
+  }
+  .quarto-listing-default .quarto-post .metadata {
+    flex: 0 0 150px;
+  }
+  .quarto-listing-default .quarto-post .body {
+    flex: 1 1 0;
+  }
+  .quarto-listing-default .quarto-post .thumbnail {
+    flex: 0 0 280px;
+  }
+}
+
+/* Wide equations and tables scroll inside the page */
+main .math.display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+@media (max-width: 991.98px) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
 }
