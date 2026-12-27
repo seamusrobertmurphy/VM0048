@@ -62,7 +62,6 @@ knitr::opts_chunk$set(
   warning = FALSE,
   error = TRUE, 
   comment = NA, 
-  out.extra = 'loading="lazy"',
   tidy.opts = list(
     width.cutoff = 60)
   ) 
@@ -209,7 +208,7 @@ tmap::tm_shape(aoi_country) + tmap::tm_borders(col="purple", lwd=2) +
 ```{r}
 #| echo: false
 
-knitr::include_graphics("https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/baseline-aoi-map.png")
+knitr::include_graphics("assets/MAPS/baseline-aoi-map.png")
 ```
 
 *Figure 1: Map showing area of interest polygons*
@@ -453,12 +452,12 @@ plot(NDVI_2024,main="NDVI, 2024",border="gray")
 #| echo: false
 
 knitr::include_graphics(c(
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-histogram-2014.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-histogram-2019.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-histogram-2024.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-2014.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-2019.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-2024.png"))
+  "assets/MAPS/ndvi-histogram-2014.png",
+  "assets/MAPS/ndvi-histogram-2019.png",
+  "assets/MAPS/ndvi-histogram-2024.png",
+  "assets/MAPS/ndvi-2014.png",
+  "assets/MAPS/ndvi-2019.png",
+  "assets/MAPS/ndvi-2024.png"))
 ```
 
 *Figure 2: Multi-temporal satellite composites showing NDVI composites across the baseline period.*
@@ -1095,12 +1094,12 @@ land_cover_summary
 #| echo: false
 
 knitr::include_graphics(c(
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-eastern-2014.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-eastern-2019.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-eastern-2024.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-kenema-2014.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-kenema-2019.png",
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-kenema-2024.png"))
+  "assets/MAPS/land-cover-eastern-2014.png",
+  "assets/MAPS/land-cover-eastern-2019.png",
+  "assets/MAPS/land-cover-eastern-2024.png",
+  "assets/MAPS/land-cover-kenema-2014.png",
+  "assets/MAPS/land-cover-kenema-2019.png",
+  "assets/MAPS/land-cover-kenema-2024.png"))
 ```
 
 ```{r}
@@ -1181,7 +1180,7 @@ knitr::kable(read.csv("./assets/tables/forest-cover-summary.csv", check.names = 
 #| echo: false
 
 knitr::include_graphics(c(
-  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/forest-loss-2014-2024.png"))
+  "assets/MAPS/forest-loss-2014-2024.png"))
 ```
 
 ###### *Annualized Deforestation*
@@ -1284,7 +1283,7 @@ tmap::tm_shape(deforestation_baseline) +
 ```{r}
 #| echo: false
 
-knitr::include_graphics("https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/baseline-deforestation-map.png")
+knitr::include_graphics("assets/MAPS/baseline-deforestation-map.png")
 ```
 
 #### Baseline Emissions

@@ -174,7 +174,7 @@ map_boundaries
 tmap::tmap_save(map_boundaries, "./assets/outputs/leakage-01-boundaries.png", width=7, height=7.5, dpi=130)
 ```
 
-![Figure 1: Kambui Hills reserve (red), districts (white) and the national boundary of Sierra Leone (orange).](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-01-boundaries.png){loading="lazy"}
+![Figure 1: Kambui Hills reserve (red), districts (white) and the national boundary of Sierra Leone (orange).](assets/outputs/leakage-01-boundaries.png)
 
 ### Derive Leakage Belt
 
@@ -203,7 +203,7 @@ map_buffer
 tmap::tmap_save(map_buffer, "./assets/outputs/leakage-02-buffer.png", width=7, height=7.5, dpi=130)
 ```
 
-![Figure 2: Land within 10 km of the reserve (yellow), with the reserve outlined in white.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-02-buffer.png){loading="lazy"}
+![Figure 2: Land within 10 km of the reserve (yellow), with the reserve outlined in white.](assets/outputs/leakage-02-buffer.png)
 
 2.  Concave Hull Application:
 
@@ -235,7 +235,7 @@ sf::st_write(leakage_belt, "./assets/LEAKAGE/leakage_belt_10km.gpkg", delete_dsn
 tmap::tmap_save(map_belt, "./assets/outputs/leakage-03-belt.png", width=7, height=7.5, dpi=130)
 ```
 
-![Figure 3: Leakage belt before any exclusion (yellow), with the reserve cut out.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-03-belt.png){loading="lazy"}
+![Figure 3: Leakage belt before any exclusion (yellow), with the reserve cut out.](assets/outputs/leakage-03-belt.png)
 
 ```{r, echo=F, message=F, warning=F, error=F, comment=NA, eval=F}
 leakage_belt   = sf::st_read("./assets/LEAKAGE/leakage_belt_10km.gpkg", quiet=TRUE) 
@@ -336,7 +336,7 @@ sf::st_write(roads_mask, "./assets/LEAKAGE/mask_roads_10km.gpkg", delete_dsn=T, 
 tmap::tmap_save(map_roads, "./assets/outputs/leakage-04-roads.png", width=7, height=7.5, dpi=130)
 ```
 
-![Figure 4: Land within 10 km of a road (pink), main roads (red), minor roads (green) and the reserve (white).](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-04-roads.png){loading="lazy"}
+![Figure 4: Land within 10 km of a road (pink), main roads (red), minor roads (green) and the reserve (white).](assets/outputs/leakage-04-roads.png)
 
 ```{r, echo=F, eval=FALSE}
 roads_one = roads_ext |> dplyr::filter(highway %in% c("trunk", "primary", "secondary"))
@@ -443,7 +443,7 @@ map_wetlands
 tmap::tmap_save(map_wetlands, "./assets/outputs/leakage-05-wetlands.png", width=9, height=7.5, dpi=130)
 ```
 
-![Figure 5: Wetland classes within 10 km of the reserve, from the Global Lakes and Wetlands Database.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-05-wetlands.png){loading="lazy"}
+![Figure 5: Wetland classes within 10 km of the reserve, from the Global Lakes and Wetlands Database.](assets/outputs/leakage-05-wetlands.png)
 
 *Implementation steps:*
 
@@ -484,7 +484,7 @@ map_protected
 tmap::tmap_save(map_protected, "./assets/outputs/leakage-06-protected.png", width=9, height=7.5, dpi=130)
 ```
 
-![Figure 6: Other protected areas near the reserve, from the World Database on Protected Areas.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-06-protected.png){loading="lazy"}
+![Figure 6: Other protected areas near the reserve, from the World Database on Protected Areas.](assets/outputs/leakage-06-protected.png)
 
 #### Slope Mask
 
@@ -536,7 +536,7 @@ map_slope
 tmap::tmap_save(map_slope, "./assets/outputs/leakage-07-slope.png", width=7, height=7.5, dpi=130)
 ```
 
-![Figure 7: Slopes above 10% (purple) over the leakage belt (yellow).](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-07-slope.png){loading="lazy"}
+![Figure 7: Slopes above 10% (purple) over the leakage belt (yellow).](assets/outputs/leakage-07-slope.png)
 
 ```{r, echo=F, eval=F}
 #slope polygon is too large so reverted to raster mask for mapping
@@ -593,7 +593,7 @@ map_filtered
 tmap::tmap_save(map_filtered, "./assets/outputs/leakage-08-filtered.png", width=7, height=7.5, dpi=130)
 ```
 
-![Figure 8: Leakage belt left after all four masks (yellow), before land without forest was removed.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-08-filtered.png){loading="lazy"}
+![Figure 8: Leakage belt left after all four masks (yellow), before land without forest was removed.](assets/outputs/leakage-08-filtered.png)
 
 ```{r, echo=FALSE, eval=FALSE}
 leakage_belt_valid = sf::st_read("./assets/LEAKAGE/leakage_belt_10km_filtered.gpkg", quiet=TRUE) |> sf::st_make_valid() |> sf::st_cast()
@@ -645,7 +645,7 @@ map_review
 tmap::tmap_save(map_review, "./assets/outputs/leakage-09-review.png", width=10, height=8, dpi=130)
 ```
 
-![Figure 9: Belt, masks, roads and settlements together.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-09-review.png){loading="lazy"}
+![Figure 9: Belt, masks, roads and settlements together.](assets/outputs/leakage-09-review.png)
 
 ```{r, echo=F, eval=F}
 slope_mask = sf::st_read("./assets/LEAKAGE/mask_slope_10pc.gpkg", quiet=TRUE)
@@ -841,7 +841,7 @@ ggplot2::ggsave("assets/outputs/leakage-kambui-map.png", kambui_map,
                 width = 9, height = 6.5, dpi = 200, bg = "white")
 ```
 
-![Figure 10: Leakage belt around the Kambui Hills reserve, Sierra Leone, after each exclusion. Red lines are main roads.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-kambui-map.png){loading="lazy"}
+![Figure 10: Leakage belt around the Kambui Hills reserve, Sierra Leone, after each exclusion. Red lines are main roads.](assets/outputs/leakage-kambui-map.png)
 
 #### Project Code
 
