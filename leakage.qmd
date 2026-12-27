@@ -691,7 +691,7 @@ Sys.setenv(RETICULATE_PYTHON = "/opt/local/bin/python3")
 
 ```{python}
 #| label: kambui-layers
-#| eval: !expr '!file.exists("assets/LEAKAGE/forest_2025.tif")'
+#| eval: !expr 'build && !file.exists("assets/LEAKAGE/forest_2025.tif")'
 import ee, requests
 ee.Initialize(project="murphys-deforisk")
 
