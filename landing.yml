@@ -1,6 +1,6 @@
 - title: Baseline Emissions
   path: ./baseline.qmd
-  image: assets/outputs/baseline-icon-b.png
+  image: https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/baseline-icon-b.png
   description: >
     A workflow for deriving baseline emissions from reference period compliant the VM0048 (V1.0) consolidated methodology.
   categories: [Baseline]
@@ -8,7 +8,7 @@
 
 - title: Deforestation Risk
   path: ./deforisk.qmd
-  image: assets/outputs/deforisk-icon.png
+  image: https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/deforisk-icon.png
   description: >
     A workflow for deriving jurisdictional allocated deforestation risk mapping compliant with Verra’s VMD0055 (V1.2) module.
   categories: [Risk]
@@ -16,7 +16,7 @@
   
 - title: Leakage Belt
   path: ./leakage.qmd
-  image: assets/outputs/leakage-icon.png
+  image: https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-icon.png
   description: >
     Geospatial methodology to delineate a VMD0055-compliant leakage belt, including procedural guidelines for meeting the VM0048 standard, an overview of data sources and their qualifying criteria, and methodological recommendations for data processing tasks and reporting accuracy metrics.
   categories: [Leakage]

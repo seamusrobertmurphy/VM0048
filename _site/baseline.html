@@ -401,7 +401,7 @@ div.column {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="./assets/MAPS/baseline-aoi-map.png" class="img-fluid figure-img" width="1000"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/baseline-aoi-map.png" class="img-fluid figure-img" loading="lazy"></p>
 </figure>
 </div>
 </div>
@@ -680,24 +680,24 @@ div.column {
 <div class="cell quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/ndvi-histogram-2014.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-histogram-2014.png" class="img-fluid" loading="lazy"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/ndvi-histogram-2019.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-histogram-2019.png" class="img-fluid" loading="lazy"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/ndvi-histogram-2024.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-histogram-2024.png" class="img-fluid" loading="lazy"></p>
 </div>
 </div>
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/ndvi-2014.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-2014.png" class="img-fluid" loading="lazy"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/ndvi-2019.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-2019.png" class="img-fluid" loading="lazy"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/ndvi-2024.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/ndvi-2024.png" class="img-fluid" loading="lazy"></p>
 </div>
 </div>
 </div>
@@ -795,215 +795,253 @@ Band names: ['BLUE', 'GREEN', 'RED', 'NIR08', 'SWIR16', 'SWIR22', 'NDVI']</code>
 <span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame([f[<span class="st">'properties'</span>] <span class="cf">for</span> f <span class="kw">in</span> out[<span class="st">'features'</span>]])</span>
 <span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> year <span class="kw">in</span> (<span class="dv">2014</span>, <span class="dv">2019</span>, <span class="dv">2024</span>):</span>
 <span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    table <span class="op">=</span> pd.concat([signatures(year, k) <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="bu">len</span>(points), <span class="dv">50</span>)])</span>
-<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>    table.to_csv(<span class="ss">f'./assets/LULC/inputs/training_samples/signatures_</span><span class="sc">{</span>year<span class="sc">}</span><span class="ss">.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>    table.to_csv(<span class="ss">f'./assets/LULC/inputs/training_samples/signatures_</span><span class="sc">{</span>year<span class="sc">}</span><span class="ss">.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> folder <span class="kw">in</span> (<span class="st">'cube_2014'</span>, <span class="st">'cube_2019'</span>, <span class="st">'cube_2024'</span>, <span class="st">'DEM'</span>):</span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name <span class="kw">in</span> <span class="bu">sorted</span>(os.listdir(<span class="ss">f'./data/</span><span class="sc">{</span>folder<span class="sc">}</span><span class="ss">'</span>)):</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>folder<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<pre><code>cube_2014/LANDSAT_OLI_EASTERN_BLUE_2014.tif
+cube_2014/LANDSAT_OLI_EASTERN_GREEN_2014.tif
+cube_2014/LANDSAT_OLI_EASTERN_NDVI_2014.tif
+cube_2014/LANDSAT_OLI_EASTERN_NIR08_2014.tif
+cube_2014/LANDSAT_OLI_EASTERN_RED_2014.tif
+cube_2014/LANDSAT_OLI_EASTERN_SWIR16_2014.tif
+cube_2014/LANDSAT_OLI_EASTERN_SWIR22_2014.tif
+cube_2019/LANDSAT_OLI_EASTERN_BLUE_2019.tif
+cube_2019/LANDSAT_OLI_EASTERN_GREEN_2019.tif
+cube_2019/LANDSAT_OLI_EASTERN_NDVI_2019.tif
+cube_2019/LANDSAT_OLI_EASTERN_NIR08_2019.tif
+cube_2019/LANDSAT_OLI_EASTERN_RED_2019.tif
+cube_2019/LANDSAT_OLI_EASTERN_SWIR16_2019.tif
+cube_2019/LANDSAT_OLI_EASTERN_SWIR22_2019.tif
+cube_2024/LANDSAT_OLI_EASTERN_BLUE_2024.tif
+cube_2024/LANDSAT_OLI_EASTERN_GREEN_2024.tif
+cube_2024/LANDSAT_OLI_EASTERN_NDVI_2024.tif
+cube_2024/LANDSAT_OLI_EASTERN_NIR08_2024.tif
+cube_2024/LANDSAT_OLI_EASTERN_RED_2024.tif
+cube_2024/LANDSAT_OLI_EASTERN_SWIR16_2024.tif
+cube_2024/LANDSAT_OLI_EASTERN_SWIR22_2024.tif
+DEM/DEM_SRTMGL1_1ARCSEC_30M.tif</code></pre>
 <p>The export generates 21 individual band files, covering six reflectance bands and NDVI in each of three years, plus one elevation layer. Each file maintains consistent 30-meter spatial resolution and geographic projection for seamless integration with subsequent analysis workflows.</p>
 </section>
 <section id="stack-rasters" class="level6">
 <h6 class="anchored" data-anchor-id="stack-rasters"><em>Stack Rasters</em></h6>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">terraOptions</span>(<span class="at">memmax=</span><span class="fl">0.4</span>)   <span class="co"># keep large layers on disk</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>BLUE_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_BLUE_2014.tif"</span>) </span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>BLUE_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_BLUE_2019.tif"</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>BLUE_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_BLUE_2024.tif"</span>)</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>GREEN_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_GREEN_2014.tif"</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>GREEN_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_GREEN_2019.tif"</span>)</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>GREEN_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_GREEN_2024.tif"</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>NIR08_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_NIR08_2014.tif"</span>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>NIR08_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_NIR08_2019.tif"</span>)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>NIR08_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_NIR08_2024.tif"</span>)</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>RED_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_RED_2014.tif"</span>)</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>RED_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_RED_2019.tif"</span>)</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>RED_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_RED_2024.tif"</span>)</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>SWIR16_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_SWIR16_2014.tif"</span>)</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>SWIR16_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_SWIR16_2019.tif"</span>)</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>SWIR16_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_SWIR16_2024.tif"</span>)</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>SWIR22_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_SWIR22_2014.tif"</span>)</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>SWIR22_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_SWIR22_2019.tif"</span>)</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>SWIR22_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_SWIR22_2024.tif"</span>)</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>NDVI_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_NDVI_2014.tif"</span>)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>NDVI_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_NDVI_2019.tif"</span>)</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>NDVI_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_NDVI_2024.tif"</span>)</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>DEM<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/DEM/DEM_SRTMGL1_1ARCSEC_30M.tif"</span>)</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>NDVI_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NDVI_2014, <span class="st">"EPSG:4326"</span>)</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>NDVI_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NDVI_2019, <span class="st">"EPSG:4326"</span>)</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>NDVI_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NDVI_2024, <span class="st">"EPSG:4326"</span>)</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>BLUE_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(BLUE_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>BLUE_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(BLUE_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>BLUE_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(BLUE_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>GREEN_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(GREEN_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>GREEN_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(GREEN_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>GREEN_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(GREEN_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>NIR08_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NIR08_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>NIR08_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NIR08_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>NIR08_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NIR08_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>RED_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(RED_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>RED_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(RED_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>RED_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(RED_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>SWIR16_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR16_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>SWIR16_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR16_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>SWIR16_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR16_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>SWIR22_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR22_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>SWIR22_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR22_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>SWIR22_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR22_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>()</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>NDVI_2014 <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(NDVI_2014) </span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>NDVI_2019 <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(NDVI_2019) </span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>NDVI_2024 <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(NDVI_2024) </span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(BLUE_2014, <span class="st">"./data/STACK/BLUE_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(BLUE_2019, <span class="st">"./data/STACK/BLUE_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(BLUE_2024, <span class="st">"./data/STACK/BLUE_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(GREEN_2014, <span class="st">"./data/STACK/GREEN_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(GREEN_2019, <span class="st">"./data/STACK/GREEN_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(GREEN_2024, <span class="st">"./data/STACK/GREEN_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NIR08_2014, <span class="st">"./data/STACK/NIR08_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NIR08_2019, <span class="st">"./data/STACK/NIR08_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NIR08_2024, <span class="st">"./data/STACK/NIR08_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(RED_2014, <span class="st">"./data/STACK/RED_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(RED_2019, <span class="st">"./data/STACK/RED_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(RED_2024, <span class="st">"./data/STACK/RED_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR16_2014, <span class="st">"./data/STACK/SWIR16_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR16_2019, <span class="st">"./data/STACK/SWIR16_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR16_2024, <span class="st">"./data/STACK/SWIR16_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR22_2014, <span class="st">"./data/STACK/SWIR22_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR22_2019, <span class="st">"./data/STACK/SWIR22_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR22_2024, <span class="st">"./data/STACK/SWIR22_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NDVI_2014, <span class="st">"./data/STACK/NDVI_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NDVI_2019, <span class="st">"./data/STACK/NDVI_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NDVI_2024, <span class="st">"./data/STACK/NDVI_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a><span class="co"># https://github.com/tilezen/joerd/blob/master/docs/data-sources.md#what-is-the-ground-resolution</span></span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>grid<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/STACK/NDVI_2014.tif"</span>)</span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>DEM<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/DEM/DEM_SRTMGL1_1ARCSEC_30M.tif"</span>) <span class="sc">|&gt;</span> terra<span class="sc">::</span><span class="fu">project</span>(grid)</span>
-<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>DEM<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">mask</span>(DEM, grid)</span>
-<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>DEM_raster<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(DEM)</span>
-<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(DEM_raster, <span class="st">"./data/STACK/DEM.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
-<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>BLUE_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/BLUE_2014.tif"</span>)</span>
-<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a>BLUE_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/BLUE_2019.tif"</span>)</span>
-<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>BLUE_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/BLUE_2024.tif"</span>)</span>
-<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>GREEN_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/GREEN_2014.tif"</span>)</span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>GREEN_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/GREEN_2019.tif"</span>)</span>
-<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a>GREEN_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/GREEN_2024.tif"</span>)</span>
-<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>NIR08_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NIR08_2014.tif"</span>)</span>
-<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>NIR08_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NIR08_2019.tif"</span>)</span>
-<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>NIR08_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NIR08_2024.tif"</span>)</span>
-<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>RED_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/RED_2014.tif"</span>)</span>
-<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>RED_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/RED_2019.tif"</span>)</span>
-<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>RED_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/RED_2024.tif"</span>)</span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>SWIR16_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR16_2014.tif"</span>)</span>
-<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>SWIR16_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR16_2019.tif"</span>)</span>
-<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>SWIR16_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR16_2024.tif"</span>)</span>
-<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a>SWIR22_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR22_2014.tif"</span>)</span>
-<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>SWIR22_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR22_2019.tif"</span>)</span>
-<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a>SWIR22_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR22_2024.tif"</span>)</span>
-<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>NDVI_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NDVI_2014.tif"</span>)</span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>NDVI_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NDVI_2019.tif"</span>)</span>
-<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>NDVI_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NDVI_2024.tif"</span>)</span>
-<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>DEM<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/DEM.tif"</span>)</span>
-<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>STACK <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">stack</span>(NDVI_2014, NDVI_2019, NDVI_2024,</span>
-<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>          BLUE_2014, BLUE_2019, BLUE_2024, </span>
-<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>          GREEN_2014, GREEN_2019, GREEN_2024,</span>
-<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>          NIR08_2014, NIR08_2019, NIR08_2024, </span>
-<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a>          RED_2014, RED_2019, RED_2024, </span>
-<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a>          SWIR16_2014, SWIR16_2019, SWIR16_2024, </span>
-<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>          SWIR22_2014, SWIR22_2019, SWIR22_2024,</span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>          DEM)</span>
-<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(STACK,</span>
-<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a>  <span class="st">"./assets/LULC/inputs/LANDSAT_OLI_EASTERN_STACK-&amp;-DEM_2014_2024.tif"</span>,</span>
-<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>  <span class="at">format =</span> <span class="st">"GTiff"</span>, </span>
-<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>  <span class="at">datatype =</span> <span class="st">"INT2S"</span>, </span>
-<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>  <span class="at">overwrite =</span> T)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">terraOptions</span>(<span class="at">memmax=</span><span class="fl">0.4</span>)   <span class="co"># keep large layers on disk</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>BLUE_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_BLUE_2014.tif"</span>) </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>BLUE_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_BLUE_2019.tif"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>BLUE_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_BLUE_2024.tif"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>GREEN_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_GREEN_2014.tif"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>GREEN_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_GREEN_2019.tif"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>GREEN_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_GREEN_2024.tif"</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>NIR08_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_NIR08_2014.tif"</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>NIR08_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_NIR08_2019.tif"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>NIR08_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_NIR08_2024.tif"</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>RED_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_RED_2014.tif"</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>RED_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_RED_2019.tif"</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>RED_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_RED_2024.tif"</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>SWIR16_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_SWIR16_2014.tif"</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>SWIR16_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_SWIR16_2019.tif"</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>SWIR16_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_SWIR16_2024.tif"</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>SWIR22_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_SWIR22_2014.tif"</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>SWIR22_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_SWIR22_2019.tif"</span>)</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>SWIR22_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_SWIR22_2024.tif"</span>)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>NDVI_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2014/LANDSAT_OLI_EASTERN_NDVI_2014.tif"</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>NDVI_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2019/LANDSAT_OLI_EASTERN_NDVI_2019.tif"</span>)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>NDVI_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/cube_2024/LANDSAT_OLI_EASTERN_NDVI_2024.tif"</span>)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>DEM<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/DEM/DEM_SRTMGL1_1ARCSEC_30M.tif"</span>)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>NDVI_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NDVI_2014, <span class="st">"EPSG:4326"</span>)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>NDVI_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NDVI_2019, <span class="st">"EPSG:4326"</span>)</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>NDVI_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NDVI_2024, <span class="st">"EPSG:4326"</span>)</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>BLUE_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(BLUE_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>BLUE_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(BLUE_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>BLUE_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(BLUE_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>GREEN_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(GREEN_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>GREEN_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(GREEN_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>GREEN_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(GREEN_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>NIR08_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NIR08_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>NIR08_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NIR08_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>NIR08_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(NIR08_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>RED_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(RED_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>RED_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(RED_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>RED_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(RED_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>SWIR16_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR16_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>SWIR16_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR16_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>SWIR16_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR16_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>SWIR22_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR22_2014, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>SWIR22_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR22_2019, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>() </span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>SWIR22_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(SWIR22_2024, NDVI_2014) <span class="sc">|&gt;</span> raster<span class="sc">::</span><span class="fu">raster</span>()</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>NDVI_2014 <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(NDVI_2014) </span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>NDVI_2019 <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(NDVI_2019) </span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>NDVI_2024 <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">raster</span>(NDVI_2024) </span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(BLUE_2014, <span class="st">"./data/STACK/BLUE_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(BLUE_2019, <span class="st">"./data/STACK/BLUE_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(BLUE_2024, <span class="st">"./data/STACK/BLUE_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(GREEN_2014, <span class="st">"./data/STACK/GREEN_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(GREEN_2019, <span class="st">"./data/STACK/GREEN_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(GREEN_2024, <span class="st">"./data/STACK/GREEN_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NIR08_2014, <span class="st">"./data/STACK/NIR08_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NIR08_2019, <span class="st">"./data/STACK/NIR08_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NIR08_2024, <span class="st">"./data/STACK/NIR08_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(RED_2014, <span class="st">"./data/STACK/RED_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(RED_2019, <span class="st">"./data/STACK/RED_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(RED_2024, <span class="st">"./data/STACK/RED_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR16_2014, <span class="st">"./data/STACK/SWIR16_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR16_2019, <span class="st">"./data/STACK/SWIR16_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR16_2024, <span class="st">"./data/STACK/SWIR16_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR22_2014, <span class="st">"./data/STACK/SWIR22_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR22_2019, <span class="st">"./data/STACK/SWIR22_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(SWIR22_2024, <span class="st">"./data/STACK/SWIR22_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NDVI_2014, <span class="st">"./data/STACK/NDVI_2014.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NDVI_2019, <span class="st">"./data/STACK/NDVI_2019.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(NDVI_2024, <span class="st">"./data/STACK/NDVI_2024.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a><span class="co"># https://github.com/tilezen/joerd/blob/master/docs/data-sources.md#what-is-the-ground-resolution</span></span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>grid<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/STACK/NDVI_2014.tif"</span>)</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>DEM<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/DEM/DEM_SRTMGL1_1ARCSEC_30M.tif"</span>) <span class="sc">|&gt;</span> terra<span class="sc">::</span><span class="fu">project</span>(grid)</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>DEM<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">mask</span>(DEM, grid)</span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>DEM_raster<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(DEM)</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(DEM_raster, <span class="st">"./data/STACK/DEM.tif"</span>, <span class="at">format =</span> <span class="st">"GTiff"</span>, <span class="at">overwrite =</span> T)</span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>BLUE_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/BLUE_2014.tif"</span>)</span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>BLUE_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/BLUE_2019.tif"</span>)</span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>BLUE_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/BLUE_2024.tif"</span>)</span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>GREEN_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/GREEN_2014.tif"</span>)</span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>GREEN_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/GREEN_2019.tif"</span>)</span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>GREEN_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/GREEN_2024.tif"</span>)</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>NIR08_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NIR08_2014.tif"</span>)</span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>NIR08_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NIR08_2019.tif"</span>)</span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>NIR08_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NIR08_2024.tif"</span>)</span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>RED_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/RED_2014.tif"</span>)</span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>RED_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/RED_2019.tif"</span>)</span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>RED_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/RED_2024.tif"</span>)</span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a>SWIR16_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR16_2014.tif"</span>)</span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>SWIR16_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR16_2019.tif"</span>)</span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>SWIR16_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR16_2024.tif"</span>)</span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>SWIR22_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR22_2014.tif"</span>)</span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>SWIR22_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR22_2019.tif"</span>)</span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a>SWIR22_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/SWIR22_2024.tif"</span>)</span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a>NDVI_2014<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NDVI_2014.tif"</span>)</span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a>NDVI_2019<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NDVI_2019.tif"</span>)</span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>NDVI_2024<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/NDVI_2024.tif"</span>)</span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>DEM<span class="ot">=</span>raster<span class="sc">::</span><span class="fu">raster</span>(<span class="st">"./data/STACK/DEM.tif"</span>)</span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>STACK <span class="ot">=</span> raster<span class="sc">::</span><span class="fu">stack</span>(NDVI_2014, NDVI_2019, NDVI_2024,</span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>          BLUE_2014, BLUE_2019, BLUE_2024, </span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>          GREEN_2014, GREEN_2019, GREEN_2024,</span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>          NIR08_2014, NIR08_2019, NIR08_2024, </span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>          RED_2014, RED_2019, RED_2024, </span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>          SWIR16_2014, SWIR16_2019, SWIR16_2024, </span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>          SWIR22_2014, SWIR22_2019, SWIR22_2024,</span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>          DEM)</span>
+<span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a>raster<span class="sc">::</span><span class="fu">writeRaster</span>(STACK,</span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a>  <span class="st">"./assets/LULC/inputs/LANDSAT_OLI_EASTERN_STACK-&amp;-DEM_2014_2024.tif"</span>,</span>
+<span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a>  <span class="at">format =</span> <span class="st">"GTiff"</span>, </span>
+<span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a>  <span class="at">datatype =</span> <span class="st">"INT2S"</span>, </span>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a>  <span class="at">overwrite =</span> T)</span>
+<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a>STACK</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<pre><code>class      : RasterStack 
+dimensions : 6464, 4933, 31886912, 22  (nrow, ncol, ncell, nlayers)
+resolution : 0.0002715837, 0.0002715837  (x, y)
+extent     : -11.60266, -10.26294, 7.331353, 9.08687  (xmin, xmax, ymin, ymax)
+crs        : +proj=longlat +datum=WGS84 +no_defs </code></pre>
 </section>
 </section>
 <section id="image-classification" class="level4">
 <h4 class="anchored" data-anchor-id="image-classification">Image Classification</h4>
 <p>We trained a Random Forest model fitted with 500 decision trees. The dataset was partitioned using a 70:30 ratio which was trained using Monte Carlo resampling regime (k=100). Accuracy assessments were reported using a confusion matrix. Uncertainty metrics were then used to explore best subset of variables according to magnitude and performances of recursive modeling, which informed final model selection.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>STACK<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/inputs/LANDSAT_OLI_EASTERN_STACK-&amp;-DEM_2014_2024.tif"</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">1</span>] <span class="ot">=</span> <span class="st">"NDVI_2014"</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">2</span>] <span class="ot">=</span> <span class="st">"NDVI_2019"</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">3</span>] <span class="ot">=</span> <span class="st">"NDVI_2024"</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">4</span>] <span class="ot">=</span> <span class="st">"BLUE_2014"</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">5</span>] <span class="ot">=</span> <span class="st">"BLUE_2019"</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">6</span>] <span class="ot">=</span> <span class="st">"BLUE_2024"</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">7</span>] <span class="ot">=</span> <span class="st">"GREEN_2014"</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">8</span>] <span class="ot">=</span> <span class="st">"GREEN_2019"</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">9</span>] <span class="ot">=</span> <span class="st">"GREEN_2024"</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">10</span>] <span class="ot">=</span> <span class="st">"NIR08_2014"</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">11</span>] <span class="ot">=</span> <span class="st">"NIR08_2019"</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">12</span>] <span class="ot">=</span> <span class="st">"NIR08_2024"</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">13</span>] <span class="ot">=</span> <span class="st">"RED_2014"</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">14</span>] <span class="ot">=</span> <span class="st">"RED_2019"</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">15</span>] <span class="ot">=</span> <span class="st">"RED_2024"</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">16</span>] <span class="ot">=</span> <span class="st">"SWIR16_2014"</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">17</span>] <span class="ot">=</span> <span class="st">"SWIR16_2019"</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">18</span>] <span class="ot">=</span> <span class="st">"SWIR16_2024"</span></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">19</span>] <span class="ot">=</span> <span class="st">"SWIR22_2014"</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">20</span>] <span class="ot">=</span> <span class="st">"SWIR22_2019"</span></span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">21</span>] <span class="ot">=</span> <span class="st">"SWIR22_2024"</span></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">22</span>] <span class="ot">=</span> <span class="st">"DEM"</span></span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="co"># extract yearly layers</span></span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>STACK_2014<span class="ot">=</span><span class="fu">subset</span>(STACK, <span class="fu">c</span>(<span class="st">"NDVI_2014"</span>,<span class="st">"BLUE_2014"</span>,<span class="st">"GREEN_2014"</span>,<span class="st">"NIR08_2014"</span>,</span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"RED_2014"</span>,<span class="st">"SWIR16_2014"</span>,<span class="st">"SWIR22_2014"</span>,<span class="st">"DEM"</span>))</span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="co"># extracted signatures, one row for each training point in the country</span></span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>signatures_2014 <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">"./assets/LULC/inputs/training_samples/signatures_2014.csv"</span>)</span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>samples_signatures_2014 <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">inner_join</span>(signatures_2014, sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(samples), <span class="at">by=</span><span class="st">"id"</span>)</span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>samples_signatures_2014<span class="sc">$</span>label <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(samples_signatures_2014<span class="sc">$</span>label)</span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="co"># training-test split, p=0.7 -&gt; 70% split</span></span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2014</span>)</span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>trainIndex_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">createDataPartition</span>(samples_signatures_2014<span class="sc">$</span>label,<span class="at">list=</span>F,<span class="at">p=</span><span class="fl">0.7</span>)</span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>trainData_2014  <span class="ot">&lt;-</span> samples_signatures_2014[trainIndex_2014,]  </span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>testData_2014   <span class="ot">&lt;-</span> samples_signatures_2014[<span class="sc">-</span>trainIndex_2014,] </span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a><span class="co"># interpolate NAs with class-median-normalization (NAs -&gt; missing cloud pixels)</span></span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>trainData_2014 <span class="ot">&lt;-</span> trainData_2014 <span class="sc">|&gt;</span> <span class="fu">group_by</span>(label) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric),</span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(.), <span class="fu">median</span>(., <span class="at">na.rm =</span> <span class="cn">TRUE</span>), .))) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>()</span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>testData_2014 <span class="ot">&lt;-</span> testData_2014 <span class="sc">|&gt;</span> <span class="fu">group_by</span>(label) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric),</span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(.), <span class="fu">median</span>(., <span class="at">na.rm =</span> <span class="cn">TRUE</span>), .))) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>()</span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a><span class="co"># assign model variables</span></span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>response  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"label"</span>)</span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>predictors_2014 <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>  <span class="st">"NDVI_2014"</span>, <span class="st">"BLUE_2014"</span>, <span class="st">"GREEN_2014"</span>, <span class="st">"RED_2014"</span>, </span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">"NIR08_2014"</span>, <span class="st">"SWIR16_2014"</span>, <span class="st">"SWIR22_2014"</span>, <span class="st">"DEM"</span></span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a><span class="co"># set training parameters</span></span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>cv_regime <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">trainControl</span>(</span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>  <span class="at">method          =</span> <span class="st">'cv'</span>,</span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>  <span class="at">number          =</span> <span class="dv">10</span>,</span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>  <span class="at">savePredictions =</span> T,</span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>  <span class="at">verboseIter     =</span> F</span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a><span class="co"># train classifier</span></span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>rf_model_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">train</span>(</span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>  label<span class="sc">~</span>.,</span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> trainData_2014[, <span class="fu">c</span>(predictors_2014, <span class="st">"label"</span>)], <span class="co"># drop ID var</span></span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">trControl =</span> cv_regime,</span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">method    =</span> <span class="st">"rf"</span>, </span>
-<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric    =</span> <span class="st">'Kappa'</span>, </span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree     =</span> <span class="dv">500</span>,</span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">tuneLength=</span> <span class="dv">6</span>,</span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance=</span> T</span>
-<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>STACK<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/inputs/LANDSAT_OLI_EASTERN_STACK-&amp;-DEM_2014_2024.tif"</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">1</span>] <span class="ot">=</span> <span class="st">"NDVI_2014"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">2</span>] <span class="ot">=</span> <span class="st">"NDVI_2019"</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">3</span>] <span class="ot">=</span> <span class="st">"NDVI_2024"</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">4</span>] <span class="ot">=</span> <span class="st">"BLUE_2014"</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">5</span>] <span class="ot">=</span> <span class="st">"BLUE_2019"</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">6</span>] <span class="ot">=</span> <span class="st">"BLUE_2024"</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">7</span>] <span class="ot">=</span> <span class="st">"GREEN_2014"</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">8</span>] <span class="ot">=</span> <span class="st">"GREEN_2019"</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">9</span>] <span class="ot">=</span> <span class="st">"GREEN_2024"</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">10</span>] <span class="ot">=</span> <span class="st">"NIR08_2014"</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">11</span>] <span class="ot">=</span> <span class="st">"NIR08_2019"</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">12</span>] <span class="ot">=</span> <span class="st">"NIR08_2024"</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">13</span>] <span class="ot">=</span> <span class="st">"RED_2014"</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">14</span>] <span class="ot">=</span> <span class="st">"RED_2019"</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">15</span>] <span class="ot">=</span> <span class="st">"RED_2024"</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">16</span>] <span class="ot">=</span> <span class="st">"SWIR16_2014"</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">17</span>] <span class="ot">=</span> <span class="st">"SWIR16_2019"</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">18</span>] <span class="ot">=</span> <span class="st">"SWIR16_2024"</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">19</span>] <span class="ot">=</span> <span class="st">"SWIR22_2014"</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">20</span>] <span class="ot">=</span> <span class="st">"SWIR22_2019"</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">21</span>] <span class="ot">=</span> <span class="st">"SWIR22_2024"</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(STACK)[<span class="dv">22</span>] <span class="ot">=</span> <span class="st">"DEM"</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="co"># extract yearly layers</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>STACK_2014<span class="ot">=</span><span class="fu">subset</span>(STACK, <span class="fu">c</span>(<span class="st">"NDVI_2014"</span>,<span class="st">"BLUE_2014"</span>,<span class="st">"GREEN_2014"</span>,<span class="st">"NIR08_2014"</span>,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"RED_2014"</span>,<span class="st">"SWIR16_2014"</span>,<span class="st">"SWIR22_2014"</span>,<span class="st">"DEM"</span>))</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="co"># extracted signatures, one row for each training point in the country</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>signatures_2014 <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">"./assets/LULC/inputs/training_samples/signatures_2014.csv"</span>)</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>samples_signatures_2014 <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">inner_join</span>(signatures_2014, sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(samples), <span class="at">by=</span><span class="st">"id"</span>)</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>samples_signatures_2014<span class="sc">$</span>label <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(samples_signatures_2014<span class="sc">$</span>label)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="co"># training-test split, p=0.7 -&gt; 70% split</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2014</span>)</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>trainIndex_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">createDataPartition</span>(samples_signatures_2014<span class="sc">$</span>label,<span class="at">list=</span>F,<span class="at">p=</span><span class="fl">0.7</span>)</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>trainData_2014  <span class="ot">&lt;-</span> samples_signatures_2014[trainIndex_2014,]  </span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>testData_2014   <span class="ot">&lt;-</span> samples_signatures_2014[<span class="sc">-</span>trainIndex_2014,] </span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a><span class="co"># interpolate NAs with class-median-normalization (NAs -&gt; missing cloud pixels)</span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>trainData_2014 <span class="ot">&lt;-</span> trainData_2014 <span class="sc">|&gt;</span> <span class="fu">group_by</span>(label) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric),</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(.), <span class="fu">median</span>(., <span class="at">na.rm =</span> <span class="cn">TRUE</span>), .))) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>()</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>testData_2014 <span class="ot">&lt;-</span> testData_2014 <span class="sc">|&gt;</span> <span class="fu">group_by</span>(label) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric),</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span> <span class="fu">ifelse</span>(<span class="fu">is.na</span>(.), <span class="fu">median</span>(., <span class="at">na.rm =</span> <span class="cn">TRUE</span>), .))) <span class="sc">|&gt;</span> <span class="fu">ungroup</span>()</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a><span class="co"># assign model variables</span></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>response  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"label"</span>)</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>predictors_2014 <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>  <span class="st">"NDVI_2014"</span>, <span class="st">"BLUE_2014"</span>, <span class="st">"GREEN_2014"</span>, <span class="st">"RED_2014"</span>, </span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>  <span class="st">"NIR08_2014"</span>, <span class="st">"SWIR16_2014"</span>, <span class="st">"SWIR22_2014"</span>, <span class="st">"DEM"</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a><span class="co"># set training parameters</span></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>cv_regime <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">trainControl</span>(</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>  <span class="at">method          =</span> <span class="st">'cv'</span>,</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>  <span class="at">number          =</span> <span class="dv">10</span>,</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>  <span class="at">savePredictions =</span> T,</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>  <span class="at">verboseIter     =</span> F</span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a><span class="co"># train classifier</span></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>rf_model_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">train</span>(</span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a>  label<span class="sc">~</span>.,</span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> trainData_2014[, <span class="fu">c</span>(predictors_2014, <span class="st">"label"</span>)], <span class="co"># drop ID var</span></span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">trControl =</span> cv_regime,</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">method    =</span> <span class="st">"rf"</span>, </span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric    =</span> <span class="st">'Kappa'</span>, </span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree     =</span> <span class="dv">500</span>,</span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">tuneLength=</span> <span class="dv">6</span>,</span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance=</span> T</span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a><span class="co"># points in each class after the split</span></span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">training =</span> <span class="fu">table</span>(trainData_2014<span class="sc">$</span>label), <span class="at">test =</span> <span class="fu">table</span>(testData_2014<span class="sc">$</span>label))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
+<pre><code>         Farmbush Forest Regrowth Urban Water
+training       11    162       76    15     7
+test            4     69       32     6     2</code></pre>
 </section>
 <section id="accuracy-assessment" class="level4">
 <h4 class="anchored" data-anchor-id="accuracy-assessment">Accuracy Assessment</h4>
 <p>Results suggested a moderate concordance between observed and predicted classes with optimal model performance during cross-validation at mtry of 6. Overall statistics reported Kappa Index of 72.24%, Accuracy of 85.84% (0.95CI 78.03%, 91.68%), and a smaller No Information Rate of 0.6106 (p&lt;0.01). In addition, key classes of Forest were predicted with robust Sensitivity (97.10%) and Specificity (75.00%). Farmbush was the weakest class, with only one of its four test points identified correctly.</p>
 <p>To address model weaknesses, the team recommends sourcing additional verified training samples, or alternatively applying a weighted Random Forest, Gradient Boosting or Support Vector Machines kernels (SVM) to improve performance of underrepresented classes. Note, these modeling updates will require substantial runtimes.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>rf_test_2014 <span class="ot">&lt;-</span> <span class="fu">predict</span>(rf_model_2014, testData_2014)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rf_model_2014) <span class="co"># cv results</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>caret<span class="sc">::</span><span class="fu">confusionMatrix</span>(rf_test_2014,testData_2014<span class="sc">$</span>label) <span class="co"># blind test results</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rf_test_2014 <span class="ot">&lt;-</span> <span class="fu">predict</span>(rf_model_2014, testData_2014)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rf_model_2014) <span class="co"># cv results</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>caret<span class="sc">::</span><span class="fu">confusionMatrix</span>(rf_test_2014,testData_2014<span class="sc">$</span>label) <span class="co"># blind test results</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <pre><code>Random Forest 
 
@@ -1071,29 +1109,29 @@ Balanced Accuracy          1.0000</code></pre>
 <h6 class="anchored" data-anchor-id="model-calibration"><em>Model Calibration</em></h6>
 <p>We employed recursive predictor subsetting to identify predictors of greatest magnitude and non-informative features to enhance model performance and reduce model complexity, respectively. This aims to limit potential of multicollinearity, despite inherent robustness of randomForest algorithms against such violations. The subsetted model was evaluated on the test dataset. The confusion matrix and performance metrics are summarized below.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>index_feature_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">createMultiFolds</span>(trainData_2014<span class="sc">$</span>label, <span class="at">times=</span><span class="dv">5</span>) </span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>predictor_seq_2014 <span class="ot">&lt;-</span><span class="fu">seq</span>(<span class="at">from=</span><span class="dv">1</span>, <span class="at">to=</span><span class="fu">length</span>(predictors_2014),<span class="at">by=</span><span class="dv">2</span>)</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>subset_regime_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">rfeControl</span>(</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method=</span><span class="st">"LGOCV"</span>,</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">number =</span> <span class="dv">10</span>,</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose=</span><span class="cn">FALSE</span>,</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">functions=</span>caret<span class="sc">::</span>rfFuncs,</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">index=</span>index_feature_2014</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>rf_model_subset_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">rfe</span>(</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  label<span class="sc">~</span>.,</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> trainData_2014[, <span class="fu">c</span>(predictors_2014, <span class="st">"label"</span>)], </span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">sizes =</span> predictor_seq_2014,</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric =</span> <span class="st">"Kappa"</span>,</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree=</span><span class="dv">500</span>,</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">method=</span><span class="st">"rf"</span>,</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">rfeControl =</span> subset_regime_2014</span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>rf_subset_test_2014 <span class="ot">&lt;-</span> <span class="fu">predict</span>(rf_model_subset_2014,testData_2014)</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rf_model_subset_2014)</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>caret<span class="sc">::</span><span class="fu">confusionMatrix</span>(rf_subset_test_2014<span class="sc">$</span>pred,testData_2014<span class="sc">$</span>label)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>index_feature_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">createMultiFolds</span>(trainData_2014<span class="sc">$</span>label, <span class="at">times=</span><span class="dv">5</span>) </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>predictor_seq_2014 <span class="ot">&lt;-</span><span class="fu">seq</span>(<span class="at">from=</span><span class="dv">1</span>, <span class="at">to=</span><span class="fu">length</span>(predictors_2014),<span class="at">by=</span><span class="dv">2</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>subset_regime_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">rfeControl</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">method=</span><span class="st">"LGOCV"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">number =</span> <span class="dv">10</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose=</span><span class="cn">FALSE</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">functions=</span>caret<span class="sc">::</span>rfFuncs,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">index=</span>index_feature_2014</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>rf_model_subset_2014 <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">rfe</span>(</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>  label<span class="sc">~</span>.,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> trainData_2014[, <span class="fu">c</span>(predictors_2014, <span class="st">"label"</span>)], </span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">sizes =</span> predictor_seq_2014,</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric =</span> <span class="st">"Kappa"</span>,</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree=</span><span class="dv">500</span>,</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">method=</span><span class="st">"rf"</span>,</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">rfeControl =</span> subset_regime_2014</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>rf_subset_test_2014 <span class="ot">&lt;-</span> <span class="fu">predict</span>(rf_model_subset_2014,testData_2014)</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(rf_model_subset_2014)</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>caret<span class="sc">::</span><span class="fu">confusionMatrix</span>(rf_subset_test_2014<span class="sc">$</span>pred,testData_2014<span class="sc">$</span>label)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <pre><code>Recursive feature selection
 
@@ -1153,94 +1191,94 @@ Detection Rate             0.0177
 Detection Prevalence       0.0177
 Balanced Accuracy          1.0000</code></pre>
 <p>The subset model achieved an Accuracy of 83.19%, slightly below the 85.84% of the original model. Given that the reduction in complexity offered by the subsetted model does not provide significant benefits in this context, we would recommend proceeding with the original model to make spatial predictions. Modelling operations were then repeated for 2019 and 2024, with test Accuracies of 87.61% and 84.07%, which were visualized as the classified time series below.</p>
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># repeat the 2014 model for 2019 and 2024</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>fit_year <span class="ot">&lt;-</span> <span class="cf">function</span>(year) {</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  signatures <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="fu">paste0</span>(<span class="st">"./assets/LULC/inputs/training_samples/signatures_"</span>, year, <span class="st">".csv"</span>))</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  data <span class="ot">=</span> dplyr<span class="sc">::</span><span class="fu">inner_join</span>(signatures, sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(samples), <span class="at">by=</span><span class="st">"id"</span>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  data<span class="sc">$</span>label <span class="ot">=</span> <span class="fu">as.factor</span>(data<span class="sc">$</span>label)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(year)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  train <span class="ot">=</span> data[caret<span class="sc">::</span><span class="fu">createDataPartition</span>(data<span class="sc">$</span>label, <span class="at">list=</span>F, <span class="at">p=</span><span class="fl">0.7</span>), ]</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  predictors <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">paste0</span>(<span class="fu">c</span>(<span class="st">"NDVI"</span>,<span class="st">"BLUE"</span>,<span class="st">"GREEN"</span>,<span class="st">"RED"</span>,<span class="st">"NIR08"</span>,<span class="st">"SWIR16"</span>,<span class="st">"SWIR22"</span>), <span class="st">"_"</span>, year), <span class="st">"DEM"</span>)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  caret<span class="sc">::</span><span class="fu">train</span>(label<span class="sc">~</span>., <span class="at">data=</span>train[, <span class="fu">c</span>(predictors, <span class="st">"label"</span>)], <span class="at">trControl=</span>cv_regime,</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">method=</span><span class="st">"rf"</span>, <span class="at">metric=</span><span class="st">"Kappa"</span>, <span class="at">ntree=</span><span class="dv">500</span>, <span class="at">tuneLength=</span><span class="dv">6</span>, <span class="at">importance=</span>T)</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>rf_model_2019 <span class="ot">=</span> <span class="fu">fit_year</span>(<span class="dv">2019</span>)</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>rf_model_2024 <span class="ot">=</span> <span class="fu">fit_year</span>(<span class="dv">2024</span>)</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co"># apply each year's model to its bands</span></span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>rf_models <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"2014"</span> <span class="ot">=</span> rf_model_2014, <span class="st">"2019"</span> <span class="ot">=</span> rf_model_2019, <span class="st">"2024"</span> <span class="ot">=</span> rf_model_2024)</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (year <span class="cf">in</span> <span class="fu">names</span>(rf_models)) {</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>  layers <span class="ot">=</span> STACK[[<span class="fu">c</span>(<span class="fu">paste0</span>(<span class="fu">c</span>(<span class="st">"NDVI"</span>,<span class="st">"BLUE"</span>,<span class="st">"GREEN"</span>,<span class="st">"NIR08"</span>,<span class="st">"RED"</span>,<span class="st">"SWIR16"</span>,<span class="st">"SWIR22"</span>), <span class="st">"_"</span>, year), <span class="st">"DEM"</span>)]]</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>  terra<span class="sc">::</span><span class="fu">predict</span>(layers, rf_models[[year]], <span class="at">na.rm =</span> <span class="cn">TRUE</span>, <span class="at">cores =</span> <span class="dv">5</span>, <span class="at">cpkgs =</span> <span class="fu">c</span>(<span class="st">"caret"</span>, <span class="st">"randomForest"</span>),</span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">filename =</span> <span class="fu">paste0</span>(<span class="st">"./assets/LULC/outputs/LULC_EASTERN_"</span>, year, <span class="st">".tif"</span>), <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>LULC_EASTERN_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/LULC_EASTERN_2014.tif"</span>)</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>LULC_EASTERN_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/LULC_EASTERN_2019.tif"</span>)</span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>LULC_EASTERN_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/LULC_EASTERN_2024.tif"</span>)</span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>code_dict <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>),</span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Farmbush"</span>, <span class="st">"Forest"</span>, <span class="st">"Regrowth"</span>, <span class="st">"Urban"</span>, <span class="st">"Water"</span>))</span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(LULC_EASTERN_2014) <span class="ot">&lt;-</span> code_dict</span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(LULC_EASTERN_2019) <span class="ot">&lt;-</span> code_dict</span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(LULC_EASTERN_2024) <span class="ot">&lt;-</span> code_dict</span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>voi <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">vect</span>(aoi_states)</span>
-<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(LULC_EASTERN_2014, voi, <span class="at">mask=</span>T)</span>
-<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(LULC_EASTERN_2019, voi, <span class="at">mask=</span>T)</span>
-<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(LULC_EASTERN_2024, voi, <span class="at">mask=</span>T)</span>
-<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_EASTERN_2014, <span class="at">main=</span><span class="st">"Land Cover, 2014"</span>)</span>
-<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_EASTERN_2019, <span class="at">main=</span><span class="st">"Land Cover, 2019"</span>)</span>
-<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_EASTERN_2024, <span class="at">main=</span><span class="st">"Land Cover, 2024"</span>)</span>
-<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_PROJECT_2014, <span class="at">main=</span><span class="st">"Land Cover, 2014"</span>)</span>
-<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_PROJECT_2019, <span class="at">main=</span><span class="st">"Land Cover, 2019"</span>)</span>
-<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_PROJECT_2024, <span class="at">main=</span><span class="st">"Land Cover, 2024"</span>)</span>
-<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>pixel_area_ha <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">global</span>(terra<span class="sc">::</span><span class="fu">cellSize</span>(LULC_PROJECT_2014, <span class="at">unit=</span><span class="st">"ha"</span>, <span class="at">mask=</span>T), <span class="st">"mean"</span>, <span class="at">na.rm=</span>T)[[<span class="dv">1</span>]]</span>
-<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>compute_land_cover_summary <span class="ot">&lt;-</span> <span class="cf">function</span>(aoi_states, rasters, pixel_area) {</span>
-<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>  results <span class="ot">=</span> <span class="fu">list</span>()</span>
-<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (region <span class="cf">in</span> <span class="fu">unique</span>(aoi_states<span class="sc">$</span>NAME_2)) {</span>
-<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (year <span class="cf">in</span> <span class="fu">names</span>(rasters)) {</span>
-<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>      cropped_raster <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(</span>
-<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a>        rasters[[year]], </span>
-<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>        aoi_states[aoi_states<span class="sc">$</span>NAME_2 <span class="sc">==</span> region, ], </span>
-<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a>        <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a>      freq <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">freq</span>(cropped_raster)</span>
-<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a>      freq<span class="sc">$</span>area_ha <span class="ot">=</span> freq<span class="sc">$</span>count <span class="sc">*</span> pixel_area</span>
-<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a>      freq<span class="sc">$</span>percentage <span class="ot">=</span> (freq<span class="sc">$</span>area_ha <span class="sc">/</span> <span class="fu">sum</span>(freq<span class="sc">$</span>area_ha)) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a>      freq<span class="sc">$</span>region <span class="ot">=</span> region</span>
-<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a>      freq<span class="sc">$</span>year <span class="ot">=</span> year</span>
-<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a>      results[[<span class="fu">paste</span>(region, year, <span class="at">sep =</span> <span class="st">"_"</span>)]] <span class="ot">=</span> freq</span>
-<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, results)</span>
-<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Example call</span></span>
-<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a>rasters <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"2014"</span> <span class="ot">=</span> LULC_PROJECT_2014, <span class="st">"2019"</span> <span class="ot">=</span> LULC_PROJECT_2019, <span class="st">"2024"</span> <span class="ot">=</span> LULC_PROJECT_2024)</span>
-<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a>land_cover_summary <span class="ot">=</span> <span class="fu">compute_land_cover_summary</span>(aoi_states, rasters, pixel_area_ha)</span>
-<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a>land_cover_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># repeat the 2014 model for 2019 and 2024</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>fit_year <span class="ot">&lt;-</span> <span class="cf">function</span>(year) {</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  signatures <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="fu">paste0</span>(<span class="st">"./assets/LULC/inputs/training_samples/signatures_"</span>, year, <span class="st">".csv"</span>))</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  data <span class="ot">=</span> dplyr<span class="sc">::</span><span class="fu">inner_join</span>(signatures, sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(samples), <span class="at">by=</span><span class="st">"id"</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  data<span class="sc">$</span>label <span class="ot">=</span> <span class="fu">as.factor</span>(data<span class="sc">$</span>label)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(year)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  train <span class="ot">=</span> data[caret<span class="sc">::</span><span class="fu">createDataPartition</span>(data<span class="sc">$</span>label, <span class="at">list=</span>F, <span class="at">p=</span><span class="fl">0.7</span>), ]</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  predictors <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">paste0</span>(<span class="fu">c</span>(<span class="st">"NDVI"</span>,<span class="st">"BLUE"</span>,<span class="st">"GREEN"</span>,<span class="st">"RED"</span>,<span class="st">"NIR08"</span>,<span class="st">"SWIR16"</span>,<span class="st">"SWIR22"</span>), <span class="st">"_"</span>, year), <span class="st">"DEM"</span>)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  caret<span class="sc">::</span><span class="fu">train</span>(label<span class="sc">~</span>., <span class="at">data=</span>train[, <span class="fu">c</span>(predictors, <span class="st">"label"</span>)], <span class="at">trControl=</span>cv_regime,</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">method=</span><span class="st">"rf"</span>, <span class="at">metric=</span><span class="st">"Kappa"</span>, <span class="at">ntree=</span><span class="dv">500</span>, <span class="at">tuneLength=</span><span class="dv">6</span>, <span class="at">importance=</span>T)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>rf_model_2019 <span class="ot">=</span> <span class="fu">fit_year</span>(<span class="dv">2019</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>rf_model_2024 <span class="ot">=</span> <span class="fu">fit_year</span>(<span class="dv">2024</span>)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="co"># apply each year's model to its bands</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>rf_models <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"2014"</span> <span class="ot">=</span> rf_model_2014, <span class="st">"2019"</span> <span class="ot">=</span> rf_model_2019, <span class="st">"2024"</span> <span class="ot">=</span> rf_model_2024)</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (year <span class="cf">in</span> <span class="fu">names</span>(rf_models)) {</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>  layers <span class="ot">=</span> STACK[[<span class="fu">c</span>(<span class="fu">paste0</span>(<span class="fu">c</span>(<span class="st">"NDVI"</span>,<span class="st">"BLUE"</span>,<span class="st">"GREEN"</span>,<span class="st">"NIR08"</span>,<span class="st">"RED"</span>,<span class="st">"SWIR16"</span>,<span class="st">"SWIR22"</span>), <span class="st">"_"</span>, year), <span class="st">"DEM"</span>)]]</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>  terra<span class="sc">::</span><span class="fu">predict</span>(layers, rf_models[[year]], <span class="at">na.rm =</span> <span class="cn">TRUE</span>, <span class="at">cores =</span> <span class="dv">5</span>, <span class="at">cpkgs =</span> <span class="fu">c</span>(<span class="st">"caret"</span>, <span class="st">"randomForest"</span>),</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">filename =</span> <span class="fu">paste0</span>(<span class="st">"./assets/LULC/outputs/LULC_EASTERN_"</span>, year, <span class="st">".tif"</span>), <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>LULC_EASTERN_2014<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/LULC_EASTERN_2014.tif"</span>)</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>LULC_EASTERN_2019<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/LULC_EASTERN_2019.tif"</span>)</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>LULC_EASTERN_2024<span class="ot">=</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/LULC_EASTERN_2024.tif"</span>)</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>code_dict <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>),</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Farmbush"</span>, <span class="st">"Forest"</span>, <span class="st">"Regrowth"</span>, <span class="st">"Urban"</span>, <span class="st">"Water"</span>))</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(LULC_EASTERN_2014) <span class="ot">&lt;-</span> code_dict</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(LULC_EASTERN_2019) <span class="ot">&lt;-</span> code_dict</span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(LULC_EASTERN_2024) <span class="ot">&lt;-</span> code_dict</span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>voi <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">vect</span>(aoi_states)</span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(LULC_EASTERN_2014, voi, <span class="at">mask=</span>T)</span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(LULC_EASTERN_2019, voi, <span class="at">mask=</span>T)</span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(LULC_EASTERN_2024, voi, <span class="at">mask=</span>T)</span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_EASTERN_2014, <span class="at">main=</span><span class="st">"Land Cover, 2014"</span>)</span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_EASTERN_2019, <span class="at">main=</span><span class="st">"Land Cover, 2019"</span>)</span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_EASTERN_2024, <span class="at">main=</span><span class="st">"Land Cover, 2024"</span>)</span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_PROJECT_2014, <span class="at">main=</span><span class="st">"Land Cover, 2014"</span>)</span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_PROJECT_2019, <span class="at">main=</span><span class="st">"Land Cover, 2019"</span>)</span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(LULC_PROJECT_2024, <span class="at">main=</span><span class="st">"Land Cover, 2024"</span>)</span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>pixel_area_ha <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">global</span>(terra<span class="sc">::</span><span class="fu">cellSize</span>(LULC_PROJECT_2014, <span class="at">unit=</span><span class="st">"ha"</span>, <span class="at">mask=</span>T), <span class="st">"mean"</span>, <span class="at">na.rm=</span>T)[[<span class="dv">1</span>]]</span>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>compute_land_cover_summary <span class="ot">&lt;-</span> <span class="cf">function</span>(aoi_states, rasters, pixel_area) {</span>
+<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>  results <span class="ot">=</span> <span class="fu">list</span>()</span>
+<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (region <span class="cf">in</span> <span class="fu">unique</span>(aoi_states<span class="sc">$</span>NAME_2)) {</span>
+<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (year <span class="cf">in</span> <span class="fu">names</span>(rasters)) {</span>
+<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a>      cropped_raster <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(</span>
+<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a>        rasters[[year]], </span>
+<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a>        aoi_states[aoi_states<span class="sc">$</span>NAME_2 <span class="sc">==</span> region, ], </span>
+<span id="cb16-49"><a href="#cb16-49" aria-hidden="true" tabindex="-1"></a>        <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-50"><a href="#cb16-50" aria-hidden="true" tabindex="-1"></a>      freq <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">freq</span>(cropped_raster)</span>
+<span id="cb16-51"><a href="#cb16-51" aria-hidden="true" tabindex="-1"></a>      freq<span class="sc">$</span>area_ha <span class="ot">=</span> freq<span class="sc">$</span>count <span class="sc">*</span> pixel_area</span>
+<span id="cb16-52"><a href="#cb16-52" aria-hidden="true" tabindex="-1"></a>      freq<span class="sc">$</span>percentage <span class="ot">=</span> (freq<span class="sc">$</span>area_ha <span class="sc">/</span> <span class="fu">sum</span>(freq<span class="sc">$</span>area_ha)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb16-53"><a href="#cb16-53" aria-hidden="true" tabindex="-1"></a>      freq<span class="sc">$</span>region <span class="ot">=</span> region</span>
+<span id="cb16-54"><a href="#cb16-54" aria-hidden="true" tabindex="-1"></a>      freq<span class="sc">$</span>year <span class="ot">=</span> year</span>
+<span id="cb16-55"><a href="#cb16-55" aria-hidden="true" tabindex="-1"></a>      results[[<span class="fu">paste</span>(region, year, <span class="at">sep =</span> <span class="st">"_"</span>)]] <span class="ot">=</span> freq</span>
+<span id="cb16-56"><a href="#cb16-56" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb16-57"><a href="#cb16-57" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb16-58"><a href="#cb16-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(rbind, results)</span>
+<span id="cb16-59"><a href="#cb16-59" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb16-60"><a href="#cb16-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-61"><a href="#cb16-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Example call</span></span>
+<span id="cb16-62"><a href="#cb16-62" aria-hidden="true" tabindex="-1"></a>rasters <span class="ot">=</span> <span class="fu">list</span>(<span class="st">"2014"</span> <span class="ot">=</span> LULC_PROJECT_2014, <span class="st">"2019"</span> <span class="ot">=</span> LULC_PROJECT_2019, <span class="st">"2024"</span> <span class="ot">=</span> LULC_PROJECT_2024)</span>
+<span id="cb16-63"><a href="#cb16-63" aria-hidden="true" tabindex="-1"></a>land_cover_summary <span class="ot">=</span> <span class="fu">compute_land_cover_summary</span>(aoi_states, rasters, pixel_area_ha)</span>
+<span id="cb16-64"><a href="#cb16-64" aria-hidden="true" tabindex="-1"></a>land_cover_summary</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell quarto-layout-panel" data-layout-ncol="3">
 
 </div>
 <div class="cell quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/land-cover-eastern-2014.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-eastern-2014.png" class="img-fluid" loading="lazy"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/land-cover-eastern-2019.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-eastern-2019.png" class="img-fluid" loading="lazy"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/land-cover-eastern-2024.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-eastern-2024.png" class="img-fluid" loading="lazy"></p>
 </div>
 </div>
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/land-cover-kenema-2014.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-kenema-2014.png" class="img-fluid" loading="lazy"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/land-cover-kenema-2019.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-kenema-2019.png" class="img-fluid" loading="lazy"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
-<p><img src="./assets/MAPS/land-cover-kenema-2024.png" class="img-fluid" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/land-cover-kenema-2024.png" class="img-fluid" loading="lazy"></p>
 </div>
 </div>
 </div>
@@ -1432,55 +1470,55 @@ Balanced Accuracy          1.0000</code></pre>
 <section id="baseline-deforestation" class="level4">
 <h4 class="anchored" data-anchor-id="baseline-deforestation">Baseline Deforestation</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject crs to enable metric area estimates</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(LULC_PROJECT_2014, <span class="st">"EPSG:32629"</span>, <span class="at">method=</span><span class="st">"near"</span>)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(LULC_PROJECT_2019, <span class="st">"EPSG:32629"</span>, <span class="at">method=</span><span class="st">"near"</span>)</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(LULC_PROJECT_2024, <span class="st">"EPSG:32629"</span>, <span class="at">method=</span><span class="st">"near"</span>)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>forest_class <span class="ot">=</span> <span class="st">"Forest"</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>forest_2014 <span class="ot">&lt;-</span> LULC_PROJECT_2014 <span class="sc">==</span> forest_class</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>forest_2019 <span class="ot">&lt;-</span> LULC_PROJECT_2019 <span class="sc">==</span> forest_class</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>forest_2024 <span class="ot">&lt;-</span> LULC_PROJECT_2024 <span class="sc">==</span> forest_class</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2019_gross <span class="ot">&lt;-</span> forest_2014 <span class="sc">&amp;</span> <span class="sc">!</span>forest_2019</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>forest_loss_2019_2024_gross <span class="ot">&lt;-</span> forest_2019 <span class="sc">&amp;</span> <span class="sc">!</span>forest_2024</span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2024_gross <span class="ot">&lt;-</span> forest_2014 <span class="sc">&amp;</span> <span class="sc">!</span>forest_2024</span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>forest_gain_2014_2019_gross <span class="ot">&lt;-</span> <span class="sc">!</span>forest_2014 <span class="sc">&amp;</span> forest_2019</span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>forest_gain_2019_2024_gross <span class="ot">&lt;-</span> <span class="sc">!</span>forest_2019 <span class="sc">&amp;</span> forest_2024</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>forest_gain_2014_2024_gross <span class="ot">&lt;-</span> <span class="sc">!</span>forest_2014 <span class="sc">&amp;</span> forest_2024</span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Forest net loss </span></span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2019 <span class="ot">&lt;-</span> forest_loss_2014_2019_gross <span class="sc">&amp;</span> <span class="sc">!</span>forest_gain_2014_2019_gross</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>forest_loss_2019_2024 <span class="ot">&lt;-</span> forest_loss_2019_2024_gross <span class="sc">&amp;</span> <span class="sc">!</span>forest_gain_2019_2024_gross</span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2024 <span class="ot">&lt;-</span> forest_loss_2014_2024_gross <span class="sc">&amp;</span> <span class="sc">!</span>forest_gain_2014_2024_gross</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>resolution <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">res</span>(forest_2014)[<span class="dv">1</span>]</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>forest_2014_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_2014[], <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> resolution<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">10000</span></span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>forest_2019_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_2019[], <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> resolution<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">10000</span></span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>forest_2024_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_2024[], <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> resolution<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">10000</span></span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2019_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_loss_2014_2019[],<span class="at">na.rm=</span>T)<span class="sc">*</span>resolution<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="dv">10000</span></span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>forest_loss_2019_2024_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_loss_2019_2024[],<span class="at">na.rm=</span>T)<span class="sc">*</span>resolution<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="dv">10000</span></span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2024_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_loss_2014_2024[],<span class="at">na.rm=</span>T)<span class="sc">*</span>resolution<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="dv">10000</span></span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>forest_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">Year =</span> <span class="fu">c</span>(<span class="st">"2014"</span>, <span class="st">"2019"</span>, <span class="st">"2024"</span>, <span class="st">"Loss 2014-2024"</span>),</span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Forest Area (hectares)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(forest_2014_estimate), <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(forest_2019_estimate), <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(forest_2024_estimate), <span class="at">big.mark =</span> <span class="st">","</span>),</span>
-<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(forest_loss_2014_2024_estimate), <span class="at">big.mark =</span> <span class="st">","</span>)</span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">scipen =</span> <span class="dv">999</span>)</span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>  forest_summary, </span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Forest Cover Summary for Kenema District"</span>,</span>
-<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"r"</span>))</span>
-<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a><span class="co">#terra::plot(forest_2014, main="Forest Cover Map, 2014")</span></span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a><span class="co">#terra::plot(forest_2019, main="Forest Cover Map, 2019")</span></span>
-<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a><span class="co">#terra::plot(forest_2024, main="Forest Cover Map, 2024")</span></span>
-<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(forest_loss_2014_2024, <span class="at">main=</span><span class="st">"Forest Loss Map, 2014-2024"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject crs to enable metric area estimates</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2014 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(LULC_PROJECT_2014, <span class="st">"EPSG:32629"</span>, <span class="at">method=</span><span class="st">"near"</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(LULC_PROJECT_2019, <span class="st">"EPSG:32629"</span>, <span class="at">method=</span><span class="st">"near"</span>)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>LULC_PROJECT_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(LULC_PROJECT_2024, <span class="st">"EPSG:32629"</span>, <span class="at">method=</span><span class="st">"near"</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>forest_class <span class="ot">=</span> <span class="st">"Forest"</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>forest_2014 <span class="ot">&lt;-</span> LULC_PROJECT_2014 <span class="sc">==</span> forest_class</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>forest_2019 <span class="ot">&lt;-</span> LULC_PROJECT_2019 <span class="sc">==</span> forest_class</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>forest_2024 <span class="ot">&lt;-</span> LULC_PROJECT_2024 <span class="sc">==</span> forest_class</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2019_gross <span class="ot">&lt;-</span> forest_2014 <span class="sc">&amp;</span> <span class="sc">!</span>forest_2019</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>forest_loss_2019_2024_gross <span class="ot">&lt;-</span> forest_2019 <span class="sc">&amp;</span> <span class="sc">!</span>forest_2024</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2024_gross <span class="ot">&lt;-</span> forest_2014 <span class="sc">&amp;</span> <span class="sc">!</span>forest_2024</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>forest_gain_2014_2019_gross <span class="ot">&lt;-</span> <span class="sc">!</span>forest_2014 <span class="sc">&amp;</span> forest_2019</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>forest_gain_2019_2024_gross <span class="ot">&lt;-</span> <span class="sc">!</span>forest_2019 <span class="sc">&amp;</span> forest_2024</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>forest_gain_2014_2024_gross <span class="ot">&lt;-</span> <span class="sc">!</span>forest_2014 <span class="sc">&amp;</span> forest_2024</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Forest net loss </span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2019 <span class="ot">&lt;-</span> forest_loss_2014_2019_gross <span class="sc">&amp;</span> <span class="sc">!</span>forest_gain_2014_2019_gross</span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>forest_loss_2019_2024 <span class="ot">&lt;-</span> forest_loss_2019_2024_gross <span class="sc">&amp;</span> <span class="sc">!</span>forest_gain_2019_2024_gross</span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2024 <span class="ot">&lt;-</span> forest_loss_2014_2024_gross <span class="sc">&amp;</span> <span class="sc">!</span>forest_gain_2014_2024_gross</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>resolution <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">res</span>(forest_2014)[<span class="dv">1</span>]</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>forest_2014_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_2014[], <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> resolution<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">10000</span></span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>forest_2019_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_2019[], <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> resolution<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">10000</span></span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>forest_2024_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_2024[], <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">*</span> resolution<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">10000</span></span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2019_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_loss_2014_2019[],<span class="at">na.rm=</span>T)<span class="sc">*</span>resolution<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="dv">10000</span></span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true" tabindex="-1"></a>forest_loss_2019_2024_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_loss_2019_2024[],<span class="at">na.rm=</span>T)<span class="sc">*</span>resolution<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="dv">10000</span></span>
+<span id="cb17-28"><a href="#cb17-28" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2024_estimate <span class="ot">&lt;-</span> <span class="fu">sum</span>(forest_loss_2014_2024[],<span class="at">na.rm=</span>T)<span class="sc">*</span>resolution<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span><span class="dv">10000</span></span>
+<span id="cb17-29"><a href="#cb17-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-30"><a href="#cb17-30" aria-hidden="true" tabindex="-1"></a>forest_summary <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb17-31"><a href="#cb17-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">Year =</span> <span class="fu">c</span>(<span class="st">"2014"</span>, <span class="st">"2019"</span>, <span class="st">"2024"</span>, <span class="st">"Loss 2014-2024"</span>),</span>
+<span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">Forest Area (hectares)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(forest_2014_estimate), <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(forest_2019_estimate), <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(forest_2024_estimate), <span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(forest_loss_2014_2024_estimate), <span class="at">big.mark =</span> <span class="st">","</span>)</span>
+<span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-40"><a href="#cb17-40" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">scipen =</span> <span class="dv">999</span>)</span>
+<span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a>  forest_summary, </span>
+<span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Forest Cover Summary for Kenema District"</span>,</span>
+<span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"r"</span>))</span>
+<span id="cb17-45"><a href="#cb17-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-46"><a href="#cb17-46" aria-hidden="true" tabindex="-1"></a><span class="co">#terra::plot(forest_2014, main="Forest Cover Map, 2014")</span></span>
+<span id="cb17-47"><a href="#cb17-47" aria-hidden="true" tabindex="-1"></a><span class="co">#terra::plot(forest_2019, main="Forest Cover Map, 2019")</span></span>
+<span id="cb17-48"><a href="#cb17-48" aria-hidden="true" tabindex="-1"></a><span class="co">#terra::plot(forest_2024, main="Forest Cover Map, 2024")</span></span>
+<span id="cb17-49"><a href="#cb17-49" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">plot</span>(forest_loss_2014_2024, <span class="at">main=</span><span class="st">"Forest Loss Map, 2014-2024"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
@@ -1517,7 +1555,7 @@ Balanced Accuracy          1.0000</code></pre>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="./assets/MAPS/forest-loss-2014-2024.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/forest-loss-2014-2024.png" class="img-fluid figure-img" loading="lazy"></p>
 </figure>
 </div>
 </div>
@@ -1525,73 +1563,73 @@ Balanced Accuracy          1.0000</code></pre>
 <section id="annualized-deforestation" class="level6">
 <h6 class="anchored" data-anchor-id="annualized-deforestation"><em>Annualized Deforestation</em></h6>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeat the forest maps for every district of the province</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>LULC_ALL <span class="ot">=</span> <span class="fu">lapply</span>(<span class="fu">list</span>(LULC_EASTERN_2014, LULC_EASTERN_2019, LULC_EASTERN_2024), <span class="cf">function</span>(x)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  terra<span class="sc">::</span><span class="fu">project</span>(x, <span class="st">"EPSG:32629"</span>, <span class="at">method=</span><span class="st">"near"</span>, <span class="at">res=</span>terra<span class="sc">::</span><span class="fu">res</span>(forest_2014)))</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>forest_all <span class="ot">=</span> <span class="fu">lapply</span>(LULC_ALL, <span class="cf">function</span>(x) x <span class="sc">==</span> forest_class)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">1</span>]], <span class="st">"./assets/LULC/outputs/forest_2014.tif"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">2</span>]], <span class="st">"./assets/LULC/outputs/forest_2019.tif"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">3</span>]], <span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">1</span>]] <span class="sc">&amp;</span> <span class="sc">!</span>forest_all[[<span class="dv">2</span>]], <span class="st">"./assets/LULC/outputs/forest_loss_2014_2019.tif"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">2</span>]] <span class="sc">&amp;</span> <span class="sc">!</span>forest_all[[<span class="dv">3</span>]], <span class="st">"./assets/LULC/outputs/forest_loss_2019_2024.tif"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign zones</span></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>zones_sf <span class="ot">=</span> aoi_states_all <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="st">"EPSG:32629"</span>)</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>zones_sf<span class="sc">$</span>zone_id <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(zones_sf)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>zones_sv <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">vect</span>(zones_sf)</span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate zonal annualization by jurisdiction</span></span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>forest_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>)</span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_loss_2014_2019.tif"</span>)</span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>forest_loss_2019_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_loss_2019_2024.tif"</span>)</span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>resolution <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">res</span>(forest_loss_2014_2019)</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>pixel_sqm <span class="ot">&lt;-</span> (resolution[<span class="dv">1</span>] <span class="sc">*</span> resolution[<span class="dv">2</span>]) <span class="sc">/</span> <span class="dv">10000</span>  <span class="co"># Convert m² to hectares</span></span>
-<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>zonal_2014_2019 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(forest_loss_2014_2019,zones_sv,<span class="at">fun=</span>sum,<span class="at">na.rm=</span>T)</span>
-<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>zonal_2019_2024 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(forest_loss_2019_2024,zones_sv,<span class="at">fun=</span>sum,<span class="at">na.rm=</span>T)</span>
-<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(zonal_2014_2019) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"zone_id"</span>, <span class="st">"loss_2014_2019"</span>)</span>
-<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(zonal_2019_2024) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"zone_id"</span>, <span class="st">"loss_2019_2024"</span>)</span>
-<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>zonal_2014_2019<span class="sc">$</span>loss_2014_2019 <span class="ot">&lt;-</span> zonal_2014_2019<span class="sc">$</span>loss_2014_2019 <span class="sc">*</span> pixel_sqm</span>
-<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>zonal_2019_2024<span class="sc">$</span>loss_2019_2024 <span class="ot">&lt;-</span> zonal_2019_2024<span class="sc">$</span>loss_2019_2024 <span class="sc">*</span> pixel_sqm</span>
-<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge baseline years</span></span>
-<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>zonal_stats <span class="ot">&lt;-</span> <span class="fu">merge</span>(</span>
-<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>  zonal_2014_2019,</span>
-<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>  zonal_2019_2024,</span>
-<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="st">"zone_id"</span>, </span>
-<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">all =</span> <span class="cn">TRUE</span>      </span>
-<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Annualize 10-year total &amp; rejoin to sf</span></span>
-<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>zonal_stats<span class="sc">$</span>loss_10yr <span class="ot">&lt;-</span> zonal_stats<span class="sc">$</span>loss_2014_2019 <span class="sc">+</span> zonal_stats<span class="sc">$</span>loss_2019_2024</span>
-<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>zonal_stats<span class="sc">$</span>annual_loss_10yr <span class="ot">&lt;-</span> zonal_stats<span class="sc">$</span>loss_10yr <span class="sc">/</span> <span class="dv">10</span></span>
-<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>zones_sf <span class="ot">&lt;-</span> <span class="fu">merge</span>(zones_sf, zonal_stats, <span class="at">by=</span><span class="st">"zone_id"</span>, <span class="at">all.x=</span><span class="cn">TRUE</span>)</span>
-<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(zones_sf[, <span class="fu">c</span>(<span class="st">"zone_id"</span>, <span class="st">"loss_2014_2019"</span>, <span class="st">"loss_2019_2024"</span>, </span>
-<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"loss_10yr"</span>, <span class="st">"annual_loss_10yr"</span>)])</span>
-<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>zones_sv <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">vect</span>(zones_sf)</span>
-<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>annual_loss_10yr_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(</span>
-<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a>  zones_sv,                  </span>
-<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>  forest_loss_2014_2019,     </span>
-<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>  <span class="at">field =</span> <span class="st">"annual_loss_10yr"</span>)</span>
-<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(annual_loss_10yr_raster) <span class="ot">&lt;-</span> (<span class="st">"annual_loss_10yr"</span>)</span>
-<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(annual_loss_10yr_raster,</span>
-<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a>  <span class="st">"./assets/LULC/outputs/annual_loss_2014_2024_zonal.tif"</span>,<span class="at">overwrite=</span>T)</span>
-<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
-<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(deforestation_baseline) <span class="sc">+</span> </span>
-<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="st">"annual_loss_2014_2024_zonal.tif"</span>,<span class="at">title=</span><span class="st">"Annual Deforestation (ha)"</span>) <span class="sc">+</span></span>
-<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_states_all) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd =</span> <span class="fl">1.2</span>, <span class="at">col=</span><span class="st">"black"</span>) <span class="sc">+</span></span>
-<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="st">"NAME_2"</span>, <span class="at">just =</span> <span class="st">"center"</span>, <span class="at">col=</span><span class="st">"black"</span>, <span class="at">size=</span><span class="fl">0.9</span>) <span class="sc">+</span></span>
-<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_graticules</span>(<span class="at">lines=</span>T,<span class="at">labels.rot=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">90</span>),<span class="at">lwd=</span><span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scale_bar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
-<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="ot">-&gt;</span> tm11</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeat the forest maps for every district of the province</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>LULC_ALL <span class="ot">=</span> <span class="fu">lapply</span>(<span class="fu">list</span>(LULC_EASTERN_2014, LULC_EASTERN_2019, LULC_EASTERN_2024), <span class="cf">function</span>(x)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  terra<span class="sc">::</span><span class="fu">project</span>(x, <span class="st">"EPSG:32629"</span>, <span class="at">method=</span><span class="st">"near"</span>, <span class="at">res=</span>terra<span class="sc">::</span><span class="fu">res</span>(forest_2014)))</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>forest_all <span class="ot">=</span> <span class="fu">lapply</span>(LULC_ALL, <span class="cf">function</span>(x) x <span class="sc">==</span> forest_class)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">1</span>]], <span class="st">"./assets/LULC/outputs/forest_2014.tif"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">2</span>]], <span class="st">"./assets/LULC/outputs/forest_2019.tif"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">3</span>]], <span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">1</span>]] <span class="sc">&amp;</span> <span class="sc">!</span>forest_all[[<span class="dv">2</span>]], <span class="st">"./assets/LULC/outputs/forest_loss_2014_2019.tif"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(forest_all[[<span class="dv">2</span>]] <span class="sc">&amp;</span> <span class="sc">!</span>forest_all[[<span class="dv">3</span>]], <span class="st">"./assets/LULC/outputs/forest_loss_2019_2024.tif"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign zones</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>zones_sf <span class="ot">=</span> aoi_states_all <span class="sc">|&gt;</span> sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="st">"EPSG:32629"</span>)</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>zones_sf<span class="sc">$</span>zone_id <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(zones_sf)</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>zones_sv <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">vect</span>(zones_sf)</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate zonal annualization by jurisdiction</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>forest_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>)</span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>forest_loss_2014_2019 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_loss_2014_2019.tif"</span>)</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>forest_loss_2019_2024 <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_loss_2019_2024.tif"</span>)</span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>resolution <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">res</span>(forest_loss_2014_2019)</span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>pixel_sqm <span class="ot">&lt;-</span> (resolution[<span class="dv">1</span>] <span class="sc">*</span> resolution[<span class="dv">2</span>]) <span class="sc">/</span> <span class="dv">10000</span>  <span class="co"># Convert m² to hectares</span></span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>zonal_2014_2019 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(forest_loss_2014_2019,zones_sv,<span class="at">fun=</span>sum,<span class="at">na.rm=</span>T)</span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>zonal_2019_2024 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(forest_loss_2019_2024,zones_sv,<span class="at">fun=</span>sum,<span class="at">na.rm=</span>T)</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(zonal_2014_2019) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"zone_id"</span>, <span class="st">"loss_2014_2019"</span>)</span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(zonal_2019_2024) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"zone_id"</span>, <span class="st">"loss_2019_2024"</span>)</span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>zonal_2014_2019<span class="sc">$</span>loss_2014_2019 <span class="ot">&lt;-</span> zonal_2014_2019<span class="sc">$</span>loss_2014_2019 <span class="sc">*</span> pixel_sqm</span>
+<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>zonal_2019_2024<span class="sc">$</span>loss_2019_2024 <span class="ot">&lt;-</span> zonal_2019_2024<span class="sc">$</span>loss_2019_2024 <span class="sc">*</span> pixel_sqm</span>
+<span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge baseline years</span></span>
+<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a>zonal_stats <span class="ot">&lt;-</span> <span class="fu">merge</span>(</span>
+<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a>  zonal_2014_2019,</span>
+<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a>  zonal_2019_2024,</span>
+<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> <span class="st">"zone_id"</span>, </span>
+<span id="cb18-35"><a href="#cb18-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">all =</span> <span class="cn">TRUE</span>      </span>
+<span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Annualize 10-year total &amp; rejoin to sf</span></span>
+<span id="cb18-39"><a href="#cb18-39" aria-hidden="true" tabindex="-1"></a>zonal_stats<span class="sc">$</span>loss_10yr <span class="ot">&lt;-</span> zonal_stats<span class="sc">$</span>loss_2014_2019 <span class="sc">+</span> zonal_stats<span class="sc">$</span>loss_2019_2024</span>
+<span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a>zonal_stats<span class="sc">$</span>annual_loss_10yr <span class="ot">&lt;-</span> zonal_stats<span class="sc">$</span>loss_10yr <span class="sc">/</span> <span class="dv">10</span></span>
+<span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a>zones_sf <span class="ot">&lt;-</span> <span class="fu">merge</span>(zones_sf, zonal_stats, <span class="at">by=</span><span class="st">"zone_id"</span>, <span class="at">all.x=</span><span class="cn">TRUE</span>)</span>
+<span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(zones_sf[, <span class="fu">c</span>(<span class="st">"zone_id"</span>, <span class="st">"loss_2014_2019"</span>, <span class="st">"loss_2019_2024"</span>, </span>
+<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"loss_10yr"</span>, <span class="st">"annual_loss_10yr"</span>)])</span>
+<span id="cb18-44"><a href="#cb18-44" aria-hidden="true" tabindex="-1"></a>zones_sv <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">vect</span>(zones_sf)</span>
+<span id="cb18-45"><a href="#cb18-45" aria-hidden="true" tabindex="-1"></a>annual_loss_10yr_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(</span>
+<span id="cb18-46"><a href="#cb18-46" aria-hidden="true" tabindex="-1"></a>  zones_sv,                  </span>
+<span id="cb18-47"><a href="#cb18-47" aria-hidden="true" tabindex="-1"></a>  forest_loss_2014_2019,     </span>
+<span id="cb18-48"><a href="#cb18-48" aria-hidden="true" tabindex="-1"></a>  <span class="at">field =</span> <span class="st">"annual_loss_10yr"</span>)</span>
+<span id="cb18-49"><a href="#cb18-49" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(annual_loss_10yr_raster) <span class="ot">&lt;-</span> (<span class="st">"annual_loss_10yr"</span>)</span>
+<span id="cb18-50"><a href="#cb18-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-51"><a href="#cb18-51" aria-hidden="true" tabindex="-1"></a>terra<span class="sc">::</span><span class="fu">writeRaster</span>(annual_loss_10yr_raster,</span>
+<span id="cb18-52"><a href="#cb18-52" aria-hidden="true" tabindex="-1"></a>  <span class="st">"./assets/LULC/outputs/annual_loss_2014_2024_zonal.tif"</span>,<span class="at">overwrite=</span>T)</span>
+<span id="cb18-53"><a href="#cb18-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-54"><a href="#cb18-54" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tmap_mode</span>(<span class="st">"view"</span>)</span>
+<span id="cb18-55"><a href="#cb18-55" aria-hidden="true" tabindex="-1"></a>tmap<span class="sc">::</span><span class="fu">tm_shape</span>(deforestation_baseline) <span class="sc">+</span> </span>
+<span id="cb18-56"><a href="#cb18-56" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_raster</span>(<span class="st">"annual_loss_2014_2024_zonal.tif"</span>,<span class="at">title=</span><span class="st">"Annual Deforestation (ha)"</span>) <span class="sc">+</span></span>
+<span id="cb18-57"><a href="#cb18-57" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_shape</span>(aoi_states_all) <span class="sc">+</span> tmap<span class="sc">::</span><span class="fu">tm_borders</span>(<span class="at">lwd =</span> <span class="fl">1.2</span>, <span class="at">col=</span><span class="st">"black"</span>) <span class="sc">+</span></span>
+<span id="cb18-58"><a href="#cb18-58" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_text</span>(<span class="st">"NAME_2"</span>, <span class="at">just =</span> <span class="st">"center"</span>, <span class="at">col=</span><span class="st">"black"</span>, <span class="at">size=</span><span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb18-59"><a href="#cb18-59" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_graticules</span>(<span class="at">lines=</span>T,<span class="at">labels.rot=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">90</span>),<span class="at">lwd=</span><span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb18-60"><a href="#cb18-60" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_scale_bar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"RIGHT"</span>, <span class="st">"BOTTOM"</span>), <span class="at">text.size =</span> .<span class="dv">5</span>) <span class="sc">+</span> </span>
+<span id="cb18-61"><a href="#cb18-61" aria-hidden="true" tabindex="-1"></a>  tmap<span class="sc">::</span><span class="fu">tm_compass</span>(<span class="at">color.dark =</span> <span class="st">"gray60"</span>, <span class="at">text.color =</span> <span class="st">"gray60"</span>, <span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"top"</span>)) <span class="ot">-&gt;</span> tm11</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="./assets/MAPS/baseline-deforestation-map.png" class="img-fluid figure-img" width="1000"></p>
+<p><img src="https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/baseline-deforestation-map.png" class="img-fluid figure-img" loading="lazy"></p>
 </figure>
 </div>
 </div>
@@ -1602,23 +1640,23 @@ Balanced Accuracy          1.0000</code></pre>
 <h4 class="anchored" data-anchor-id="baseline-emissions">Baseline Emissions</h4>
 <p>The baseline emissions calculation for Kenema District follows the Verra VM0048 methodology for REDD+ projects, utilizing carbon stock values derived from regional reference data. Above-ground biomass came from the ESA Biomass CCI map for 2022 <span class="citation" data-cites="santoro2025">(<a href="#ref-santoro2025" role="doc-biblioref">Santoro and Cartus 2025</a>)</span>, averaged over forest that stayed forest and over forest cleared between 2014 and 2019. Below-ground biomass came from the root equation of Cairns et al. <span class="citation" data-cites="cairns1997">(<a href="#ref-cairns1997" role="doc-biblioref">1997</a>)</span>. Soil carbon was the IPCC default for low activity clay soils in the wet tropics, 52 tonnes of carbon per hectare <span class="citation" data-cites="ipcc2019">(<a href="#ref-ipcc2019" role="doc-biblioref">IPCC 2019</a>)</span>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ESA Biomass CCI version 6, above-ground biomass in 2022, 100 m</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://doi.org/10.5285/95913ffb6467447ca72c4e9d8cf30501</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>agb <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/biomass/ESACCI_BIOMASS_AGB_2022_100M.tif"</span>)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>forest_years <span class="ot">=</span> <span class="fu">c</span>(terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2014.tif"</span>),</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>                 terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2019.tif"</span>),</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>                 terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>))</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>forest_years <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(forest_years, terra<span class="sc">::</span><span class="fu">project</span>(voi, <span class="st">"EPSG:32629"</span>), <span class="at">mask=</span>T)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>agb <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(agb, forest_years, <span class="at">method=</span><span class="st">"near"</span>)</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>always_forest <span class="ot">=</span> forest_years[[<span class="dv">1</span>]] <span class="sc">&amp;</span> forest_years[[<span class="dv">2</span>]] <span class="sc">&amp;</span> forest_years[[<span class="dv">3</span>]]</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>cleared       <span class="ot">=</span> forest_years[[<span class="dv">1</span>]] <span class="sc">&amp;</span> <span class="sc">!</span>forest_years[[<span class="dv">2</span>]] <span class="sc">&amp;</span> <span class="sc">!</span>forest_years[[<span class="dv">3</span>]]</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>to_co2 <span class="ot">=</span> <span class="fl">0.47</span> <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>                                       <span class="co"># biomass to tCO2</span></span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>agb_mean <span class="ot">=</span> <span class="fu">c</span>(<span class="at">forest  =</span> terra<span class="sc">::</span><span class="fu">zonal</span>(agb, always_forest, <span class="st">"mean"</span>, <span class="at">na.rm=</span>T)[<span class="dv">2</span>, <span class="dv">2</span>],</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">cleared =</span> terra<span class="sc">::</span><span class="fu">zonal</span>(agb, cleared, <span class="st">"mean"</span>, <span class="at">na.rm=</span>T)[<span class="dv">2</span>, <span class="dv">2</span>])</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>bgb_mean <span class="ot">=</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">1.0587</span> <span class="sc">+</span> <span class="fl">0.8836</span> <span class="sc">*</span> <span class="fu">log</span>(agb_mean))              <span class="co"># Cairns et al. (1997)</span></span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>soc      <span class="ot">=</span> <span class="dv">52</span> <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">forest =</span> <span class="dv">1</span>, <span class="at">cleared =</span> <span class="fl">0.83</span> <span class="sc">*</span> <span class="fl">1.00</span> <span class="sc">*</span> <span class="fl">0.92</span>)</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">CAB_Tree =</span> agb_mean <span class="sc">*</span> to_co2, <span class="at">CBB_Tree =</span> bgb_mean <span class="sc">*</span> to_co2, <span class="at">CSOC =</span> soc), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ESA Biomass CCI version 6, above-ground biomass in 2022, 100 m</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># https://doi.org/10.5285/95913ffb6467447ca72c4e9d8cf30501</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>agb <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./data/biomass/ESACCI_BIOMASS_AGB_2022_100M.tif"</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>forest_years <span class="ot">=</span> <span class="fu">c</span>(terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2014.tif"</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>                 terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2019.tif"</span>),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>                 terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">"./assets/LULC/outputs/forest_2024.tif"</span>))</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>forest_years <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">crop</span>(forest_years, terra<span class="sc">::</span><span class="fu">project</span>(voi, <span class="st">"EPSG:32629"</span>), <span class="at">mask=</span>T)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>agb <span class="ot">=</span> terra<span class="sc">::</span><span class="fu">project</span>(agb, forest_years, <span class="at">method=</span><span class="st">"near"</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>always_forest <span class="ot">=</span> forest_years[[<span class="dv">1</span>]] <span class="sc">&amp;</span> forest_years[[<span class="dv">2</span>]] <span class="sc">&amp;</span> forest_years[[<span class="dv">3</span>]]</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>cleared       <span class="ot">=</span> forest_years[[<span class="dv">1</span>]] <span class="sc">&amp;</span> <span class="sc">!</span>forest_years[[<span class="dv">2</span>]] <span class="sc">&amp;</span> <span class="sc">!</span>forest_years[[<span class="dv">3</span>]]</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>to_co2 <span class="ot">=</span> <span class="fl">0.47</span> <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span>                                       <span class="co"># biomass to tCO2</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>agb_mean <span class="ot">=</span> <span class="fu">c</span>(<span class="at">forest  =</span> terra<span class="sc">::</span><span class="fu">zonal</span>(agb, always_forest, <span class="st">"mean"</span>, <span class="at">na.rm=</span>T)[<span class="dv">2</span>, <span class="dv">2</span>],</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">cleared =</span> terra<span class="sc">::</span><span class="fu">zonal</span>(agb, cleared, <span class="st">"mean"</span>, <span class="at">na.rm=</span>T)[<span class="dv">2</span>, <span class="dv">2</span>])</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>bgb_mean <span class="ot">=</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fl">1.0587</span> <span class="sc">+</span> <span class="fl">0.8836</span> <span class="sc">*</span> <span class="fu">log</span>(agb_mean))              <span class="co"># Cairns et al. (1997)</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>soc      <span class="ot">=</span> <span class="dv">52</span> <span class="sc">*</span> <span class="dv">44</span> <span class="sc">/</span> <span class="dv">12</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="at">forest =</span> <span class="dv">1</span>, <span class="at">cleared =</span> <span class="fl">0.83</span> <span class="sc">*</span> <span class="fl">1.00</span> <span class="sc">*</span> <span class="fl">0.92</span>)</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">CAB_Tree =</span> agb_mean <span class="sc">*</span> to_co2, <span class="at">CBB_Tree =</span> bgb_mean <span class="sc">*</span> to_co2, <span class="at">CSOC =</span> soc), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><em>Table 3: Carbon Stock Parameters for Kenema District (tCO2 ha-1)</em></p>
 <table class="caption-top table">
@@ -1787,7 +1825,7 @@ Post-deforestation SOC = 190.67 × 0.83 × 1.00 × 0.92 = 145.59 tCO2 ha-1</p>
 <section id="runtime-info" class="level4">
 <h4 class="anchored" data-anchor-id="runtime-info">Runtime Info</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>session_info.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>session_info.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <pre><code>-----
 backports           NA
@@ -1811,7 +1849,7 @@ Linux-6.1.85+-x86_64-with-glibc2.35
 -----
 Session information updated at 2024-12-15 22:22</code></pre>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">session_info</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>─ Session info ───────────────────────────────────────────────────────────────
  setting  value

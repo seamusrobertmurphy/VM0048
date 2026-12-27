@@ -54,6 +54,12 @@ knitr::opts_chunk$set(
   fig.height = 9
   )
 
+# run the steps below only when a saved output is missing
+saved = c(paste0("./assets/outputs/leakage-", c("01-boundaries", "02-buffer", "03-belt", "04-roads",
+            "05-wetlands", "06-protected", "07-slope", "08-filtered", "09-review", "kambui-map"), ".png"),
+          paste0("./assets/tables/leakage-", c("area", "layers", "features", "kambui"), ".csv"))
+build = !all(file.exists(saved))
+
 sf::sf_use_s2(use_s2 = FALSE) # non-spherical/ellipsoid geometries
 terraOptions(memfrac=0.9, tempdir = "./temp")
 ```
@@ -97,7 +103,7 @@ Protecting the reserve requires identifying potential zones where deforestation 
 -   Computed total hectares of project sites.
 -   The reserve boundary, as mapped in the World Database on Protected Areas, yielded a total project footprint of 65,384 ha. The same database reports 14,335 ha for the reserve, so a real project would confirm the boundary with the national authorities first.
 
-```{r, echo=T, message=F, warning=F, error=F, comment=NA, eval=F}
+```{r, echo=T, message=F, warning=F, error=F, comment=NA, eval=build, results="hide", fig.show="hide"}
 # GADM version 4.1 administrative boundaries
 # https://gadm.org/download_country.html
 country = sf::read_sf("./assets/AOI/aoi_country.shp", quiet=TRUE) |> sf::st_transform(32629)
@@ -139,23 +145,36 @@ cat("Lines:", nrow(artefacts_lines), "\n")
 cat("Polygons:", nrow(artefacts_polygons), "\n")
 
 aoi$area_ha = round(as.numeric(sf::st_area(aoi) * 0.0001, 4))
-aoi |> sf::st_drop_geometry() |> janitor::adorn_totals() |> 
-  flextable::flextable() |> 
-  flextable::fontsize(size=8,part="all") |> 
-  flextable::autofit() 
+area_table = data.frame(
+  item  = c("Reserve area (ha)", "Artefact points", "Artefact lines", "Artefact polygons"),
+  value = c(sum(aoi$area_ha), nrow(artefacts_points), nrow(artefacts_lines), nrow(artefacts_polygons)))
+knitr::kable(area_table, format.args=list(big.mark=","))
 ```
 
-```{r, eval=FALSE}
-tmap::tmap_mode("view")
-tmap::tm_shape(aoi) + tmap::tm_borders(lwd=0.5, col="white") +
-  tmap::tm_text(text="Name", size=0.5, col="white") +  
-  tmap::tm_shape(country) + tmap::tm_borders(lwd=0.8, col="orange") +
-  tmap::tm_shape(counties) + tmap::tm_borders(lwd=1, col="brown") +
-  tmap::tm_text(text="name", size=0.8, col="brown") +
-  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
-  tmap::tm_basemap("Esri.WorldImagery") +
-  tmap::tm_view(set_zoom_limits = c(8,14))
+*Table 1: Reserve area and geometry errors found*
+
+```{r, echo=F}
+if (build) write.csv(area_table, "./assets/tables/leakage-area.csv", row.names=F)
+knitr::kable(read.csv("./assets/tables/leakage-area.csv"), col.names=c("Item", "Value"),
+             format.args=list(big.mark=","))
 ```
+
+```{r, eval=build, results="hide", fig.show="hide"}
+tmap::tmap_mode("plot")
+map_boundaries = tmap::tm_shape(country) + tmap::tm_borders(lwd=0.8, col="orange") +
+  tmap::tm_shape(counties) + tmap::tm_borders(lwd=1, col="white") +
+  tmap::tm_text(text="name", size=0.6, col="white") +
+  tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1.5, col="red") +
+  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5, text.color = "white") + 
+  tmap::tm_basemap("Esri.WorldImagery")
+map_boundaries
+```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_boundaries, "./assets/outputs/leakage-01-boundaries.png", width=7, height=7.5, dpi=130)
+```
+
+![Figure 1: Kambui Hills reserve (red), districts (white) and the national boundary of Sierra Leone (orange).](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-01-boundaries.png){loading="lazy"}
 
 ### Derive Leakage Belt
 
@@ -167,17 +186,24 @@ Implemented per the VM0048 and VMD0055 methodologies, the leakage belt is de
 -   All output geometries were checked and repaired systematically using the following three geometry corrections:
     -   `st_cast()`, `st_zm()`, `st_make_valid()` <!--# Note to self, need to summarize explicitly the geometry effects of each function and the limitations of systematically applying  to all shapefiles, for example zoom in and review the final leakage belt shapefile below that includes so many triangles. Alternatively, we may recommend use of ST_MakeValid(), ensuring OGC Simple Feature compliance -->
 
-```{r, message=F, warning=F, error=F, comment=NA, eval=F, echo=F}
+```{r, message=F, warning=F, error=F, comment=NA, eval=build, results="hide", fig.show="hide", echo=F}
 aoi_union = sf::st_transform(aoi, 32629) |>  sf::st_union() |> sf::st_make_valid()
 leakage_belt_whole = sf::st_buffer(aoi_union, dist = 10000, endCapStyle="ROUND") |>
   sf::st_make_valid() |>  sf::st_zm() |> sf::st_cast() |> sf::st_as_sf()
 
-tmap::tmap_mode("view")
-tmap::tm_shape(leakage_belt_whole) + 
+tmap::tmap_mode("plot")
+map_buffer = tmap::tm_shape(leakage_belt_whole) + 
   tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.3,lwd=1)+
   tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1, col="white") +
   tmap::tm_basemap("Esri.WorldImagery")
+map_buffer
 ```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_buffer, "./assets/outputs/leakage-02-buffer.png", width=7, height=7.5, dpi=130)
+```
+
+![Figure 2: Land within 10 km of the reserve (yellow), with the reserve outlined in white.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-02-buffer.png){loading="lazy"}
 
 2.  Concave Hull Application:
 
@@ -188,21 +214,28 @@ tmap::tm_shape(leakage_belt_whole) +
     -   Calculated intersection of leakage buffer with the national boundary to define eligible leakage areas.
     -   Computed final area (ha) for monitoring maximum and minimum thresholds.
 
-```{r, message=F, warning=F, error=F, comment=NA, eval=F, echo=T}
+```{r, message=F, warning=F, error=F, comment=NA, eval=build, results="hide", fig.show="hide", echo=T}
 leakage_belt         = sf::st_difference(leakage_belt_whole, st_union(st_combine(aoi_union)))
 leakage_belt         = sf::st_intersection(country, leakage_belt) |> dplyr::select(geometry)
 leakage_belt$area_ha = round(as.numeric(sf::st_area(leakage_belt) * 0.0001, 4))
 
-tmap::tmap_mode("view")
-tmap::tm_shape(leakage_belt) + 
+tmap::tmap_mode("plot")
+map_belt = tmap::tm_shape(leakage_belt) + 
   tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.3)+
-  tmap::tm_shape(aoi) + tmap::tm_borders(lwd=0.4, col="white") + 
-  tmap::tm_text(text="Name", size=0.5, col="white") +
+  tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1, col="white") + 
+  tmap::tm_text(text="Name", size=0.7, col="white") +
   tmap::tm_basemap("Esri.WorldImagery")
+map_belt
 
 # save locally
 sf::st_write(leakage_belt, "./assets/LEAKAGE/leakage_belt_10km.gpkg", delete_dsn=T, quiet=T)
 ```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_belt, "./assets/outputs/leakage-03-belt.png", width=7, height=7.5, dpi=130)
+```
+
+![Figure 3: Leakage belt before any exclusion (yellow), with the reserve cut out.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-03-belt.png){loading="lazy"}
 
 ```{r, echo=F, message=F, warning=F, error=F, comment=NA, eval=F}
 leakage_belt   = sf::st_read("./assets/LEAKAGE/leakage_belt_10km.gpkg", quiet=TRUE) 
@@ -236,7 +269,7 @@ We kept land within 10 km of a road and removed land farther away. Appendix 2 of
     -   Created 10 km buffer around roads with simplified geometries to map the accessible land that stays in the leakage belt.
     -   Unified separate buffers into a single comprehensive road mask for spatial consistency.
 
-```{r, message=F, warning=F, error=F, comment=NA, eval=F}
+```{r, message=F, warning=F, error=F, comment=NA, eval=build, results="hide", fig.show="hide"}
 # OpenStreetMap roads
 # https://www.openstreetmap.org
 roads_ext = sf::st_read("./assets/RISK/roads.gpkg", quiet=TRUE) |> 
@@ -282,20 +315,28 @@ roads_mask = c(sf::st_geometry(roads_one_buffer), sf::st_geometry(roads_two_buff
   sf::st_union()
 
 # Visual check
-tmap::tmap_mode("view")
-tmap::tm_shape(roads_mask) + tmap::tm_borders(lwd=0) +
-  tmap::tm_shape(roads_one_simplified_harsh) + tmap::tm_lines(lwd=2, col="red") +
-  tmap::tm_shape(roads_two_simplified) + tmap::tm_lines(lwd=2, col="green") +
+tmap::tmap_mode("plot")
+map_roads = tmap::tm_shape(roads_mask) + tmap::tm_polygons(fill="pink", fill_alpha=0.25, lwd=0) +
+  tmap::tm_shape(roads_one_simplified_harsh) + tmap::tm_lines(lwd=1, col="red") +
+  tmap::tm_shape(roads_two_simplified) + tmap::tm_lines(lwd=1, col="green") +
   tmap::tm_shape(roads_mask) + tmap::tm_borders(lwd=1, col="pink") + 
+  tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1.5, col="white") +
   #tmap::tm_graticules(lines=T,labels.rot=c(0,90),lwd=0.2) +
-  tmap::tm_scale_bar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5, text.color = "white") + 
   tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
   tmap::tm_basemap("Esri.WorldImagery")
+map_roads
 
 
 # Save output to MASKS folder and purge memory
 sf::st_write(roads_mask, "./assets/LEAKAGE/mask_roads_10km.gpkg", delete_dsn=T, quiet=T)
 ```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_roads, "./assets/outputs/leakage-04-roads.png", width=7, height=7.5, dpi=130)
+```
+
+![Figure 4: Land within 10 km of a road (pink), main roads (red), minor roads (green) and the reserve (white).](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-04-roads.png){loading="lazy"}
 
 ```{r, echo=F, eval=FALSE}
 roads_one = roads_ext |> dplyr::filter(highway %in% c("trunk", "primary", "secondary"))
@@ -342,7 +383,7 @@ Habitat masks were derived using wetlands and protected area datasets from publi
 2.  Wetland mask generation:
     -   Converted classified wetlands into a binary mask layer, ensuring compatibility and direct alignment with VM0048/VMD0055 requirements to exclude wetlands from leakage areas.
 
-```{r, eval=F, error=F}
+```{r, eval=build, error=F, results="hide", fig.show="hide"}
 # Prepare shell for cropping 
 leakage_belt_crop = sf::st_as_sf(leakage_belt_whole) |> terra::vect()
 
@@ -378,6 +419,7 @@ code_dict_2 <- data.frame(
 
 levels(wetlands) <- code_dict_2
 wetlands[wetlands == 0] <- NA
+wetlands = terra::droplevels(wetlands)
 
 # derive wetland mask
 wetlands_mask <- wetlands
@@ -385,16 +427,23 @@ wetland_classes <- c(1, 4, 7, 10, 12, 14, 15, 18, 20, 21, 26, 31)
 wetlands_mask <- terra::ifel(terra::app(wetlands_mask, function(x) x %in% wetland_classes) == 1, 1, NA)
 wetlands_mask <- terra::as.polygons(wetlands_mask, dissolve=T) |> sf::st_as_sf() |> sf::st_union()
 
-tmap::tmap_mode("view")
-tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
+tmap::tmap_mode("plot")
+map_wetlands = tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
   tmap::tm_shape(leakage_belt)+tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.4,lwd=1.5) + 
-  tmap::tm_shape(wetlands) + tmap::tm_raster(col.legend = tm_legend("Wetlands (GLWD")) +
+  tmap::tm_shape(wetlands) + tmap::tm_raster(col.legend = tm_legend("Wetlands (GLWD)")) +
   tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1, col="red") + 
-  tmap::tm_text(text="Name", size=0.3, col="black") +
-  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_text(text="Name", size=0.7, col="white") +
+  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5, text.color = "white") + 
   tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
   tmap::tm_basemap("Esri.WorldImagery")
+map_wetlands
 ```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_wetlands, "./assets/outputs/leakage-05-wetlands.png", width=9, height=7.5, dpi=130)
+```
+
+![Figure 5: Wetland classes within 10 km of the reserve, from the Global Lakes and Wetlands Database.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-05-wetlands.png){loading="lazy"}
 
 *Implementation steps:*
 
@@ -411,24 +460,31 @@ tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
 
     -   Documentation of all masking operations and criteria applied was systematically recorded for transparency, validation, and future auditing processes, explicitly aligning with VM0048 (Sections 8.3) and VMD0055 (Section 5.2.3-5.3; Appendix 2).
 
-```{r, eval=F, error=F}
+```{r, eval=build, error=F, results="hide", fig.show="hide"}
 # World Database on Protected Areas
 # https://developers.google.com/earth-engine/datasets/catalog/WCMC_WDPA_current_polygons
 protected_areas = sf::st_read("./assets/LEAKAGE/protected_areas.geojson", quiet=TRUE) |>
   sf::st_transform(32629) |> sf::st_make_valid()
 
-tmap::tmap_mode("view")
-tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
+tmap::tmap_mode("plot")
+map_protected = tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
   tmap::tm_shape(leakage_belt) + 
   tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.4, lwd=1)+ 
   tmap::tm_shape(protected_areas) + 
   tmap::tm_polygons(fill="NAME", fill.legend = tm_legend("Protected Areas (WDPA)")) +
   tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1, col="red") + 
-  tmap::tm_text(text="Name", size=0.5, col="grey") +
-  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_text(text="Name", size=0.7, col="white") +
+  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5, text.color = "white") + 
   tmap::tm_compass(color.dark="gray60", text.color="gray60", position=c("left","top")) +
   tmap::tm_basemap("Esri.WorldImagery")
+map_protected
 ```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_protected, "./assets/outputs/leakage-06-protected.png", width=9, height=7.5, dpi=130)
+```
+
+![Figure 6: Other protected areas near the reserve, from the World Database on Protected Areas.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-06-protected.png){loading="lazy"}
 
 #### Slope Mask
 
@@ -447,7 +503,7 @@ Slope masking operations are performed to comply explicitly with VM0048 and VMD0
     -   Documented HydroSHEDS source information, citing technical documentation explicitly regarding processing steps and geometric corrections as mandated by VM0048 and VMD0055 methodologies.
     -   Maintained records of slope calculations workflows, mask generation processes to provide transparency, facilitate third-party verification through replication.
 
-```{r, error=F, eval=F}
+```{r, error=F, eval=build, results="hide", fig.show="hide"}
 # HydroSHEDS void-filled elevation, 3 arc-seconds
 # https://developers.google.com/earth-engine/datasets/catalog/WWF_HydroSHEDS_03VFDEM
 DEM = terra::rast("./assets/LEAKAGE/dem_hydrosheds.tif") 
@@ -465,15 +521,22 @@ sf::st_write(slope_mask, "./assets/LEAKAGE/mask_slope_10pc.gpkg", delete_dsn=T, 
 terra::writeRaster(slope_invalid, "./assets/LEAKAGE/mask_slope_10pc.tif", overwrite=T)
 slope_mask = sf::st_read("./assets/LEAKAGE/mask_slope_10pc.gpkg", quiet=TRUE)
 
-tmap::tm_shape(leakage_belt) + tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.4, lwd=1.5)+ 
+tmap::tmap_mode("plot")
+map_slope = tmap::tm_shape(leakage_belt) + tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.4, lwd=1.5)+ 
   tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1.5, col="red") + 
-  tmap::tm_text(text="Name", size=0.3, col="white") +
+  tmap::tm_text(text="Name", size=0.7, col="white") +
   tmap::tm_shape(slope_mask) + tmap::tm_polygons(fill="purple", fill_alpha=0.6, lwd=0)+ 
-  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5, text.color = "white") + 
   tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
   tmap::tm_basemap("Esri.WorldImagery")
-
+map_slope
 ```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_slope, "./assets/outputs/leakage-07-slope.png", width=7, height=7.5, dpi=130)
+```
+
+![Figure 7: Slopes above 10% (purple) over the leakage belt (yellow).](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-07-slope.png){loading="lazy"}
 
 ```{r, echo=F, eval=F}
 #slope polygon is too large so reverted to raster mask for mapping
@@ -489,7 +552,7 @@ tmap::tm_shape(leakage_belt) + tmap::tm_polygons(col="yellow",fill="yellow",fill
   tmap::tm_text(text="Name", size=0.5, col="white") +
   tmap::tm_shape(slope_mask) + 
   tmap::tm_raster(title = "", palette = "purple", alpha=0.35, labels="Slope Exclusion Zone") +
-  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5, text.color = "white") + 
   tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top")) +
   tmap::tm_basemap("Esri.WorldImagery")
 ```
@@ -502,7 +565,7 @@ After creating the four masks for roads, wetlands, protected areas, slope thresh
 -   Results: We documented each masking operation and saved all resulting datasets for transparency and future audit. For example, the final filtered leakage belt shapefile was saved in the project archive. Additionally, intermediate products like the individual mask layers and the intermediate mask layers were preserved with clear filenames. This documentation aimed to ensures auditors can trace each step of the analysis, facilitating their required replication more easily. Documentation of these methods aligns with ISO 19115-1 metadata standards for data lineage, as well as ISO 19105 conformance testing guidelines, by providing evidence for each criterion applied.
     -   The final deliverable of a valid leakage belt shapefile was saved with the filename `leakage_belt_10km_filtered.gpkg`.
 
-```{r, error=F, eval=F, echo=T}
+```{r, error=F, eval=build, echo=T, results="hide", fig.show="hide"}
 # clip in succession, so that each step works on what the last one left
 slope_poly = sf::st_read("./assets/LEAKAGE/mask_slope_10pc.gpkg", quiet=TRUE)
 leakage_area_valid = leakage_belt |>
@@ -516,13 +579,21 @@ sf::st_write(leakage_area_valid, "./assets/LEAKAGE/leakage_belt_10km_filtered.gp
 leakage_belt_valid = leakage_area_valid
 
 # Visualise
-tmap::tmap_mode("view")
-tmap::tm_shape(leakage_belt_valid) + tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=1, lwd=0) + 
+tmap::tmap_mode("plot")
+map_filtered = tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
+  tmap::tm_shape(leakage_belt_valid) + tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=1, lwd=0) + 
   tmap::tm_shape(country) + tmap::tm_borders(lwd=1.5, col="grey30") + 
   tmap::tm_shape(counties) + tmap::tm_borders(lwd=0.5, col="grey70") + 
-  tmap::tm_shape(aoi) + tmap::tm_borders(lwd=0.5, col="red") + 
+  tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1.5, col="red") + 
   tmap::tm_basemap("Esri.WorldImagery")
+map_filtered
 ```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_filtered, "./assets/outputs/leakage-08-filtered.png", width=7, height=7.5, dpi=130)
+```
+
+![Figure 8: Leakage belt left after all four masks (yellow), before land without forest was removed.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-08-filtered.png){loading="lazy"}
 
 ```{r, echo=FALSE, eval=FALSE}
 leakage_belt_valid = sf::st_read("./assets/LEAKAGE/leakage_belt_10km_filtered.gpkg", quiet=TRUE) |> sf::st_make_valid() |> sf::st_cast()
@@ -548,26 +619,33 @@ Map Guide:
 2.  Zoom and pan to examine local edge effects, especially near community clusters or county boundaries where multiple exclusion zones might converge.
 3.  Inspect features by hovering or clicking, to see their attributes, such as the name of protected areas or the slope percentage of a given cell, confirming that features are correctly classified and that the clipping occurred as expected.
 
-```{r, eval=FALSE}
+```{r, eval=build, results="hide", fig.show="hide"}
 # Visual check
-tmap::tmap_mode("view")
-tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
+tmap::tmap_mode("plot")
+map_review = tmap::tm_shape(leakage_belt_whole) + tmap::tm_borders(lwd=0) +
   tmap::tm_shape(country) + tmap::tm_borders(lwd=1.5, col="grey30") + 
   tmap::tm_shape(counties) + tmap::tm_borders(lwd=0.5, col="grey70") + 
   tmap::tm_shape(leakage_belt) + tmap::tm_polygons(col="yellow",fill="yellow",fill_alpha=0.4, lwd=1)+ 
-  tmap::tm_shape(wetlands) + tmap::tm_raster(col.legend = tm_legend("Wetlands (GLWD")) +
+  tmap::tm_shape(wetlands) + tmap::tm_raster(col.legend = tm_legend("Wetlands (GLWD)")) +
   tmap::tm_shape(waterways) + tmap::tm_lines(lwd=0.4, col="skyblue")+ 
   tmap::tm_shape(protected_areas) + tmap::tm_polygons(fill="NAME",fill.legend=tm_legend("Protected Areas (WDPA)"))+
-  tmap::tm_shape(slope_mask) + tmap::tm_raster(title="", palette="purple", labels="Slope Exclusion Zone") +
+  tmap::tm_shape(slope_mask) + tmap::tm_polygons(fill="purple", fill_alpha=0.6, lwd=0) +
   tmap::tm_shape(roads_mask) + tmap::tm_borders(col="green", lwd=1.5) +
   tmap::tm_shape(roads_ext) +tmap::tm_lines(col="highway",   col.legend=tm_legend("Road network")) +
   tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1, col="red") + 
   tmap::tm_text(text="Name", size=0.5, col="beige") +
-  tmap::tm_shape(pop) + tm_symbols(size=0.4, col = "pink", id="name", popup.vars = TRUE) +
-  tmap::tm_add_legend(type="symbols", col="pink", size=1, labels="Settlements") +
+  tmap::tm_shape(pop) + tmap::tm_symbols(size=0.15, fill="pink", lwd=0.3) +
+  tmap::tm_add_legend(type="symbols", fill="pink", size=0.5, labels="Settlements") +
+  tmap::tm_add_legend(type="polygons", fill="purple", labels="Slope above 10%") +
     tmap::tm_basemap("Esri.WorldImagery")
-
+map_review
 ```
+
+```{r, echo=F, eval=build}
+tmap::tmap_save(map_review, "./assets/outputs/leakage-09-review.png", width=10, height=8, dpi=130)
+```
+
+![Figure 9: Belt, masks, roads and settlements together.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-09-review.png){loading="lazy"}
 
 ```{r, echo=F, eval=F}
 slope_mask = sf::st_read("./assets/LEAKAGE/mask_slope_10pc.gpkg", quiet=TRUE)
@@ -585,7 +663,7 @@ tmap::tm_shape(roads_mask) + tmap::tm_borders(lwd=0) +
   tmap::tm_shape(aoi) + tmap::tm_borders(lwd=1.5, col="red") + 
   tmap::tm_text(text="Name", size=0.3, col="black") +
   tmap::tm_shape(roads_mask) + tmap::tm_borders(col="purple") +
-  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5) + 
+  tmap::tm_scalebar(position = c("RIGHT", "BOTTOM"), text.size = .5, text.color = "white") + 
   tmap::tm_compass(color.dark = "gray60", text.color = "gray60", position = c("left", "top"))
 
 # slope filter is large file with dense linework that 
@@ -644,13 +722,30 @@ for name, layer, scale in (("dem_hydrosheds", dem, 90), ("wetlands_glwd", glwd, 
     open("assets/LEAKAGE/%s.tif" % name, "wb").write(requests.get(url, timeout=300).content)
 ```
 
+*Table 2: Layers downloaded from Google Earth Engine*
+
+```{r}
+#| label: kambui-files
+#| echo: false
+if (build) {
+  files  = c("kambui_reserve.geojson", "protected_areas.geojson", "dem_hydrosheds.tif", "wetlands_glwd.tif", "forest_2025.tif")
+  layers = lapply(paste0("./assets/LEAKAGE/", files), function(f) {
+    if (grepl("tif$", f)) { r = terra::rast(f); c(paste(nrow(r), "rows by", ncol(r), "columns"), paste(terra::res(r)[1], "m")) }
+    else { n = nrow(sf::st_read(f, quiet=TRUE)); c(paste(n, if (n == 1) "boundary" else "boundaries"), "") }
+  })
+  write.csv(data.frame(file = files, do.call(rbind, layers)), "./assets/tables/leakage-layers.csv", row.names = FALSE)
+}
+knitr::kable(read.csv("./assets/tables/leakage-layers.csv", na.strings = NULL), col.names = c("File", "Contents", "Cell size"))
+```
+
 #### Results
 
 Each hectare of forest in the belt was tested in order for distance to roads, slope, wetland and protected status.
 
 ```{r}
 #| label: kambui-tally
-#| eval: !expr '!file.exists("assets/tables/leakage-kambui.csv")'
+#| results: hide
+#| eval: !expr build
 forest = terra::rast("./assets/LEAKAGE/forest_2025.tif")
 forest = terra::subst(forest, NA, 0)     # land that is not forest arrives as missing
 flag   = function(x) terra::rasterize(terra::vect(sf::st_as_sf(sf::st_geometry(x))), forest, background = 0)
@@ -673,6 +768,12 @@ tally = rbind(
   data.frame(item  = c("roads_km", "rivers_km", "villages", "reserve_ha", "reserve_forest_ha"),
              value = c(km(roads_ext), km(waterways), lengths(sf::st_intersects(sf::st_union(leakage_belt), pop)),
                        sum(aoi$area_ha), terra::global(forest * flag(aoi), "sum", na.rm = TRUE)[[1]] * ha)))
+tally
+```
+
+```{r}
+#| echo: false
+#| eval: !expr build
 write.csv(tally, "./assets/tables/leakage-kambui.csv", row.names = FALSE)
 ```
 
@@ -688,7 +789,7 @@ forest_ha = belt_ha - ha(6)
 removed   = c(ha(6), ha(2), ha(3), ha(4), ha(5))
 ```
 
-*Table 1: Hectares left in the Kambui leakage belt after each step*
+*Table 3: Hectares left in the Kambui leakage belt after each step*
 
 ```{r}
 #| label: kambui-table
@@ -707,7 +808,8 @@ The reserve held `r fmt(g["reserve_forest_ha"])` ha of forest, which is less tha
 
 ```{r}
 #| label: kambui-map
-#| eval: !expr '!file.exists("assets/outputs/leakage-kambui-map.png")'
+#| fig-show: hide
+#| eval: !expr build
 status = terra::rast("./assets/LEAKAGE/leakage_status.tif")
 levels(status) = data.frame(id = 1:6, status = c(
   "Leakage belt", "Over 10 km from a road", "Slope above 10%", "Wetland", "Protected area", "Not forest"))
@@ -729,17 +831,23 @@ kambui_map = ggplot2::ggplot() +
   ggplot2::scale_y_continuous(labels = function(x) x / 1000) +
   ggplot2::labs(x = "Easting (km, UTM zone 29N)", y = "Northing (km)") +
   ggplot2::theme_bw(base_size = 11)
+kambui_map
+```
+
+```{r}
+#| echo: false
+#| eval: !expr build
 ggplot2::ggsave("assets/outputs/leakage-kambui-map.png", kambui_map,
                 width = 9, height = 6.5, dpi = 200, bg = "white")
 ```
 
-![Figure 1: Leakage belt around the Kambui Hills reserve, Sierra Leone, after each exclusion. Red lines are main roads.](assets/outputs/leakage-kambui-map.png)
+![Figure 10: Leakage belt around the Kambui Hills reserve, Sierra Leone, after each exclusion. Red lines are main roads.](https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/outputs/leakage-kambui-map.png){loading="lazy"}
 
 #### Project Code
 
 The code below tallies the waterways, roads and communities inside the belt.
 
-```{r, message=F, warning=F, error=F, comment=NA, eval=F}
+```{r, message=F, warning=F, error=F, comment=NA, eval=build, results="hide", fig.show="hide"}
 leakage_belt_crop = sf::st_union(leakage_belt_whole)
 waterways_count_whole = sf::st_intersection(waterways, leakage_belt_crop)
 waterways_count_valid = sf::st_intersection(waterways, leakage_belt)
@@ -754,12 +862,19 @@ road_length_valid = sum(sf::st_length(road_count_valid))
 community_count_whole = sf::st_intersection(pop, leakage_belt_crop)
 community_count_valid = sf::st_intersection(pop, leakage_belt)
 
-waterways_length_whole
-waterways_length_valid
-road_length_whole
-road_length_valid
-nrow(community_count_whole)
-nrow(community_count_valid)
+features = data.frame(
+  feature = c("Waterways (km)", "Roads (km)", "Settlements"),
+  whole   = c(as.numeric(waterways_length_whole) / 1000, as.numeric(road_length_whole) / 1000, nrow(community_count_whole)),
+  belt    = c(as.numeric(waterways_length_valid) / 1000, as.numeric(road_length_valid) / 1000, nrow(community_count_valid)))
+knitr::kable(features, digits=0)
+```
+
+*Table 4: Waterways, roads and settlements inside the 10 km buffer and the belt*
+
+```{r, echo=F}
+if (build) write.csv(features, "./assets/tables/leakage-features.csv", row.names=F)
+knitr::kable(read.csv("./assets/tables/leakage-features.csv"), digits=0,
+             col.names=c("Feature", "Buffer with the reserve", "Belt without the reserve"))
 ```
 
 ```{r, class.source = c("numCode", "r", "numberLines")}

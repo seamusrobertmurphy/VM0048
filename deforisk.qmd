@@ -67,6 +67,7 @@ knitr::opts_chunk$set(
   warning = FALSE,
   error = TRUE, 
   comment = NA, 
+  out.extra = 'loading="lazy"',
   tidy.opts = list(
     width.cutoff = 60)
   ) 
@@ -110,7 +111,7 @@ Four-step process:
 #| error: false
 #| eval: true
 #| echo: true
-#| comment: NA
+#| comment: ""
 
 # Import & reproject to OSM grid systems
 # GADM version 4.1 administrative boundaries
@@ -146,7 +147,7 @@ tmap::tm_shape(aoi_country) + tmap::tm_borders(col="purple", lwd=2) +
 ```{r}
 #| echo: false
 
-knitr::include_graphics("./assets/MAPS/deforisk-aoi-map.png")
+knitr::include_graphics("https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/deforisk-aoi-map.png")
 ```
 
 #### Area check
@@ -234,6 +235,15 @@ waterways_osm = osm_bbox |> osmdata::opq(timeout = 300) |>
   osmdata::add_osm_feature(key = "waterway", value = c("river", "stream", "canal")) |>
   osmdata::osmdata_sf()
 sf::st_write(waterways_osm$osm_lines[, "waterway"], "./assets/RISK/waterways.gpkg", delete_dsn=T)
+
+# features downloaded in each layer
+sapply(c("roads", "towns", "villages", "waterways"), function(name) 
+  nrow(sf::st_read(paste0("./assets/RISK/", name, ".gpkg"), quiet=T)))
+```
+
+```         
+    roads     towns  villages waterways 
+     6836        27      6160      2109 
 ```
 
 ```{r}
@@ -382,12 +392,12 @@ tmap::tmap_save(tm17, "./assets/MAPS/slope_normalized.png", height=2000, asp=0, 
 #| eval: true
 #| comment: NA
 
-knitr::include_graphics(c("./assets/MAPS/annual_zonal_deforestation.png",
-                          "./assets/MAPS/distance_to_forest_edge.png",
-                          "./assets/MAPS/distance_to_community.png",
-                          "./assets/MAPS/distance_to_road.png",
-                          "./assets/MAPS/distance_to_water.png",
-                          "./assets/MAPS/slope_normalized.png"))
+knitr::include_graphics(c("https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/annual_zonal_deforestation.png",
+                          "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/distance_to_forest_edge.png",
+                          "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/distance_to_community.png",
+                          "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/distance_to_road.png",
+                          "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/distance_to_water.png",
+                          "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/slope_normalized.png"))
 ```
 
 ```{r}
@@ -494,12 +504,12 @@ terra::plot(allocated_loss, main="Allocated deforestation map")
 #| echo: false
 
 knitr::include_graphics(c(
-  "./assets/MAPS/deforestation-risk.png",
-  "./assets/MAPS/allocated-deforestation.png"))
+  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/deforestation-risk.png",
+  "https://raw.githubusercontent.com/seamusrobertmurphy/VM0048/main/assets/MAPS/allocated-deforestation.png"))
 ```
 
 ###### Runtime log
 
-```{r, eval=F}
+```{r}
 devtools::session_info()
 ```

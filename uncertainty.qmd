@@ -52,6 +52,9 @@ adjustment = function(u_pct) {
   stopifnot(u_pct < 100)
   ifelse(u_pct <= 10, 0, u_pct * t_67 / (100 * t_90))
 }
+
+# discount at 15 percent uncertainty
+adjustment(15)
 ```
 
 ## 2. Stock Uncertainty
@@ -70,6 +73,7 @@ stocks = data.frame(
 
 # Baseline deforestation allocated to each stratum (ha per year), dummy data
 ad_bsl = c("Community forest" = 300, "Degraded forest" = 200)
+stocks
 ```
 
 The emission from each pool is the stock before deforestation minus the stock after it. Equation 4 combines the two half-widths as the root of their summed squares.
@@ -118,6 +122,8 @@ wdc      = sum(w_dC)
 u_wdc    = sqrt(sum(u_w_dC^2))
 u_pct_dC = 100 * u_wdc / wdc
 df_dC    = adjustment(u_pct_dC)
+
+round(c(emission = wdc, half_width = u_wdc, uncertainty_pct = u_pct_dC, discount_pct = 100 * df_dC), 2)
 ```
 
 The weighted emission was `r sprintf("%.2f ± %.2f", wdc, u_wdc)` tCO2e per hectare, an uncertainty of `r sprintf("%.2f", u_pct_dC)` per cent. That exceeded 10 per cent, so every pool was discounted by `r sprintf("%.2f", 100 * df_dC)` per cent. The discounted emissions apply to both baseline and project deforestation inside the project area. Emissions in the leakage belt are not discounted.
@@ -181,6 +187,8 @@ a_lb   = sum(a_lost[!in_pa])
 
 s_prop = sqrt(sum(ws^2 * prop * (1 - prop) / (samples$points - 1)))
 u_pct_area = 100 * t_90 * s_prop * a_psf / (sum(a_pa) + a_lb)
+
+round(c(a_pa, "Leakage belt" = a_lb, uncertainty_pct = u_pct_area), 2)
 ```
 
 Equation 48 uses the same formula as the stock discount, with one difference. The measured area is scaled up, because more project deforestation means fewer credits. Equations 49 and 51 apply the factor and divide by the years monitored.
@@ -192,6 +200,7 @@ where $IF_{UDef}$ is the inflation factor and $MPL$ is the length of the monitor
 ```{r eq48-51}
 if_area = adjustment(u_pct_area)
 ad_mp   = a_pa * (1 + if_area) / years
+round(c(ad_mp, inflation_pct = 100 * if_area), 2)
 ```
 
 The sample gave `r round(sum(a_pa))` ha of deforestation in the project area over three years. Uncertainty for the whole sampling frame was `r sprintf("%.2f", u_pct_area)` per cent, so the area was raised by `r sprintf("%.2f", 100 * if_area)` per cent. The result was `r sprintf("%.1f", sum(ad_mp))` ha per year, against `r sum(ad_bsl)` ha per year in the baseline.
