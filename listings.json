@@ -1,19 +1,14 @@
 [
   {
-    "listing": "/teaching/index.html",
-    "items": []
-  },
-  {
     "listing": "/index.html",
     "items": [
-      "/boundaries.html",
       "/baseline.html",
       "/deforisk.html",
-      "/stocks.html",
-      "/uncertainty.html",
-      "/emissions.html",
-      "/leakage.html",
-      "/credits.html"
+      "/leakage.html"
     ]
+  },
+  {
+    "listing": "/teaching/index.html",
+    "items": []
   }
 ]
